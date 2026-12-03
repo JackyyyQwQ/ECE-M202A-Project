@@ -117,3 +117,54 @@ throughput or energy. Use the USB probe above to measure the physical Nano.
 On Junchi's machine, `audio-lab/run` wraps the course launcher with a TFLM-extended
 image; the course smoke and queue demos ran in `native_sim` and the course
 acoustic example cross-compiled. These are course examples, not project results.
+
+## PCM encoder probe
+
+From the project root, use a development WAV at least 2.224 seconds long.
+The fixture generator uses the released five-frame model when there is no local
+export.
+
+```bash
+.conda/bin/python -u scripts/prepare_pcm_probe.py path/to/validation.wav
+bash firmware/run probe-usb cmsis-nn 5 pcm
+```
+
+Flash `output/nano-probe/cmsis-nn-block5-pcm/zephyr.bin` and open the USB
+serial port. The probe reads PCM from flash, computes centered 2048-point
+log-mel and 2 s rolling normalization, then invokes the five-feature CNN.
+The first block computes 56 mel frames. Each later block adds 20 and reuses
+the remaining 36. The test crosses the 125-frame normalization history.
+
+Compare `frontend_us + cnn_us` for each block after the first with the 320 ms
+interval. The first block reports startup compute separately. Each block's
+`pcm_profile` line breaks down the frontend into windowing and FFT, magnitude,
+mel filtering and dB conversion, and normalization with quantization. The probe also
+compares quantized input and output against Python, allowing at most one int8
+step of difference. The fixture stays in ignored `output/`. This probe runs
+from a fixed recording in flash and measures compute. Paced capture, the PCM
+buffer and USB feature delivery are separate integration steps.
+
+### Narrower student experiment
+
+The width-0.125 model, training configuration, and int8 exports are available in
+[`models/distill/ds_w0125_window2`](../models/distill/ds_w0125_window2). Run the
+last two commands below to benchmark the release on a local validation WAV.
+Run the first three commands to reproduce training and export.
+
+The narrower student uses width 0.125 compared with width 0.25 for the baseline. The hidden channel
+counts change from 8/16/32 to 8/8/16. Keep the 128-feature output, two-second
+normalization, and training defaults. Use the same development split for both
+models and the same WAV for both Nano probes.
+
+```bash
+.conda/bin/python -u scripts/distill_cnn.py train --run ds_w0125_window2 --width 0.125 --norm window --norm-seconds 2
+.conda/bin/python -u scripts/export_tflite.py --run ds_w0125_window2
+.conda/bin/python -u scripts/export_tflite.py --run ds_w0125_window2 --block-frames 5
+.conda/bin/python -u scripts/prepare_pcm_probe.py --run ds_w0125_window2 path/to/validation.wav
+bash firmware/run probe-usb cmsis-nn 5 pcm ds_w0125_window2
+```
+
+The first export scores the per-frame int8 model on the development recordings.
+The five-frame export and PCM probe measure the candidate's board compute and
+check numeric agreement. Its firmware is under
+`output/nano-probe/cmsis-nn-block5-ds_w0125_window2-pcm/`.

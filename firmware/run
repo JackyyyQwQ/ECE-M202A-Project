@@ -4,7 +4,7 @@
 #   bash firmware/run sim         build and run app/ on native_sim
 #   bash firmware/run sim-clean   same, from a pristine build directory
 #   bash firmware/run probe [model] [arena_kb]        TFLM size probe on native_sim
-#   bash firmware/run probe-usb [reference|cmsis-nn] [1|3|5]  build the Nano USB benchmark
+#   bash firmware/run probe-usb [reference|cmsis-nn] [1|3|5] [pcm [run]]  build the Nano USB benchmark
 #   bash firmware/run probe-nano [model] [arena_kb]   build the probe for the Nano (no flashing); prints FLASH/RAM use
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -44,7 +44,9 @@ case "${1:-help}" in
     esac
     frames="${3:-1}"
     arena=64
-    model=ds_w025_window2
+    run="${5:-ds_w025_window2}"
+    [[ "$run" =~ ^[a-zA-Z0-9_]+$ ]] || { echo "Invalid student run name." >&2; exit 2; }
+    model="$run"
     target="$variant"
     case "$frames" in
       1) ;;
@@ -59,17 +61,35 @@ case "${1:-help}" in
       echo "Export $model with scripts/export_tflite.py before building." >&2
       exit 2
     }
-    out="$HERE/../output/nano-probe/$target"
+    probe_root="$HERE/../output/nano-probe"
+    fixture=""
+    fixture_root="$probe_root"
+    if [[ "${4:-}" == pcm && "$variant" == cmsis-nn && "$frames" == 5 ]]; then
+      if [[ "$run" != ds_w025_window2 ]]; then
+        fixture_root="$probe_root/fixtures/$run"
+        target="$target-$run"
+      fi
+      [[ -f "$fixture_root/pcm_fixture.h" ]] || {
+        echo "Run scripts/prepare_pcm_probe.py --run $run first." >&2
+        exit 2
+      }
+      fixture=/fixtures
+      target="$target-pcm"
+    elif [[ -n "${4:-}" || -n "${5:-}" ]]; then
+      echo "PCM usage: bash firmware/run probe-usb cmsis-nn 5 pcm [run]" >&2
+      exit 2
+    fi
+    out="$probe_root/$target"
     mkdir -p "$out"
-    docker run --rm -e CMAKE_BUILD_PARALLEL_LEVEL=2 -v "$HERE:/work:ro" -v "$common:/course:ro" -v "$out:/export" -v "$BUILD_VOLUME:/build" "$IMAGE" sh -ec '
+    docker run --rm -e CMAKE_BUILD_PARALLEL_LEVEL=2 -v "$HERE:/work:ro" -v "$common:/course:ro" -v "$fixture_root:/fixtures:ro" -v "$out:/export" -v "$BUILD_VOLUME:/build" "$IMAGE" sh -ec '
       build="/build/p13-probe-usb-$1"
-      west build -p auto -S cdc-acm-console -b arduino_nano_33_ble/nrf52840/sense /work/tflm_probe -d "$build" -- -DP13_MODEL="$3" -DP13_BLOCK_FRAMES="$4" -DP13_ARENA_KB="$5" -DCONFIG_REBOOT=y -DP13_COURSE_COMMON=/course -DCONFIG_TENSORFLOW_LITE_MICRO_CMSIS_NN_KERNELS="$2"
+      west build -p auto -S cdc-acm-console -b arduino_nano_33_ble/nrf52840/sense /work/tflm_probe -d "$build" -- -DP13_MODEL="$3" -DP13_BLOCK_FRAMES="$4" -DP13_ARENA_KB="$5" -DCONFIG_REBOOT=y -DP13_COURSE_COMMON=/course -DP13_PCM_FIXTURE_DIR="$6" -DCONFIG_TENSORFLOW_LITE_MICRO_CMSIS_NN_KERNELS="$2"
       grep -qx "CONFIG_FLASH_LOAD_OFFSET=0x10000" "$build/zephyr/.config"
       if [ "$2" = y ]; then
         grep -qx "CONFIG_TENSORFLOW_LITE_MICRO_CMSIS_NN_KERNELS=y" "$build/zephyr/.config"
       fi
       cp "$build/zephyr/zephyr.bin" "$build/zephyr/.config" /export/
-    ' sh "$target" "$cmsis" "$model" "$frames" "$arena"
+    ' sh "$target" "$cmsis" "$model" "$frames" "$arena" "$fixture"
     echo "Firmware: $out/zephyr.bin"
     ;;
   probe|probe-nano)

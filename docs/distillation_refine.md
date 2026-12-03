@@ -204,6 +204,14 @@ and 0.3612 in int8 with the frozen BiGRU.
 [Validation results](../results/distill/ds_w025_window2_tflite_eval.json).
 Use `bash firmware/run probe ds_w025_window2 64` to select its firmware header.
 
+### Narrower student
+
+On the same 916 validation recordings with 2 s input normalization, the
+width-0.125 int8 model used 17,712 bytes versus 25,504 at width 0.25. The
+per-frame int8 runs scored 0.3166 versus 0.3612 event micro F1 and 0.2083 versus
+0.3184 event macro F1, respectively. Nano timing for the narrower model is
+pending. [Validation results](../results/distill/ds_w0125_window2_tflite_eval.json).
+
 ## Next
 
 Next steps include a Nano FLASH/RAM report and a golden-vector check; the mel

@@ -27,5 +27,32 @@ for other work, respectively. Collecting the additional input adds 128 ms for
 the oldest frame in a three-frame group and 256 ms in a five-frame group,
 relative to a single-frame group.
 
-These tests cover CNN invocation. Continuous PCM replay, log-mel processing,
-feature delivery, and end-to-end deadline compliance remain to be measured.
+## Fixed PCM frontend
+
+The five-frame PCM probe computed log-mel, rolling normalization, and CNN
+inference from a development recording in flash. Quantized input and output
+matched desktop references exactly in all five blocks. The first block took
+503.692 ms to process 56 mel frames and run the CNN. Each subsequent block
+computed 20 new mel frames and took 320.708–321.075 ms total, exceeding the
+320 ms block interval by 0.708–1.075 ms before capture and feature delivery.
+[PCM probe measurements](../results/distill/ds_w025_window2_block5_pcm_probe.json).
+
+With stage timing enabled, the steady-state frontend took 106.262–106.842 ms.
+Windowing and FFT accounted for about 68 ms, followed by mel filtering and dB
+conversion (about 19 ms), magnitude (about 10 ms), and normalization and
+quantization (about 8 ms). The instrumented run again matched every desktop
+int8 input and output. Use the earlier probe above for the timing baseline
+without stage instrumentation.
+[Frontend profile](../results/distill/ds_w025_window2_block5_pcm_profile.json).
+
+On the same recording with stage timing enabled, width 0.125 lowered steady-state
+CNN time from about 216.6 ms to 173.8 ms. Frontend plus CNN took 280.059–280.609 ms
+per five-frame block, leaving at least 39.391 ms of the 320 ms interval in the
+four measured steady-state calls. All int8 inputs and outputs matched the
+candidate's desktop reference. On the validation set, the narrower per-frame
+int8 model scored 0.3166 micro and 0.2083 macro event F1, versus 0.3612 and
+0.3184 for width 0.25.
+[Narrower model profile](../results/distill/ds_w0125_window2_block5_pcm_profile.json).
+
+Continuous PCM replay, feature delivery, and end-to-end deadline compliance
+remain to be measured.

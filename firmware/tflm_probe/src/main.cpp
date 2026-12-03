@@ -13,6 +13,9 @@
 #endif
 
 #include P13_MODEL_HEADER
+#ifdef P13_PCM_PROBE
+#include "pcm_probe.h"
+#endif
 
 alignas(16) static uint8_t tensor_arena[P13_ARENA_KB * 1024];
 
@@ -64,6 +67,10 @@ static int run(void)
 	print_shape("input", in);
 	print_shape("output", out);
 
+#ifdef P13_PCM_PROBE
+	return run_pcm_probe(interpreter);
+#else
+
 #ifdef CONFIG_ARCH_POSIX
 	uint32_t invoke_us[1];
 #else
@@ -99,6 +106,7 @@ static int run(void)
 	}
 	printk("P13 TFLM PASS\n");
 	return 0;
+#endif
 }
 
 int main(void)

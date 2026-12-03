@@ -1,0 +1,73 @@
+{
+  "model": "ds_w0125_window2_block5",
+  "source_recording": "YzY_7jujh3t4_300.000_310.000.wav",
+  "kernels": "cmsis-nn",
+  "model_bytes": 17712,
+  "arena_used_bytes": 62660,
+  "arena_reserved_bytes": 81920,
+  "probe_flash_bytes": 293104,
+  "probe_ram_bytes": 129720,
+  "block_interval_us": 320000,
+  "blocks": [
+    {
+      "block": 0,
+      "first_feature_sample": 4096,
+      "frontend_us": 292053,
+      "cnn_us": 173797,
+      "window_fft_us": 189605,
+      "magnitude_us": 27862,
+      "mel_db_us": 52795,
+      "normalize_us": 20599,
+      "input_max_lsb": 0,
+      "output_max_lsb": 0
+    },
+    {
+      "block": 1,
+      "first_feature_sample": 9216,
+      "frontend_us": 106292,
+      "cnn_us": 173767,
+      "window_fft_us": 68084,
+      "magnitude_us": 9979,
+      "mel_db_us": 18829,
+      "normalize_us": 7812,
+      "input_max_lsb": 0,
+      "output_max_lsb": 0
+    },
+    {
+      "block": 2,
+      "first_feature_sample": 14336,
+      "frontend_us": 106262,
+      "cnn_us": 173797,
+      "window_fft_us": 68023,
+      "magnitude_us": 9948,
+      "mel_db_us": 18798,
+      "normalize_us": 7934,
+      "input_max_lsb": 0,
+      "output_max_lsb": 0
+    },
+    {
+      "block": 3,
+      "first_feature_sample": 19456,
+      "frontend_us": 106689,
+      "cnn_us": 173797,
+      "window_fft_us": 68054,
+      "magnitude_us": 9918,
+      "mel_db_us": 18859,
+      "normalize_us": 8331,
+      "input_max_lsb": 0,
+      "output_max_lsb": 0
+    },
+    {
+      "block": 4,
+      "first_feature_sample": 24576,
+      "frontend_us": 106842,
+      "cnn_us": 173767,
+      "window_fft_us": 68145,
+      "magnitude_us": 9948,
+      "mel_db_us": 18829,
+      "normalize_us": 8331,
+      "input_max_lsb": 0,
+      "output_max_lsb": 0
+    }
+  ]
+}

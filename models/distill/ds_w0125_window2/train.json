@@ -1,0 +1,262 @@
+{
+  "args": {
+    "command": "train",
+    "run": "ds_w0125_window2",
+    "width": 0.125,
+    "epochs": 40,
+    "batch": 32,
+    "lr": 0.003,
+    "output_weight": 0.0,
+    "device": "auto",
+    "seed": 2026,
+    "norm": "window",
+    "norm_seconds": 2.0
+  },
+  "parameters": 3776,
+  "student_mac_per_s": 852549.5207667731,
+  "teacher_cnn_mac_per_s": 70080613.41853034,
+  "training_clips": 1943,
+  "holdout_clips": 102,
+  "log": [
+    {
+      "epoch": 1,
+      "holdout_feature_mse": 1.3049020171165466,
+      "holdout_output_bce": 0.0,
+      "seconds": 15.52540373802185
+    },
+    {
+      "epoch": 2,
+      "holdout_feature_mse": 1.191527098417282,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.416344165802002
+    },
+    {
+      "epoch": 3,
+      "holdout_feature_mse": 1.0304231941699982,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.272724151611328
+    },
+    {
+      "epoch": 4,
+      "holdout_feature_mse": 0.862885370850563,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.292773008346558
+    },
+    {
+      "epoch": 5,
+      "holdout_feature_mse": 0.7645552158355713,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.216397047042847
+    },
+    {
+      "epoch": 6,
+      "holdout_feature_mse": 0.7148968130350113,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.29726791381836
+    },
+    {
+      "epoch": 7,
+      "holdout_feature_mse": 0.6465229541063309,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.265423059463501
+    },
+    {
+      "epoch": 8,
+      "holdout_feature_mse": 0.6608727276325226,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.283509016036987
+    },
+    {
+      "epoch": 9,
+      "holdout_feature_mse": 0.6376741230487823,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.55815601348877
+    },
+    {
+      "epoch": 10,
+      "holdout_feature_mse": 0.5328005105257034,
+      "holdout_output_bce": 0.0,
+      "seconds": 14.53627610206604
+    },
+    {
+      "epoch": 11,
+      "holdout_feature_mse": 0.5079739987850189,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.505274295806885
+    },
+    {
+      "epoch": 12,
+      "holdout_feature_mse": 0.4501340538263321,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.382581949234009
+    },
+    {
+      "epoch": 13,
+      "holdout_feature_mse": 0.4418404921889305,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.505833864212036
+    },
+    {
+      "epoch": 14,
+      "holdout_feature_mse": 0.41020791232585907,
+      "holdout_output_bce": 0.0,
+      "seconds": 15.227276086807251
+    },
+    {
+      "epoch": 15,
+      "holdout_feature_mse": 0.4051155298948288,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.926651954650879
+    },
+    {
+      "epoch": 16,
+      "holdout_feature_mse": 0.4099195599555969,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.618165731430054
+    },
+    {
+      "epoch": 17,
+      "holdout_feature_mse": 0.3866676688194275,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.376613140106201
+    },
+    {
+      "epoch": 18,
+      "holdout_feature_mse": 0.3753170073032379,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.321337938308716
+    },
+    {
+      "epoch": 19,
+      "holdout_feature_mse": 0.41230642050504684,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.353675127029419
+    },
+    {
+      "epoch": 20,
+      "holdout_feature_mse": 0.5005754828453064,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.350008249282837
+    },
+    {
+      "epoch": 21,
+      "holdout_feature_mse": 0.342668317258358,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.445893049240112
+    },
+    {
+      "epoch": 22,
+      "holdout_feature_mse": 0.33875319361686707,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.340686082839966
+    },
+    {
+      "epoch": 23,
+      "holdout_feature_mse": 0.33950409293174744,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.298381090164185
+    },
+    {
+      "epoch": 24,
+      "holdout_feature_mse": 0.32877056300640106,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.428663969039917
+    },
+    {
+      "epoch": 25,
+      "holdout_feature_mse": 0.33501826226711273,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.457406044006348
+    },
+    {
+      "epoch": 26,
+      "holdout_feature_mse": 0.34981998056173325,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.199153900146484
+    },
+    {
+      "epoch": 27,
+      "holdout_feature_mse": 0.3544009178876877,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.215893983840942
+    },
+    {
+      "epoch": 28,
+      "holdout_feature_mse": 0.33507149666547775,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.172788858413696
+    },
+    {
+      "epoch": 29,
+      "holdout_feature_mse": 0.3071661442518234,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.176236867904663
+    },
+    {
+      "epoch": 30,
+      "holdout_feature_mse": 0.30723336338996887,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.233581066131592
+    },
+    {
+      "epoch": 31,
+      "holdout_feature_mse": 0.3044929876923561,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.217858076095581
+    },
+    {
+      "epoch": 32,
+      "holdout_feature_mse": 0.3060486614704132,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.218656063079834
+    },
+    {
+      "epoch": 33,
+      "holdout_feature_mse": 0.3017331287264824,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.349147319793701
+    },
+    {
+      "epoch": 34,
+      "holdout_feature_mse": 0.2993360906839371,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.320764303207397
+    },
+    {
+      "epoch": 35,
+      "holdout_feature_mse": 0.30389754474163055,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.169949769973755
+    },
+    {
+      "epoch": 36,
+      "holdout_feature_mse": 0.29877639561891556,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.187884092330933
+    },
+    {
+      "epoch": 37,
+      "holdout_feature_mse": 0.2988094985485077,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.463603019714355
+    },
+    {
+      "epoch": 38,
+      "holdout_feature_mse": 0.2978902943432331,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.37809681892395
+    },
+    {
+      "epoch": 39,
+      "holdout_feature_mse": 0.29915740340948105,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.299099922180176
+    },
+    {
+      "epoch": 40,
+      "holdout_feature_mse": 0.29866793751716614,
+      "holdout_output_bce": 0.0,
+      "seconds": 13.382635116577148
+    }
+  ]
+}

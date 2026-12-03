@@ -1,6 +1,9 @@
 # TFLM size probe: loads one int8 student (src/model_<P13_MODEL>.h, written by
 # scripts/export_tflite.py), allocates its tensor arena and runs one inference.
 cmake_minimum_required(VERSION 3.20.0)
+if(P13_PCM_FIXTURE_DIR)
+  list(APPEND EXTRA_CONF_FILE "${CMAKE_CURRENT_SOURCE_DIR}/pcm.conf")
+endif()
 find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 project(tflm_probe)
 
@@ -13,4 +16,10 @@ target_sources(app PRIVATE src/main.cpp)
 
 if(P13_COURSE_COMMON)
   target_sources(app PRIVATE "${P13_COURSE_COMMON}/arduino_bootloader_touch.c")
+endif()
+
+if(P13_PCM_FIXTURE_DIR)
+  target_compile_definitions(app PRIVATE P13_PCM_PROBE)
+  target_include_directories(app PRIVATE "${P13_PCM_FIXTURE_DIR}")
+  target_sources(app PRIVATE src/pcm_probe.cpp)
 endif()
