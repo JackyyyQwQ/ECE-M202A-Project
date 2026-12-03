@@ -33,7 +33,7 @@ buffer and a communication budget? Adaptive selection is a hypothesis to test.
 | Request protocol, laptop link, real-audio replay | Next |
 | Compact MCU encoder (distilled DS-CNN) | Prototype, offline: 98.8% of reference event F1 at 1/7 the MACs ([report](docs/distillation_refine.md)) |
 | Online input normalisation | Causal 2 s min-max: 0.370 vs 0.390 event F1 with whole-clip scaling ([report](docs/distillation_refine.md#online-feasible-input-normalisation)) |
-| Encoder in int8 TFLite Micro | Benchmarked on the Nano with CMSIS-NN and a 25.5 KB model. Five-feature calls took 217.1 ms ([measurements](firmware/README.md#nano-encoder-measurement)) |
+| Encoder in int8 TFLite Micro | Benchmarked on the Nano with CMSIS-NN and a 25.5 KB model. Five-feature calls took 217.1 ms ([measurements](docs/nano_encoder_benchmark.md)) |
 | PCM refinement (REFINE) | Prototype, offline simulation on validation ([report](docs/distillation_refine.md)) |
 | Controller (early report / wait / REFINE) | Prototype, simulated online on validation ([report](docs/controller.md)) |
 | Earlier custom CNN + causal GRU and 200 ms refiner | Preliminary feasibility only ([report](docs/feasibility.md)) |

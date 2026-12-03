@@ -83,4 +83,4 @@ and 217.1 ms for five. All three retained outputs matched their desktop referenc
 in the three-feature probe. Five features leave 102.9 ms per 320 ms interval
 for preprocessing and I/O, with 256 ms of extra input wait for the oldest frame.
 The full PCM-to-feature path and five-feature output equivalence remain to be tested.
-[Nano measurements](../firmware/README.md#nano-encoder-measurement).
+[Nano measurements](nano_encoder_benchmark.md).
