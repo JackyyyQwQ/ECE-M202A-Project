@@ -168,3 +168,23 @@ The first export scores the per-frame int8 model on the development recordings.
 The five-frame export and PCM probe measure the candidate's board compute and
 check numeric agreement. Its firmware is under
 `output/nano-probe/cmsis-nn-block5-ds_w0125_window2-pcm/`.
+
+### Paced replay through the PCM ring buffer
+
+Reuse the width-0.125 fixture generated above. Build the paced replay test from
+the project root.
+
+```bash
+bash firmware/run probe-usb cmsis-nn 5 pcm ds_w0125_window2 paced
+```
+
+Flash `output/nano-probe/cmsis-nn-block5-ds_w0125_window2-pcm-paced/zephyr.bin`.
+The producer writes 256 samples to the two-second ring every 16 ms. The frontend
+waits for and reads centered PCM windows from that ring. The probe compares the
+same five blocks with desktop TFLite. It also verifies a 4,000-sample request
+that crosses the end of ring storage and checks that sample zero has expired.
+
+Keep the `pcm_paced`, `pcm_ring`, and `P13 PCM` lines. The ready times and
+captured sample counts show how far replay has advanced when each batch finishes.
+This short fixture tests pacing, data alignment, and the buffer read path.
+Run a longer stream to measure sustained throughput after transport integration.

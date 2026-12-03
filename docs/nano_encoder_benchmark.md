@@ -54,5 +54,17 @@ int8 model scored 0.3166 micro and 0.2083 macro event F1, versus 0.3612 and
 0.3184 for width 0.25.
 [Narrower model profile](../results/distill/ds_w0125_window2_block5_pcm_profile.json).
 
-Continuous PCM replay, feature delivery, and end-to-end deadline compliance
-remain to be measured.
+## Paced PCM replay
+
+The width-0.125 probe replayed 35,584 samples at 16 kHz through the two-second
+PCM ring on the Nano. All five blocks matched the desktop int8 inputs and
+outputs, with zero missed replay ticks. The first block was ready at 1,132 ms
+after replay started. The next four completed 320, 320, 321 and 319 ms apart.
+The gap between captured samples and the PCM needed for the completed block
+held at 2,816 samples while the capture source remained active. A 4,000-sample
+read spanning the wrap point matched the recording, and sample zero had expired.
+
+The linker reported 295,516 bytes of flash and 199,352 bytes of static RAM.
+This was a 2.224 s fixture with on-device checks. USB delivery, longer runs,
+and end-to-end deadline compliance remain to be measured.
+[Paced replay measurements](../results/distill/ds_w0125_window2_block5_pcm_paced.json).

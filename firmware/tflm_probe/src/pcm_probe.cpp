@@ -9,6 +9,9 @@
 #include <zephyr/sys/printk.h>
 
 #include "pcm_fixture.h"
+#ifdef P13_PACED_REPLAY
+#include "pcm_replay.h"
+#endif
 
 namespace {
 constexpr int fft_size = 2048;
@@ -37,14 +40,16 @@ struct FrontendCycles {
 	uint32_t normalize;
 };
 
-void prepare_frame(arm_rfft_fast_instance_f32 &fft, int frame, int8_t *target,
+void prepare_frame(arm_rfft_fast_instance_f32 &fft, const int16_t *pcm, int frame, int8_t *target,
 		   float scale, int zero_point, FrontendCycles &cycles)
 {
 	uint32_t start = k_cycle_get_32();
+	int left = frame * hop - fft_size / 2;
+	int first = std::max(left, 0);
 	for (int i = 0; i < fft_size; ++i) {
 		// Match the centered STFT's reflection at the beginning of the clip.
-		int sample = frame * hop + i - fft_size / 2;
-		fft_input[i] = fixture_pcm[std::abs(sample)] * (1.0f / 32768) * hamming[i];
+		int sample = left + i;
+		fft_input[i] = pcm[std::abs(sample) - first] * (1.0f / 32768) * hamming[i];
 	}
 	arm_rfft_fast_f32(&fft, fft_input, fft_output, 0);
 	uint32_t boundary = k_cycle_get_32();
@@ -108,22 +113,50 @@ int run_pcm_probe(tflite::MicroInterpreter &interpreter)
 	int mel_frame = 0;
 	int max_input_error = 0;
 	int max_output_error = 0;
+#ifdef P13_PACED_REPLAY
+	static int16_t pcm_window[fft_size];
+	int64_t replay_start_ms = k_uptime_get();
+	pcm_replay_start(fixture_pcm, sizeof(fixture_pcm) / sizeof(fixture_pcm[0]));
+#endif
 	for (int block = 0; block < blocks; ++block) {
 		uint32_t start = k_cycle_get_32();
 		FrontendCycles stage{};
+		uint32_t wait_cycles = 0;
 		int keep = block == 0 ? 0 : window - advance;
 		std::memmove(feature_window, feature_window + advance * bands, keep * bands);
 		for (int i = keep; i < window; ++i) {
-			prepare_frame(fft, mel_frame++, feature_window + i * bands,
+			int left = mel_frame * hop - fft_size / 2;
+			int first = std::max(left, 0);
+#ifdef P13_PACED_REPLAY
+			int end = std::max(left + fft_size, 1 - left);
+			uint32_t wait_start = k_cycle_get_32();
+			if (!pcm_replay_read(first, end - first, pcm_window)) {
+				printk("P13 PCM FAIL: ring read at mel frame %d\n", mel_frame);
+				return 1;
+			}
+			wait_cycles += k_cycle_get_32() - wait_start;
+			const int16_t *pcm = pcm_window;
+#else
+			const int16_t *pcm = fixture_pcm + first;
+#endif
+			prepare_frame(fft, pcm, mel_frame++, feature_window + i * bands,
 				      in->params.scale, in->params.zero_point, stage);
 		}
 		std::memcpy(in->data.int8, feature_window, sizeof(feature_window));
-		uint32_t frontend_cycles = k_cycle_get_32() - start;
+		uint32_t frontend_cycles = k_cycle_get_32() - start - wait_cycles;
 		int input_error = max_difference(in->data.int8, expected_input + block * advance * bands,
 						 window * bands);
 		start = k_cycle_get_32();
 		TfLiteStatus status = interpreter.Invoke();
 		uint32_t cnn_cycles = k_cycle_get_32() - start;
+#ifdef P13_PACED_REPLAY
+		uint32_t ready_ms = static_cast<uint32_t>(k_uptime_get() - replay_start_ms);
+		uint32_t captured = pcm_replay_captured();
+		int needed = (mel_frame - 1) * hop + fft_size / 2;
+		printk("pcm_paced=%d ready_ms=%u captured=%u needed=%d backlog_samples=%d read_wait_us=%u\n",
+		       block, ready_ms, captured, needed, static_cast<int>(captured) - needed,
+		       k_cyc_to_us_floor32(wait_cycles));
+#endif
 		if (status != kTfLiteOk) {
 			printk("P13 PCM FAIL: Invoke\n");
 			return 1;
@@ -142,6 +175,9 @@ int run_pcm_probe(tflite::MicroInterpreter &interpreter)
 		       k_cyc_to_us_floor32(stage.mel_db), k_cyc_to_us_floor32(stage.normalize));
 	}
 	bool pass = max_input_error <= 1 && max_output_error <= 1;
+#ifdef P13_PACED_REPLAY
+	pass = pcm_replay_verify() && pass;
+#endif
 	printk("P13 PCM %s\n", pass ? "PASS" : "FAIL");
 	return pass ? 0 : 1;
 }
