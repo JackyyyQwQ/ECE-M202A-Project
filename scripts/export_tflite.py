@@ -84,7 +84,7 @@ def windows(mel, frames):
     return np.stack([pad[:, 4 * t:4 * t + WINDOW].T for t in range(frames)])[..., None]
 
 
-def representative(count, seed, norm="clip", seconds=4.0):
+def representative(count, seed, norm="clip", seconds=4.0, window=WINDOW):
     """Calibration windows from the synthetic training audio, scaled as the student's input."""
     clip_norm = norm == "clip"
     synth = np.load(CACHE / ("synthetic.npz" if clip_norm else "synthetic_db.npz"))["mel" if clip_norm else "db"]
@@ -94,8 +94,8 @@ def representative(count, seed, norm="clip", seconds=4.0):
         clip = synth[rng.integers(len(synth))].astype(np.float32)
         if not clip_norm:
             clip = normalise(clip, norm, seconds, stats)
-        start = 4 * rng.integers(0, (clip.shape[1] - WINDOW) // 4)
-        yield [clip[:, start:start + WINDOW].T[None, ..., None]]
+        start = 4 * rng.integers(0, (clip.shape[1] - window) // 4)
+        yield [clip[:, start:start + window].T[None, ..., None]]
 
 
 def c_header(path, blob, name):
@@ -108,19 +108,48 @@ def c_header(path, blob, name):
         f"#define P13_MODEL_NAME \"{name}\"\n")
 
 
+def check_block(forward, blob, window, block_frames, probe):
+    """Check interior positions against aligned 40-frame passes and print desktop int8 goldens."""
+    block = forward(tf.constant(probe)).numpy()[0, TARGET:TARGET + block_frames, 0]
+    single = np.stack([
+        forward(tf.constant(probe[:, 4 * i:4 * i + WINDOW])).numpy()[0, TARGET, 0]
+        for i in range(block_frames)
+    ])
+    diff = np.max(np.abs(block - single))
+    print(f"Aligned float outputs vs independent 40-frame windows: max |diff| = {diff:.2e}")
+    assert diff < 1e-4, "Block positions do not match single-frame inference"
+
+    interpreter = tf.lite.Interpreter(model_content=blob, experimental_preserve_all_tensors=True)
+    interpreter.allocate_tensors()
+    inp = interpreter.get_input_details()[0]
+    out = interpreter.get_output_details()[0]
+    samples = (np.arange(window * 128) % 251 - 125).astype(np.int8).reshape(inp["shape"])
+    interpreter.set_tensor(inp["index"], samples)
+    interpreter.invoke()
+    features = interpreter.get_tensor(out["index"])[0, :, 0]
+    print(f"input={inp['quantization']} output={out['quantization']}")
+    for i in range(TARGET, TARGET + block_frames):
+        print(f"frame{i}={features[i].tobytes().hex()}")
+
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--run", required=True)
     parser.add_argument("--calibration", type=int, default=500, help="representative windows")
     parser.add_argument("--seed", type=int, default=2026)
+    parser.add_argument("--block-frames", type=int, choices=[3, 5],
+                        help="export a multi-frame benchmark model and print its desktop reference")
     args = parser.parse_args()
+    window = WINDOW + 4 * ((args.block_frames or 1) - 1)
+    name = f"{args.run}_block{args.block_frames}" if args.block_frames else args.run
     student, config = load_student(args.run)
     width, norm, norm_s = config["width"], config.get("norm", "clip"), config.get("norm_seconds", 4.0)
     print(f"student input normalisation: {norm}" + ("" if norm == "clip" else f" ({norm_s:g} s)"))
     forward = tf_forward(student)
 
     # 1. float TensorFlow graph == PyTorch student on the same window
-    probe = next(representative(1, args.seed, norm, norm_s))[0]
+    probe = next(representative(1, args.seed, norm, norm_s, window))[0]
     with torch.inference_mode():
         ref = student(torch.from_numpy(probe.transpose(0, 3, 1, 2)).float()).numpy()  # [1, 10, 128]
     diff = float(np.abs(forward(tf.constant(probe)).numpy()[:, :, 0, :] - ref).max())
@@ -128,19 +157,23 @@ def main():
     assert diff < 1e-3, "TensorFlow rebuild does not match the PyTorch student"
 
     # 2. int8 conversion
-    fn = tf.function(forward, input_signature=[tf.TensorSpec([1, WINDOW, 128, 1], tf.float32)])
+    fn = tf.function(forward, input_signature=[tf.TensorSpec([1, window, 128, 1], tf.float32)])
     converter = tf.lite.TFLiteConverter.from_concrete_functions([fn.get_concrete_function()], fn)
     converter.optimizations = [tf.lite.Optimize.DEFAULT]
-    converter.representative_dataset = lambda: representative(args.calibration, args.seed, norm, norm_s)
+    converter.representative_dataset = lambda: representative(args.calibration, args.seed, norm, norm_s, window)
     converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS_INT8]
     converter.inference_input_type = tf.int8
     converter.inference_output_type = tf.int8
     blob = converter.convert()
-    run = OUT / args.run
+    run = OUT / name
     run.mkdir(parents=True, exist_ok=True)
     (run / "student_int8.tflite").write_bytes(blob)
     FIRMWARE.mkdir(parents=True, exist_ok=True)
-    c_header(FIRMWARE / f"model_{args.run}.h", blob, args.run)
+    c_header(FIRMWARE / f"model_{name}.h", blob, name)
+    if args.block_frames:
+        check_block(forward, blob, window, args.block_frames, probe)
+        print(f"Saved {run / 'student_int8.tflite'} and {FIRMWARE / f'model_{name}.h'}")
+        return
     interp = tf.lite.Interpreter(model_content=blob)
     ops = sorted({op["op_name"] for op in interp._get_ops_details()})
     print(f"int8 model: {len(blob):,} bytes; ops: {', '.join(ops)}")

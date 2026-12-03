@@ -21,12 +21,108 @@ firmware/
   tflm_probe/  TFLM size probe for the int8 encoder
 ```
 
+## Nano encoder measurement
+
+The first run on the Nano matched all 128 desktop TFLite features. One
+invocation took 2.602 s. The probe used 126,532 bytes of flash and 88,760 bytes
+of static RAM, including a 65,536-byte tensor arena (47,076 bytes used).
+[Measurement and reference features](../results/distill/ds_w025_window2_nano_probe.json).
+
+The CMSIS-NN build also matched all 128 features. Across five invocations,
+the median was 155.273 ms and the maximum was 155.303 ms. It used 166,672
+bytes of flash and 88,760 bytes of static RAM, with 47,172 bytes of the
+65,536-byte arena in use. The median is about 16.8 times faster than the
+original single reference run and still exceeds the 64 ms feature interval.
+[CMSIS-NN measurements](../results/distill/ds_w025_window2_nano_cmsis_nn.json).
+
+Compare the reference and CMSIS-NN kernels on the same Nano and int8 model. From
+the repository root, build both variants using the course checkout described
+below.
+
+```bash
+bash firmware/run setup
+bash firmware/run probe-usb reference
+bash firmware/run probe-usb cmsis-nn
+```
+
+Test one variant at a time. Set `variant` to `reference` first and then to
+`cmsis-nn`. Close any serial monitor, double-tap the Nano's RESET, and list the
+bootloader port. Run BOSSA from the course checkout with the firmware binary
+built by this repository. Replace the example port with the one on your Mac.
+
+```bash
+variant=reference
+ls /dev/cu.usbmodem*
+"$COURSE_ZEPHYR_DIR/bin/bossac" -p /dev/cu.usbmodem101 -R -w -v -b "output/nano-probe/$variant/zephyr.bin"
+ls /dev/cu.usbmodem*
+screen /dev/cu.usbmodem101 115200
+```
+
+Use the port listed after the flash for `screen`. The probe waits for the host
+and times five invocations. Save the kernel name, all five times, median, max,
+arena usage and `frame4` from each log, and the Flash/RAM usage from each build.
+Press Ctrl-A, then K, and confirm to close screen before flashing the next
+variant. Compare each `frame4` with the saved `reference_hex`. For any mismatch,
+record how many features differ and the largest difference in signed int8 units.
+
+The 64 ms interval is the total time available to produce a feature frame in
+steady state. The probe measures CNN inference only. Below 64 ms, the difference
+is the time still available for preprocessing and other work. At or above
+64 ms, further encoder optimization is needed.
+
+### Multi-frame CNN benchmark
+
+The three-feature Nano probe matched all 384 desktop int8 values. Its median
+was 186.157 ms per call (62.052 ms per feature) and its maximum was 186.218 ms.
+That leaves 5.782 ms of the 192 ms block interval at the measured maximum.
+The probe used 55,364 bytes of its 81,920-byte arena.
+[Three-feature measurements](../results/distill/ds_w025_window2_block3_nano_probe.json).
+
+The five-feature Nano probe ran in 217.102 ms per call at both the median and
+maximum (43.420 ms per feature). The measured maximum leaves 102.898 ms of
+the 320 ms block interval. The probe used 63,556 bytes of its 81,920-byte
+arena. Comparison with the five-feature desktop output is pending.
+[Five-feature measurements](../results/distill/ds_w025_window2_block5_nano_probe.json).
+
+Run from the project root in the existing Conda environment. Start with three
+features per call. The five-feature variant uses the same commands with `5`
+in place of `3`.
+
+```bash
+.conda/bin/python scripts/export_tflite.py --run ds_w025_window2 --block-frames 3
+bash firmware/run probe-usb cmsis-nn 3
+```
+
+The exporter checks the interior float features against aligned 40-mel-frame
+windows and prints desktop int8 reference values. Save those `frame4` through
+`frame6` lines. Flash `output/nano-probe/cmsis-nn-block3/zephyr.bin` with
+the same procedure above and compare all three board outputs with the desktop
+references. Each wider model is calibrated again, so use its own references.
+
+Divide the board median by the number of features to estimate sustained CNN
+cost per feature. Also record the maximum invoke time and arena usage. Three
+features have a 192 ms compute interval and add 128 ms of input wait for
+the first feature relative to single-frame execution. Five have a 320 ms
+interval and add 256 ms. These measurements cover the CNN. Audio preprocessing,
+communication and the reporting deadline still need separate checks.
+
 ## Prerequisites
 
 - OrbStack or Docker Desktop running.
-- The course base image `m202a-zephyr:4.4.2`: in the
-  [course Zephyr folder](https://github.com/UCLA-ECEM202A/software/tree/83a3ac6ccf585b2b647d3d6c654b616de8c29cb8/zephyr),
-  run `./zephyr setup` once. It provides Zephyr 4.4.2, west 1.5.0 and the SDK.
+- On macOS, install the Xcode Command Line Tools to build the native BOSSA
+  uploader. The course checkout supplies its build script and the Zephyr image.
+
+From the project root, clone the pinned course revision into a sibling directory
+and prepare the dependencies. If you already have that checkout, start at
+`export` and use its path. Keep `COURSE_ZEPHYR_DIR` set in the terminal you use
+to build and flash.
+
+```bash
+git clone https://github.com/UCLA-ECEM202A/software.git ../course-software
+git -C ../course-software checkout --detach 83a3ac6ccf585b2b647d3d6c654b616de8c29cb8
+export COURSE_ZEPHYR_DIR="$(cd ../course-software/zephyr && pwd)"
+(cd "$COURSE_ZEPHYR_DIR" && ./zephyr setup && ./build-bossac-mac)
+```
 
 ## Commands (from the repository root)
 
@@ -37,8 +133,8 @@ bash firmware/run probe ds_w025            # TFLM probe on native_sim
 bash firmware/run probe-nano ds_w025 64    # build the probe for the Nano (no flashing), 64 KB arena
 ```
 
-`setup` builds the `p13-firmware` image once; it only adds the TFLM module, so it
-is quick. `sim` builds `app/` for `native_sim/native/64` and runs it; expect
+`setup` builds the `p13-firmware` image with TFLM, CMSIS-NN and CMSIS-DSP.
+`sim` builds `app/` for `native_sim/native/64` and runs it. Expect
 `P13 RING TEST PASS`. `sim-clean` forces a pristine build. Build files live in the
 Docker volume `p13-firmware-build`, not in the repository. Runs stop after
 `SIM_TIMEOUT` seconds (default 30). `probe-nano` builds for
@@ -46,8 +142,7 @@ Docker volume `p13-firmware-build`, not in the repository. Runs stop after
 second argument reserves the tensor arena in KB.
 
 `native_sim` time is simulated: it does not measure Nano execution speed, BLE
-throughput or energy. Nano builds and flashing will be added with the board step;
-until then the course launcher (`./zephyr build-usb APP`) remains the reference.
+throughput or energy. Use the USB probe above to measure the physical Nano.
 
 ## Earlier course checks
 

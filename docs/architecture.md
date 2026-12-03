@@ -45,7 +45,7 @@ action per candidate, using only pre-action information.
 |---|---|---|---|
 | Offline | Python, recorded WAV | Python paths | Quality vs lookahead and evidence value |
 | Simulation (in progress) | Zephyr native_sim; ring buffer done, replay next | Python receiver (next) | Buffer and protocol integration |
-| Hardware (planned) | Nano mic or paced replay | Same receiver over USB | Real runtime, memory, transfer |
+| Hardware (encoder probe tested) | Nano mic or paced replay | Same receiver over USB | Real runtime, memory, transfer |
 
 Native_sim does not measure Cortex-M execution time, radio performance or energy.
 
@@ -74,7 +74,13 @@ An earlier custom CNN + causal GRU with a 200 ms refiner did not beat a
 context-only control ([feasibility](feasibility.md)).
 
 Next: (1) significance tests and the deadline choice on development data; (2) request
-protocol and laptop link; (3) encoder on the Nano (memory, latency, online
-normalisation); (4) measured link round trip in the controller. Tune only on
+protocol and laptop link; (3) connect PCM replay and online normalization to the Nano encoder; (4) measured link round trip in the controller. Tune only on
 development data; score the public set once per frozen configuration. Minimum
 hardware target: Nano + laptop over USB, with paced replay as microphone fallback.
+
+On the Nano, CMSIS-NN took 155.3 ms for one retained feature, 186.2 ms for three,
+and 217.1 ms for five. All three retained outputs matched their desktop references
+in the three-feature probe. Five features leave 102.9 ms per 320 ms interval
+for preprocessing and I/O, with 256 ms of extra input wait for the oldest frame.
+The full PCM-to-feature path and five-feature output equivalence remain to be tested.
+[Nano measurements](../firmware/README.md#nano-encoder-measurement).

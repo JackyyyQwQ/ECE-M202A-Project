@@ -1,0 +1,23 @@
+{
+  "model": "ds_w025_window2",
+  "kernels": "cmsis-nn",
+  "input": "int8[i] = (i % 251) - 125",
+  "output_frame": 4,
+  "board_hex": "100c1113100f0d1013110f12110b0e121312140712140f110d0e111311100f1313130f09130d120e0d0e1210120f0d0e0d0f0d0f0f0a16101515110c1112100d120e10110e0e0c0d141510110d12100c1215151610110a0e0d150f100f100e0d0d0d0f0f0b10131312120f120f0e100d0c100e110d120f110e0d13120a0d1010",
+  "matching_features": 128,
+  "max_int8_difference": 0,
+  "invoke_us": [
+    155242,
+    155303,
+    155273,
+    155273,
+    155273
+  ],
+  "median_us": 155273,
+  "max_us": 155303,
+  "model_bytes": 25504,
+  "arena_used_bytes": 47172,
+  "arena_reserved_bytes": 65536,
+  "probe_flash_bytes": 166672,
+  "probe_ram_bytes": 88760
+}

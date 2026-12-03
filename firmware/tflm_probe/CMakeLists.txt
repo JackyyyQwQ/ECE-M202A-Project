@@ -6,6 +6,11 @@ project(tflm_probe)
 
 set(P13_MODEL ds_w025 CACHE STRING "student header src/model_<name>.h")
 set(P13_ARENA_KB 200 CACHE STRING "reserved tensor arena, KB")
+set(P13_BLOCK_FRAMES 1 CACHE STRING "number of interior feature frames to print")
 target_compile_definitions(app PRIVATE
-  "P13_MODEL_HEADER=\"model_${P13_MODEL}.h\"" P13_ARENA_KB=${P13_ARENA_KB})
+  "P13_MODEL_HEADER=\"model_${P13_MODEL}.h\"" P13_ARENA_KB=${P13_ARENA_KB} P13_BLOCK_FRAMES=${P13_BLOCK_FRAMES})
 target_sources(app PRIVATE src/main.cpp)
+
+if(P13_COURSE_COMMON)
+  target_sources(app PRIVATE "${P13_COURSE_COMMON}/arduino_bootloader_touch.c")
+endif()
