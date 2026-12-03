@@ -65,6 +65,66 @@ held at 2,816 samples while the capture source remained active. A 4,000-sample
 read spanning the wrap point matched the recording, and sample zero had expired.
 
 The linker reported 295,516 bytes of flash and 199,352 bytes of static RAM.
-This was a 2.224 s fixture with on-device checks. USB delivery, longer runs,
-and end-to-end deadline compliance remain to be measured.
+This was a 2.224 s fixture with on-device checks.
 [Paced replay measurements](../results/distill/ds_w0125_window2_block5_pcm_paced.json).
+
+## USB PCM retrieval
+
+After replay ended, the Mac requested 4,000 samples across the ring wrap
+point. All samples matched the recording. The request took 84.525 ms round
+trip and used 8,345 application bytes, including 8,000 PCM payload bytes.
+Expired and future requests returned their expected statuses in about 3 ms.
+This is one successful retrieval with a read-only ring and excludes host CNN
+inference. Retrieval during concurrent capture and feature streaming remains
+to be measured.
+[USB probe measurements](../results/distill/ds_w0125_window2_pcm_usb_probe.json).
+
+During paced replay and feature streaming, a 4,000-sample request took
+83.208 ms round trip and used 8,344 application bytes. The Mac verified all
+PCM samples and all five feature batches. The first gap after the request
+was 381 ms on the board and 382.008 ms at the host. Later host gaps were
+311.708–316.503 ms. With the same firmware and no PCM request, the first gap
+was 321 ms on the board and 320.304 ms on the host. In this pair of runs the
+request coincided with a 60 ms increase on the board and a 61.704 ms increase on
+the host. Both runs verified all five batches. Repeated runs are needed to
+estimate the distribution of this delay.
+[Concurrent USB measurements](../results/distill/ds_w0125_window2_pcm_usb_stream.json) ·
+[No-request control](../results/distill/ds_w0125_window2_pcm_usb_stream_no_request.json).
+
+The Mac also ran the frozen BiGRU on all 25 board features and reported event
+transitions from the USB stream. Host inference took 13.985 ms for the first
+batch and 1.083–1.553 ms for the next four. The event predictions from this
+short fixture are a functional check.
+[Immediate-report run](../results/distill/ds_w0125_window2_usb_detect_report.json).
+
+Waiting one additional feature batch also processed all 25 features. The
+first reported boundary was 312.520 ms later on the Mac. The first annotated
+speech onset is at 1.637 s. The nearby predicted onset shifted from 1.536 s
+with immediate reporting to 1.472 s with fixed lookahead, increasing the
+absolute error from 101 ms to 165 ms. This is a single short replay.
+[Fixed-lookahead run](../results/distill/ds_w0125_window2_usb_detect_lookahead1.json).
+
+A forced REFINE request fetched 4,096 samples and used 8,536 application
+bytes. The round trip took 82.462 ms and the host mel, CNN and BiGRU
+recomputation took another 22.959 ms. Replacing one feature suppressed the
+selected alarm score from 0.2671 to 0.0779. It also moved an already
+spurious speech onset earlier and produced a late Frying onset, a class
+that immediate reporting missed on this fixture. The PCM chunk used its own
+min/max scaling. This run validates the action path and illustrates mixed
+prediction changes on one clip.
+[Live REFINE run](../results/distill/ds_w0125_window2_usb_detect_refine.json).
+
+The adaptive policy with a nominal 1 s deadline reported 24 frames directly
+and refined one frame. It used 8,555 PCM application bytes and recorded zero
+nominal late frames. The refined speech score moved from 0.4080 to 0.4107.
+The reported event boundaries were identical to the immediate-report run.
+This clip did not show a boundary improvement from the adaptive policy.
+[Adaptive run](../results/distill/ds_w0125_window2_usb_detect_adaptive.json).
+
+At 1.2 s, the adaptive policy chose lookahead instead of refining sample
+14,336. It sent no PCM and recorded zero nominal late frames under the new
+deadline. The predicted offset of the early, unannotated speech segment moved
+from 1.024 s to 0.960 s. The host reported that offset 219.265 ms later than
+in the 1 s run. This demonstrates the effect of changing the deadline on
+action selection, latency and bytes for this fixture.
+[Adaptive run at 1.2 s](../results/distill/ds_w0125_window2_usb_detect_adaptive_1200ms.json).

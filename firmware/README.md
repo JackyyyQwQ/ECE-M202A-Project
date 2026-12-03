@@ -188,3 +188,16 @@ Keep the `pcm_paced`, `pcm_ring`, and `P13 PCM` lines. The ready times and
 captured sample counts show how far replay has advanced when each batch finishes.
 This short fixture tests pacing, data alignment, and the buffer read path.
 Run a longer stream to measure sustained throughput after transport integration.
+
+### USB PCM request probe
+
+Use the same paced fixture to build the USB request test.
+
+```bash
+bash firmware/run probe-usb cmsis-nn 5 pcm ds_w0125_window2 usb
+```
+
+Flash `output/nano-probe/cmsis-nn-block5-ds_w0125_window2-pcm-usb/zephyr.bin`.
+Open the port with the [Mac probe](../receiver/README.md#usb-pcm-request-probe).
+The device starts serving requests after the paced replay finishes and the
+on-device checks pass.

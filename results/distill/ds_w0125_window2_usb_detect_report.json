@@ -1,0 +1,92 @@
+{
+  "model": "ds_w0125_window2_block5",
+  "source_recording": "YzY_7jujh3t4_300.000_310.000.wav",
+  "policy": "report on batch arrival",
+  "passed": true,
+  "frames": 25,
+  "batches": [
+    {
+      "feature_first": 4096,
+      "captured": 18176,
+      "board_ready_ms": 1140,
+      "host_receive_ms": 1146.361,
+      "bigru_ms": 13.985,
+      "max_score": 0.9675,
+      "top_class": "Electric_shaver_toothbrush"
+    },
+    {
+      "feature_first": 9216,
+      "captured": 23296,
+      "board_ready_ms": 1461,
+      "host_receive_ms": 1466.701,
+      "bigru_ms": 1.208,
+      "max_score": 0.9233,
+      "top_class": "Electric_shaver_toothbrush"
+    },
+    {
+      "feature_first": 14336,
+      "captured": 28416,
+      "board_ready_ms": 1781,
+      "host_receive_ms": 1787.117,
+      "bigru_ms": 1.083,
+      "max_score": 0.9465,
+      "top_class": "Electric_shaver_toothbrush"
+    },
+    {
+      "feature_first": 19456,
+      "captured": 33536,
+      "board_ready_ms": 2101,
+      "host_receive_ms": 2107.593,
+      "bigru_ms": 1.324,
+      "max_score": 0.8211,
+      "top_class": "Electric_shaver_toothbrush"
+    },
+    {
+      "feature_first": 24576,
+      "captured": 35584,
+      "board_ready_ms": 2424,
+      "host_receive_ms": 2430.871,
+      "bigru_ms": 1.553,
+      "max_score": 0.9411,
+      "top_class": "Speech"
+    }
+  ],
+  "reports": [
+    {
+      "event": "Electric_shaver_toothbrush",
+      "boundary": "onset",
+      "audio_sample": 4096,
+      "score": 0.9579,
+      "audio_s": 0.256,
+      "host_report_ms": 1161.731
+    },
+    {
+      "event": "Speech",
+      "boundary": "onset",
+      "audio_sample": 9216,
+      "score": 0.6556,
+      "audio_s": 0.576,
+      "host_report_ms": 1467.953
+    },
+    {
+      "event": "Speech",
+      "boundary": "offset",
+      "audio_sample": 16384,
+      "score": 0.2311,
+      "audio_s": 1.024,
+      "host_report_ms": 1788.242
+    },
+    {
+      "event": "Speech",
+      "boundary": "onset",
+      "audio_sample": 24576,
+      "score": 0.8567,
+      "audio_s": 1.536,
+      "host_report_ms": 2432.473
+    }
+  ],
+  "active_at_end": [
+    "Electric_shaver_toothbrush",
+    "Speech"
+  ]
+}

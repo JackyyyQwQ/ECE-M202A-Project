@@ -30,12 +30,12 @@ buffer and a communication budget? Adaptive selection is a hypothesis to test.
 | Cross-check: official DCASE 2019 CNN+BiGRU | Done: reproduces its published 29.0% event F1 |
 | Bounded-lookahead sweep (wait 0 to 2 s) | Done on 916 validation clips ([results](docs/lookahead_sweep.md)) |
 | Nano PCM ring buffer | Done in native_sim: 13-case self-test on a synthetic signal ([firmware](firmware/README.md)) |
-| Request protocol, laptop link, real-audio replay | Next |
+| Request protocol, laptop link, real-audio replay | USB feature streaming and PCM retrieval verified on a paced Nano replay |
 | Compact MCU encoder (distilled DS-CNN) | Prototype, offline: 98.8% of reference event F1 at 1/7 the MACs ([report](docs/distillation_refine.md)) |
 | Online input normalisation | Causal 2 s min-max: 0.370 vs 0.390 event F1 with whole-clip scaling ([report](docs/distillation_refine.md#online-feasible-input-normalisation)) |
 | Encoder in int8 TFLite Micro | Fixed PCM to int8 features verified on the Nano. The narrower 17.7 KB model took up to 280.6 ms per five-frame block, including preprocessing ([measurements](docs/nano_encoder_benchmark.md)) |
 | PCM refinement (REFINE) | Prototype, offline simulation on validation ([report](docs/distillation_refine.md)) |
-| Controller (early report / wait / REFINE) | Prototype, simulated online on validation ([report](docs/controller.md)) |
+| Controller (early report / wait / REFINE) | Runs over USB on one short replay; multi-recording comparison pending ([hardware results](docs/nano_encoder_benchmark.md#usb-pcm-retrieval)) |
 | Earlier custom CNN + causal GRU and 200 ms refiner | Preliminary feasibility only ([report](docs/feasibility.md)) |
 
 ## Results so far
@@ -139,7 +139,7 @@ tests/        Feature range, timestamp export and custom-model checks
 results/      Committed score summaries and small figures
 docs/         Proposal, one-page architecture, evaluations, related work
 firmware/     Zephyr apps (ring buffer, TFLM size probe), toolchain image and launcher
-receiver/     Laptop runtime (planned; the controller is simulated in scripts/controller_sim.py)
+receiver/     Laptop USB receiver, BiGRU and deadline-aware controller
 configs/      Experiment settings (added with working runners)
 index.html    Project website (plain HTML, no build step)
 ```
@@ -150,8 +150,8 @@ index.html    Project website (plain HTML, no build step)
 2. **Zephyr native_sim + Python receiver**: the ring buffer runs and passes its
    self-test in native_sim (`bash firmware/run sim`); replay, protocol and the
    Python link are next.
-3. **Nano + Zephyr over USB**: fixed PCM frontend and encoder measured.
-   Paced PCM replay, capture and receiver integration are next.
+3. **Nano + Zephyr over USB**: paced PCM replay, feature streaming, PCM retrieval,
+   and all three controller actions verified on hardware. Live mic capture remains.
 
 The toolchain comes from the
 [course Zephyr repository](https://github.com/UCLA-ECEM202A/software/tree/83a3ac6ccf585b2b647d3d6c654b616de8c29cb8/zephyr);
@@ -165,14 +165,14 @@ Use the physical Nano to measure execution speed, radio performance and energy.
    first 0.5 s ([results](docs/lookahead_sweep.md)). Next: tune hysteresis there and
    define the reporting deadline.
 2. **Device path.** Ring buffer done (valid, overwritten, not-yet-recorded,
-   wraparound and slow-transfer cases pass in native_sim). Next: native_sim to
-   Python link, request protocol and real-audio replay.
+   wraparound and slow-transfer cases pass in native_sim). Paced replay and USB
+   retrieval verified on the Nano. Next: longer replay and mic capture.
 3. **Compact encoder and refinement.** Offline prototypes and int8 TFLM probe done
    ([report](docs/distillation_refine.md)); online-feasible input normalisation chosen
-   (causal 2 s min-max). Controller replay completed on 916 validation clips. The Nano fixed-PCM probe is complete. Next: connect paced replay to the ring buffer and measure sustained throughput.
-4. **Controller.** Policy A simulated on the development set ([report](docs/controller.md)).
-   Next: bootstrap confidence intervals, shorter deadlines, early-report threshold
-   sweep and flip rate, measured BLE round trip; then one run on the public set.
+   (causal 2 s min-max). Controller replay completed on 916 validation clips. The Nano has run paced PCM replay and sent features over USB. Next: longer recordings and a sustained throughput check.
+4. **Controller.** The earlier policy was simulated on the development set ([report](docs/controller.md)).
+   The live policy changed actions when the deadline changed on one recording.
+   Next: compare fixed and adaptive policies on multiple labeled recordings.
 
 Evaluation rules: tune thresholds, lookahead and controller only on development
 data; score the public evaluation set once per frozen configuration. Count waiting,

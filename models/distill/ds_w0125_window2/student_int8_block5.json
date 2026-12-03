@@ -1,0 +1,9 @@
+{
+  "firmware_model": "ds_w0125_window2_block5",
+  "model_sha256": "94ff10d1e983ca529249372ce2db44f603b827d94f6bf6255fceb9cf60406a6e",
+  "output_scale": 0.11483673751354218,
+  "output_zero_point": 9,
+  "feature_dimensions": 128,
+  "sample_rate_hz": 16000,
+  "feature_stride_samples": 1024
+}

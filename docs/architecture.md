@@ -45,7 +45,7 @@ action per candidate, using only pre-action information.
 |---|---|---|---|
 | Offline | Python, recorded WAV | Python paths | Quality vs lookahead and evidence value |
 | Simulation (in progress) | Zephyr native_sim; ring buffer done, replay next | Python receiver (next) | Buffer and protocol integration |
-| Hardware (encoder probe tested) | Nano mic or paced replay | Same receiver over USB | Real runtime, memory, transfer |
+| Hardware (paced replay verified) | Nano replay, encoder and PCM ring | USB BiGRU receiver and controller | Real runtime, memory and transfer |
 
 Native_sim does not measure Cortex-M execution time, radio performance or energy.
 
@@ -73,17 +73,16 @@ by 40-45% at equal or better event F1 ([controller](controller.md)).
 An earlier custom CNN + causal GRU with a 200 ms refiner did not beat a
 context-only control ([feasibility](feasibility.md)).
 
-Next: (1) significance tests and the deadline choice on development data; (2) request
-protocol and laptop link; (3) connect paced PCM replay to the ring buffer and
-measure sustained throughput; (4) use measured link round trips in the controller. Tune only on
-development data; score the public set once per frozen configuration. Minimum
-hardware target: Nano + laptop over USB, with paced replay as microphone fallback.
+The live USB controller and all three actions ran on a short labeled replay.
+At 1 s it requested PCM for a frame, and at 1.2 s it waited for another batch.
+Next, compare policies on multiple labeled recordings and measure longer
+streams and live capture. Tune on development data before scoring the public set.
 
 On the Nano, CMSIS-NN took 155.3 ms for one retained feature, 186.2 ms for three,
 and 217.1 ms for five. All three retained outputs matched their desktop references
 in the three-feature probe. Five features leave 102.9 ms per 320 ms interval
 for preprocessing and I/O, with 256 ms of extra input wait for the oldest frame.
 With preprocessing included on a fixed PCM clip, the narrower model ran in at
-most 280.6 ms per five features and matched all desktop int8 outputs. Paced
-replay, capture and end-to-end transfer timing remain to be verified.
+most 280.6 ms per five features and matched all desktop int8 outputs. The paced
+fixture also verified concurrent PCM retrieval and feature streaming over USB.
 [Nano measurements](nano_encoder_benchmark.md).

@@ -113,6 +113,11 @@ int run_pcm_probe(tflite::MicroInterpreter &interpreter)
 	int mel_frame = 0;
 	int max_input_error = 0;
 	int max_output_error = 0;
+#ifdef P13_PCM_STREAM
+	if (!pcm_replay_start_stream()) {
+		return 1;
+	}
+#endif
 #ifdef P13_PACED_REPLAY
 	static int16_t pcm_window[fft_size];
 	int64_t replay_start_ms = k_uptime_get();
@@ -131,7 +136,11 @@ int run_pcm_probe(tflite::MicroInterpreter &interpreter)
 			int end = std::max(left + fft_size, 1 - left);
 			uint32_t wait_start = k_cycle_get_32();
 			if (!pcm_replay_read(first, end - first, pcm_window)) {
+#ifdef P13_PCM_STREAM
+				pcm_replay_end_stream(false);
+#else
 				printk("P13 PCM FAIL: ring read at mel frame %d\n", mel_frame);
+#endif
 				return 1;
 			}
 			wait_cycles += k_cycle_get_32() - wait_start;
@@ -143,22 +152,28 @@ int run_pcm_probe(tflite::MicroInterpreter &interpreter)
 				      in->params.scale, in->params.zero_point, stage);
 		}
 		std::memcpy(in->data.int8, feature_window, sizeof(feature_window));
-		uint32_t frontend_cycles = k_cycle_get_32() - start - wait_cycles;
+		[[maybe_unused]] uint32_t frontend_cycles = k_cycle_get_32() - start - wait_cycles;
 		int input_error = max_difference(in->data.int8, expected_input + block * advance * bands,
 						 window * bands);
 		start = k_cycle_get_32();
 		TfLiteStatus status = interpreter.Invoke();
-		uint32_t cnn_cycles = k_cycle_get_32() - start;
+		[[maybe_unused]] uint32_t cnn_cycles = k_cycle_get_32() - start;
 #ifdef P13_PACED_REPLAY
 		uint32_t ready_ms = static_cast<uint32_t>(k_uptime_get() - replay_start_ms);
 		uint32_t captured = pcm_replay_captured();
+#ifndef P13_PCM_STREAM
 		int needed = (mel_frame - 1) * hop + fft_size / 2;
 		printk("pcm_paced=%d ready_ms=%u captured=%u needed=%d backlog_samples=%d read_wait_us=%u\n",
 		       block, ready_ms, captured, needed, static_cast<int>(captured) - needed,
 		       k_cyc_to_us_floor32(wait_cycles));
 #endif
+#endif
 		if (status != kTfLiteOk) {
+#ifdef P13_PCM_STREAM
+			pcm_replay_end_stream(false);
+#else
 			printk("P13 PCM FAIL: Invoke\n");
+#endif
 			return 1;
 		}
 		int output_error = max_difference(out->data.int8 + first_output * bands,
@@ -166,6 +181,13 @@ int run_pcm_probe(tflite::MicroInterpreter &interpreter)
 						  output_frames * bands);
 		max_input_error = std::max(max_input_error, input_error);
 		max_output_error = std::max(max_output_error, output_error);
+#ifdef P13_PCM_STREAM
+		if (!pcm_replay_send_features((block * advance + 4 * first_output) * hop,
+					      captured, ready_ms, out->data.int8 + first_output * bands)) {
+			pcm_replay_end_stream(false);
+			return 1;
+		}
+#else
 		printk("pcm_block=%d first_feature_sample=%d frontend_us=%u cnn_us=%u input_max_lsb=%d output_max_lsb=%d\n",
 		       block, (block * advance + 4 * first_output) * hop,
 		       k_cyc_to_us_floor32(frontend_cycles), k_cyc_to_us_floor32(cnn_cycles),
@@ -173,11 +195,21 @@ int run_pcm_probe(tflite::MicroInterpreter &interpreter)
 		printk("pcm_profile=%d window_fft_us=%u magnitude_us=%u mel_db_us=%u normalize_us=%u\n",
 		       block, k_cyc_to_us_floor32(stage.window_fft), k_cyc_to_us_floor32(stage.magnitude),
 		       k_cyc_to_us_floor32(stage.mel_db), k_cyc_to_us_floor32(stage.normalize));
+#endif
 	}
 	bool pass = max_input_error <= 1 && max_output_error <= 1;
 #ifdef P13_PACED_REPLAY
 	pass = pcm_replay_verify() && pass;
 #endif
+#ifdef P13_PCM_STREAM
+	pcm_replay_end_stream(pass);
+#else
 	printk("P13 PCM %s\n", pass ? "PASS" : "FAIL");
+#ifdef P13_PCM_USB
+	if (pass) {
+		pcm_replay_serve_usb();
+	}
+#endif
+#endif
 	return pass ? 0 : 1;
 }
