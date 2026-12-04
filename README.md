@@ -6,7 +6,7 @@
 [Proposal](docs/proposal.md) · [Architecture](docs/architecture.md) ·
 [Detector evaluation](docs/dcase2019_model_comparison.md) ·
 [Compact encoder](docs/distillation_refine.md) · [Controller](docs/controller.md) ·
-[Related work](docs/references.md) · [Team handoff](docs/handoff.md)
+[Related work](docs/references.md)
 
 ## Overview
 

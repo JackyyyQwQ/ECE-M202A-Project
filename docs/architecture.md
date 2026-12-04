@@ -62,4 +62,4 @@ initial adaptive policy on timely boundary F1 at 1.0 s and 1.2 s. In a separate
 accuracy-only comparison, using labels to select the best tested PCM location
 raised boundary F1 from 35.88% to 38.73% at the same request count. The next
 controller experiment tests position selection using only the received batch.
-[Replay evaluation](controller_usb_replay.md) · [Team handoff](handoff.md)
+[Replay evaluation](controller_usb_replay.md)
