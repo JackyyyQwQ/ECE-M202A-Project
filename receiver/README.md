@@ -1,19 +1,10 @@
-# Laptop receiver — planned
+# Laptop receiver
 
-The online receiver is not implemented. It will accept timestamped features,
-maintain causal detector state, and choose REPORT, bounded LOOKAHEAD via BiGRU,
-or PCM REFINE. BiGRU and controller are planned; compare paths before selection.
-Run it as a normal Python process; it does not need Zephyr. Keep the same model
-and request logic when replacing a simulated device with the Nano over USB.
-
-Offline model definitions currently live in `models/`. In particular, the support
-score in the refiner is computed after retrieval and cannot serve as a free
-pre-request decision signal. See [architecture](../docs/architecture.md).
-
-Use only received features for bounded bidirectional inference, aligned to the
-original target interval. Waiting and inference count toward the reporting deadline.
-The first controller selects one action per candidate. Keep the context-only
-control and compare refinement with a similar-duration lookahead.
+`usb_detect.py` reads timestamped features over USB and runs the DCASE 2023
+BiGRU on the Mac. The controller can report immediately, wait for the next
+feature batch, or retrieve buffered PCM and recompute a feature. All three
+actions ran on a short Nano replay. Use the desktop replay commands below
+for multi-recording policy comparisons. [Architecture](../docs/architecture.md)
 
 ## USB PCM request probe
 
@@ -43,15 +34,19 @@ responses are used.
 
 ## Features and PCM over USB
 
-Build and flash the stream variant with the same width-0.125 fixture:
+Generate the short width-0.125 fixture and build the stream firmware from the
+project root. Set up the container and flashing tool as described in the
+[firmware guide](../firmware/README.md).
 
 ```bash
+.conda/bin/python scripts/prepare_pcm_probe.py --run ds_w0125_window2 \
+  data/raw/dcase2019_validation_youtube/wav/YzY_7jujh3t4_300.000_310.000.wav
 bash firmware/run probe-usb cmsis-nn 5 pcm ds_w0125_window2 stream
 ```
 
 Use `output/nano-probe/cmsis-nn-block5-ds_w0125_window2-pcm-stream/zephyr.bin`.
 Close any serial monitor before running the receiving script. It opens the
-serial port and verifies all five feature batches against the desktop fixture.
+serial port and verifies every feature batch against the desktop fixture.
 
 ```bash
 python3 receiver/pcm_usb_probe.py /dev/cu.usbmodem1101 --stream
@@ -128,3 +123,104 @@ counts PCM bytes and nominal late frames. Timing uses the host's receipt of
 the stream marker as an approximate replay start, and the action costs are
 estimates, so this is a policy smoke test. It does not establish deadline
 compliance on a validation collection.
+
+### Save and compare labeled runs
+
+Reset the board before each run. Use the WAV filename that was used to
+generate the board fixture. For the current fixture, run the following once
+for immediate reporting and once for adaptive reporting.
+
+```bash
+clip=YzY_7jujh3t4_300.000_310.000.wav
+.conda/bin/python -u receiver/usb_detect.py /dev/cu.usbmodem1101 \
+  --clip "$clip" --trace output/usb-eval/report.json
+```
+
+After resetting the board, replace `report.json` with `adaptive.json` and
+append `--adaptive`. For fixed lookahead, write `lookahead.json` and append
+`--lookahead-batches 1`. To compare two or more captured policies, use the same
+deadline and pass their trace paths:
+
+```bash
+.conda/bin/python receiver/score_usb_traces.py \
+  data/raw/dcase2019_validation_youtube/validation.tsv \
+  output/usb-eval/{report,adaptive,lookahead}.json --deadline-ms 1000
+```
+
+Boundary scoring matches onsets and offsets separately, by class, within
+200 ms for onset or the greater of 200 ms and 20% of event length for offset.
+Only annotated boundaries inside the emitted feature span are eligible.
+Timely boundary scoring also requires reports within the specified deadline
+after the annotated boundary, using the stream marker as the approximate
+host time origin. Late matches count as missed boundaries and unmatched
+predictions in the timely metric. Pass more traces to compare policies
+across multiple recordings with the same model and coverage.
+
+### Multi-recording replay with measured timing
+
+Run the released five-frame int8 model and the same BiGRU at desktop scale.
+The replay uses the Nano and USB measurements for feature arrival and PCM
+retrieval time. It runs immediate report, fixed lookahead, uncertainty-only
+REFINE, adaptive without PCM, and adaptive with PCM.
+
+```bash
+.conda/bin/python -u receiver/replay_controller_eval.py --limit 25
+.conda/bin/python -u receiver/replay_controller_eval.py
+```
+
+The output records selected validation recordings, timing assumptions, total
+request and response bytes, boundary scores, average frame delay, and paired
+95% bootstrap confidence intervals for timely boundary F1 differences versus immediate
+report. All policies at a given deadline use the same recordings and feature
+coverage. PCM policies share a 9,000-byte cap per recording. The replay assumes
+one fixed REFINE round trip, no link losses, and carries the measured concurrent
+request penalty to later batches. Use the USB receiver to confirm representative
+cases on hardware.
+
+To compare replacing one feature with replacing every available feature
+in the same PCM interval, run:
+
+```bash
+.conda/bin/python -u receiver/replay_controller_eval.py \
+  --deadlines 1000 --policies report uncertainty-refine uncertainty-refine-span \
+  --output output/controller/refine_span.json
+```
+
+Use the `boundary` scores for this comparison. These three policies select
+actions independently of the deadline. With the default byte cap, both
+REFINE policies must request the same frames and PCM intervals. Earlier
+reports stay fixed when the span variant replaces their input features.
+
+To isolate how much PCM context the full CNN needs for one replacement:
+
+```bash
+.conda/bin/python -u receiver/replay_controller_eval.py \
+  --deadlines 1000 --policies report refine-context256 refine-context448 \
+  --pcm-budget-bytes 16000 --output output/controller/refine_context.json
+```
+
+Both REFINE variants require the longer interval to be available and pick
+the same target. They replace one feature and use identical arrival
+times. Use the `boundary` scores. This quality experiment omits request
+delay and contention, so its timing metrics do not describe live REFINE.
+
+To test whether selecting a different PCM interval could improve REFINE:
+
+```bash
+.conda/bin/python -u receiver/replay_controller_eval.py --position-oracle 6 \
+  --output output/controller/refine_position_oracle.json
+```
+
+This replay tries up to six feasible positions per clip, including the
+uncertainty policy's position. Every trial fetches 256 ms of PCM and
+replaces one feature. The position oracle uses labels after replay to
+pick the best trial, including a comparison with the same request count
+as the uncertainty policy. It measures potential accuracy under the
+tested positions and sets aside reporting deadlines and request delay.
+
+For a longer board replay, regenerate the fixture with
+`scripts/prepare_pcm_probe.py --run ds_w0125_window2 --blocks 20 path/to/clip.wav`
+using the project Conda interpreter, then rebuild the stream variant. This
+uses the first 7.024 s of the WAV and checks all 20 batches. Pick a recording
+whose labeled boundaries land inside the emitted feature span. The default
+five-batch fixture remains the reproducible short test.

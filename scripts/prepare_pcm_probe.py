@@ -1,6 +1,7 @@
 """Build a local Nano PCM fixture and Python references from a validation WAV."""
 
 import argparse
+from pathlib import Path
 
 import numpy as np
 import soundfile as sf
@@ -25,13 +26,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("wav", help="a validation WAV of at least 2.224 seconds")
     parser.add_argument("--run", default="ds_w025_window2", help="student run to use for the five-frame reference")
+    parser.add_argument("--blocks", type=int, default=5,
+                        help="number of five-feature batches (5–28, each extra batch adds 320 ms)")
+    parser.add_argument("--output", type=Path, help="write a fixture to a separate file")
     args = parser.parse_args()
+    if not 5 <= args.blocks <= 28:
+        parser.error("--blocks must be between 5 and 28")
     audio, rate = sf.read(args.wav, dtype="float32", always_2d=True)
     audio = torch.from_numpy(audio.mean(axis=1))
     if rate != 16000:
         audio = torchaudio.functional.resample(audio, rate, 16000)
 
-    window, blocks, advance = 56, 5, 20
+    window, blocks, advance = 56, args.blocks, 20
     frames = window + (blocks - 1) * advance
     samples = (frames - 1) * 256 + 1024
     if audio.numel() < samples:
@@ -82,7 +88,7 @@ def main():
     probe_root = ROOT / "output/nano-probe"
     if args.run != "ds_w025_window2":
         probe_root = probe_root / "fixtures" / args.run
-    dest = probe_root / "pcm_fixture.h"
+    dest = args.output or probe_root / "pcm_fixture.h"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text("#pragma once\n#include <stdint.h>\n" + "".join(c_array(*entry) for entry in arrays))
     print(f"Saved {dest} ({samples} PCM samples, {blocks} reference blocks)")

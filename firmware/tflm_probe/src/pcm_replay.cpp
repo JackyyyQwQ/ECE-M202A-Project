@@ -91,7 +91,7 @@ bool pcm_replay_verify()
 	if (recording_count <= capacity || recording_count < request_samples) {
 		return false;
 	}
-	// The 250 ms interval straddles the physical end of the ring on this fixture.
+	// Read the newest 250 ms. This spans the wrap point on the default fixture.
 	uint32_t start = recording_count - request_samples;
 	pcm_transfer transfer{};
 	pcm_status status = pcm_transfer_begin(&transfer, &ring, 1, start, request_samples);

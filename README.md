@@ -6,7 +6,7 @@
 [Proposal](docs/proposal.md) · [Architecture](docs/architecture.md) ·
 [Detector evaluation](docs/dcase2019_model_comparison.md) ·
 [Compact encoder](docs/distillation_refine.md) · [Controller](docs/controller.md) ·
-[Related work](docs/references.md)
+[Related work](docs/references.md) · [Team handoff](docs/handoff.md)
 
 ## Overview
 
@@ -34,8 +34,8 @@ buffer and a communication budget? Adaptive selection is a hypothesis to test.
 | Compact MCU encoder (distilled DS-CNN) | Prototype, offline: 98.8% of reference event F1 at 1/7 the MACs ([report](docs/distillation_refine.md)) |
 | Online input normalisation | Causal 2 s min-max: 0.370 vs 0.390 event F1 with whole-clip scaling ([report](docs/distillation_refine.md#online-feasible-input-normalisation)) |
 | Encoder in int8 TFLite Micro | Fixed PCM to int8 features verified on the Nano. The narrower 17.7 KB model took up to 280.6 ms per five-frame block, including preprocessing ([measurements](docs/nano_encoder_benchmark.md)) |
-| PCM refinement (REFINE) | Prototype, offline simulation on validation ([report](docs/distillation_refine.md)) |
-| Controller (early report / wait / REFINE) | Runs over USB on one short replay; multi-recording comparison pending ([hardware results](docs/nano_encoder_benchmark.md#usb-pcm-retrieval)) |
+| PCM refinement (REFINE) | 256 ms PCM retrieval and single-feature replacement verified on one short Nano replay |
+| Controller (early report / wait / REFINE) | Three actions exercised over USB; policies compared in a [916-recording desktop replay](docs/controller_usb_replay.md) |
 | Earlier custom CNN + causal GRU and 200 ms refiner | Preliminary feasibility only ([report](docs/feasibility.md)) |
 
 ## Results so far
@@ -172,7 +172,7 @@ Use the physical Nano to measure execution speed, radio performance and energy.
    (causal 2 s min-max). Controller replay completed on 916 validation clips. The Nano has run paced PCM replay and sent features over USB. Next: longer recordings and a sustained throughput check.
 4. **Controller.** The earlier policy was simulated on the development set ([report](docs/controller.md)).
    The live policy changed actions when the deadline changed on one recording.
-   Next: compare fixed and adaptive policies on multiple labeled recordings.
+   The [916-recording replay with measured USB timing](docs/controller_usb_replay.md) found that immediate reporting beat the initial adaptive controller on timely boundary F1 at both deadlines. Without deadline scoring, labeling the best of six tested REFINE positions raised boundary F1 from 35.88% to 38.73% at the same request count.
 
 Evaluation rules: tune thresholds, lookahead and controller only on development
 data; score the public evaluation set once per frozen configuration. Count waiting,

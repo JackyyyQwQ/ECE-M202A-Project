@@ -6,6 +6,7 @@ import json
 import sys
 import time
 from collections import deque
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -57,6 +58,14 @@ def predict(model, features):
     return torch.sigmoid(model.dense(context))[0].numpy()
 
 
+def encode_pcm_features(model, mel, pcm):
+    """Full-CNN features of an aligned chunk using chunk-local min/max."""
+    wave = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768
+    log_mel = normalized_mel(torch.from_numpy(wave)[None], mel)[:, :, :len(wave) // mel.hop_length]
+    return model.cnn(log_mel.transpose(1, 2).unsqueeze(1))[0, :, :, 0].transpose(0, 1)
+
+
+
 def refine_frame(reader, model, mel, features, scores, first, frame, label, stride,
                  timeout, on_feature):
     """Replace one chosen feature with the full CNN output from aligned PCM."""
@@ -70,19 +79,14 @@ def refine_frame(reader, model, mel, features, scores, first, frame, label, stri
              "score_before": round(float(scores[frame, label]), 4)}
     if status == "OK":
         begin = time.monotonic()
-        wave = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768
-        # The board has not sent rolling mel min/max. Use the fetched chunk's
-        # own min/max, and keep exactly four aligned output frames' worth of mel.
-        log_mel = normalized_mel(torch.from_numpy(wave)[None], mel)[:, :, :count // mel.hop_length]
-        encoded = model.cnn(log_mel.transpose(1, 2).unsqueeze(1))
-        replacement = encoded[0, :, (sample - start) // stride, 0]
+        replacement = encode_pcm_features(model, mel, pcm)[(sample - start) // stride]
         batch, index = divmod(frame, len(features[0]))
         features[batch][index] = replacement
         scores = predict(model, features)
         trace["compute_ms"] = round((time.monotonic() - begin) * 1000, 3)
         trace["score_after"] = round(float(scores[frame, label]), 4)
     print(json.dumps(trace), flush=True)
-    return scores, wire_bytes
+    return scores, trace
 
 
 def main():
@@ -97,7 +101,11 @@ def main():
     policy.add_argument("--adaptive", action="store_true", help="choose REPORT, LOOKAHEAD or REFINE online")
     parser.add_argument("--deadline-ms", type=float, default=1000)
     parser.add_argument("--pcm-budget-bytes", type=int, default=9000, help="total adaptive PCM request/response budget")
+    parser.add_argument("--trace", type=Path, help="save a JSON report for scoring")
+    parser.add_argument("--clip", help="exact WAV filename in the validation annotations")
     args = parser.parse_args()
+    if args.trace and not args.clip:
+        parser.error("--trace requires --clip")
     if args.deadline_ms <= 0 or args.pcm_budget_bytes < 0:
         parser.error("Deadline must be positive and byte budget must be nonnegative")
 
@@ -124,6 +132,10 @@ def main():
     waited = None
     pcm_bytes = 0
     late_frames = 0
+    frame_reports = []
+    boundary_reports = []
+    decisions = []
+    refinements = []
 
     def report_until(stop, ready_ms, terminal=False):
         nonlocal reported, late_frames
@@ -133,12 +145,20 @@ def main():
             # The host stream header is an approximate replay start marker.
             nominal_delay_ms = report_ms - (sample + stride) * 1000 / rate
             late_frames += nominal_delay_ms > args.deadline_ms
+            if args.trace:
+                frame_reports.append({
+                    "audio_sample": sample,
+                    "host_report_ms": round(report_ms, 3),
+                    "terminal_flush": terminal,
+                    "scores": [round(float(value), 6) for value in scores[idx]],
+                })
             for event in reporter.accept(scores[idx], sample):
                 event["audio_s"] = sample / rate
                 event["host_report_ms"] = round(report_ms, 3)
                 event["board_context_ready_ms"] = ready_ms
                 event["terminal_flush"] = terminal
                 event["nominal_frame_end_delay_ms"] = round(nominal_delay_ms, 3)
+                boundary_reports.append(event)
                 print(json.dumps(event), flush=True)
         print(f"report_first={first_sample + reported * stride} frames={stop - reported} "
               f"board_context_ready_ms={ready_ms} host_report_ms={report_ms:.3f} "
@@ -186,10 +206,11 @@ def main():
             )
             if args.refine_probe and frame_count == 0:
                 frame, label = np.unravel_index(np.abs(scores - 0.5).argmin(), scores.shape)
-                scores, cost = refine_frame(reader, model, mel, features, scores,
+                scores, refinement = refine_frame(reader, model, mel, features, scores,
                                             first_sample, int(frame), int(label), stride,
                                             args.timeout, on_feature)
-                pcm_bytes += cost
+                refinements.append(refinement)
+                pcm_bytes += refinement["wire_bytes"]
 
             frame_count += len(feature_batch)
             if not args.adaptive:
@@ -215,16 +236,19 @@ def main():
                 pcm_available = pcm_start >= oldest_estimate and pcm_start + 4 * stride <= captured
                 action, reason = choose_action(float(margins[label]), slack_ms, pcm_available,
                                                args.pcm_budget_bytes - pcm_bytes, waited == reported)
-                print(json.dumps({"decision": action, "audio_sample": sample, "class": CLASSES[label],
-                                  "score": round(float(scores[reported, label]), 4),
-                                  "slack_ms": round(slack_ms, 3), "reason": reason}), flush=True)
+                decision = {"decision": action, "audio_sample": sample, "class": CLASSES[label],
+                            "score": round(float(scores[reported, label]), 4),
+                            "slack_ms": round(slack_ms, 3), "reason": reason}
+                decisions.append(decision)
+                print(json.dumps(decision), flush=True)
                 if action == "LOOKAHEAD":
                     waited = reported
                     break
                 if action == "REFINE":
-                    scores, cost = refine_frame(reader, model, mel, features, scores, first_sample,
+                    scores, refinement = refine_frame(reader, model, mel, features, scores, first_sample,
                                                 reported, label, stride, args.timeout, on_feature)
-                    pcm_bytes += cost
+                    refinements.append(refinement)
+                    pcm_bytes += refinement["wire_bytes"]
                 report_until(reported + 1, board_ready_ms)
 
         if frame_count > reported:
@@ -233,6 +257,20 @@ def main():
     if frame_count == 0:
         raise ValueError("Nano finished without sending any features")
     active = [label for label, is_active in zip(CLASSES, reporter.active) if is_active]
+    if args.trace:
+        policy_name = ("adaptive" if args.adaptive else "refine-probe" if args.refine_probe else
+                       "lookahead-one-batch" if args.lookahead_batches else "report")
+        args.trace.parent.mkdir(parents=True, exist_ok=True)
+        args.trace.write_text(json.dumps({
+            "clip": args.clip, "policy": policy_name, "model": config["firmware_model"],
+            "deadline_ms": args.deadline_ms, "pcm_budget_bytes": args.pcm_budget_bytes,
+            "pcm_wire_bytes": pcm_bytes, "sample_rate_hz": rate, "feature_stride_samples": stride,
+            "coverage_samples": [first_sample, next_sample], "classes": list(CLASSES),
+            "host_time_origin": "receipt of stream header; approximate replay start",
+            "frames": frame_reports, "events": boundary_reports, "decisions": decisions,
+            "refinements": refinements,
+        }, indent=2) + "\n")
+        print(f"Saved {args.trace}")
     print(f"P13 USB DETECT PASS frames={frame_count} nominal_late_frames={late_frames} "
           f"pcm_wire_bytes={pcm_bytes} active_at_end={json.dumps(active)}")
 
