@@ -1,0 +1,1895 @@
+{
+  "runs": [
+    {
+      "run": "long-refine.oMNmHV",
+      "fixture": "long",
+      "policy": "forced-REFINE",
+      "seed": 2026,
+      "refine_enabled": true,
+      "saved_status": "pass",
+      "saved_error": null,
+      "trace_sha256": "17ffb7d1dcc06d781cf5c16f529a6b7b9677d69c405a3d2663f68a5b2ff47924",
+      "wire_sha256": "6b44ae07fc1755ab278eaed0ce56d35b1fa229b7126b60d7bb109fe0c0749386",
+      "wire_packets": 44,
+      "frames": 100,
+      "batches": 20,
+      "communication": {
+        "compact_payload": 12800,
+        "feature_protocol": 13323,
+        "pcm_payload": 8192,
+        "pcm_protocol": 8536,
+        "stream_protocol": 21890,
+        "startup": 201,
+        "total_application": 22091
+      },
+      "request_count": 1,
+      "wire_correctness": {
+        "status": "pass",
+        "feature_payload_bytes": 12800,
+        "maximum_int8_feature_error": 0,
+        "pcm_protocol_bytes": 8536,
+        "requests": 1,
+        "pcm_payload_matches_fixture": true
+      },
+      "audit_status": "pass",
+      "errors": [],
+      "actions": {
+        "REFINE": 1,
+        "REPORT": 99
+      },
+      "latency": {
+        "n": 100,
+        "mean": 727.0398678898812,
+        "p95": 867.2271542340517,
+        "min": 579.668458044529,
+        "max": 930.8565830588341
+      },
+      "conservative_latency": {
+        "n": 100,
+        "mean": 727.0405154657363,
+        "p95": 867.2274334162473,
+        "min": 579.6689170002937,
+        "max": 930.8588750362396
+      },
+      "late_frames": 0,
+      "conservative_late_frames": 0,
+      "dropped_batches": 0,
+      "queue_high_water": 3,
+      "queue_delay_ms": {
+        "n": 20,
+        "mean": 0.3623292505741119,
+        "p95": 0.4784898668527604,
+        "min": 0.2620840072631836,
+        "max": 0.5701249837875366
+      },
+      "ready_intervals_ms": {
+        "n": 19,
+        "mean": 320.57894736842104,
+        "p95": 329.09999999999985,
+        "min": 312.0,
+        "max": 384.0
+      },
+      "arrival_intervals_ms": {
+        "n": 19,
+        "mean": 320.5439583188609,
+        "p95": 328.3436875283717,
+        "min": 311.9821249842644,
+        "max": 383.6200000047684
+      },
+      "first_ready_ms": 1140,
+      "first_arrival_ms": 1146.2916250228882,
+      "arrival_minus_ready_ms": {
+        "n": 20,
+        "mean": 5.869162434339524,
+        "p95": 6.435170549154281,
+        "min": 5.157958030700684,
+        "max": 6.629208028316498
+      },
+      "ready_intervals": [
+        384,
+        312,
+        313,
+        312,
+        313,
+        313,
+        313,
+        312,
+        313,
+        320,
+        320,
+        321,
+        320,
+        320,
+        321,
+        320,
+        321,
+        320,
+        323
+      ],
+      "arrival_intervals": [
+        383.6200000047684,
+        311.9821249842644,
+        312.76370799541473,
+        312.97175002098083,
+        312.750500023365,
+        312.3115839958191,
+        312.93808299303055,
+        312.7951669692993,
+        312.20695799589157,
+        320.0507920384407,
+        320.27895802259445,
+        320.37408298254013,
+        320.29124999046326,
+        320.4828749895096,
+        320.48987501859665,
+        320.119833946228,
+        320.43879103660583,
+        321.2670000195503,
+        322.2018750309944
+      ],
+      "refinements": [
+        {
+          "id": 1,
+          "frame": 0,
+          "first": 2048,
+          "start_host_ms": 1149.1433750391006,
+          "status": "OK",
+          "wire_bytes": 8536,
+          "rtt_ms": 84.29762494564056,
+          "host_recompute_ms": 17.392125010490417,
+          "wire_receipt_rtt_ms": 84.1842919588089,
+          "retrieval_plus_recompute_ms": 101.68974995613098
+        }
+      ],
+      "controller_ms": {
+        "n": 100,
+        "mean": 0.032870880000000005,
+        "p95": 0.08155655,
+        "min": 0.007708,
+        "max": 0.232041
+      },
+      "compute_ms": {
+        "BiGRU": {
+          "n": 21,
+          "mean": 4.396519904761905,
+          "p95": 7.139792,
+          "min": 0.603166,
+          "max": 7.187042
+        },
+        "large CNN": {
+          "n": 1,
+          "mean": 16.738375,
+          "p95": 16.738375,
+          "min": 16.738375,
+          "max": 16.738375
+        }
+      },
+      "parity": {
+        "frames": 100,
+        "max_observation_error": 0.0,
+        "max_detector_error": 0.0,
+        "max_controller_score_error": 0.0,
+        "controller_decisions": 0
+      },
+      "safety_fallbacks": 0
+    },
+    {
+      "run": "long-report.LAKUzw",
+      "fixture": "long",
+      "policy": "REPORT",
+      "seed": 2026,
+      "refine_enabled": true,
+      "saved_status": "pass",
+      "saved_error": null,
+      "trace_sha256": "7fa61a42c4f8e6a2be98c3f46dabc41c1f9ba1c2e77ae7e20c07547ca5102a99",
+      "wire_sha256": "1aabf98f6ff3fd9f0a17a5574e32760b968bb5700b0096a602b94b320150ef98",
+      "wire_packets": 26,
+      "frames": 100,
+      "batches": 20,
+      "communication": {
+        "compact_payload": 12800,
+        "feature_protocol": 13323,
+        "pcm_payload": 0,
+        "pcm_protocol": 0,
+        "stream_protocol": 13354,
+        "startup": 201,
+        "total_application": 13555
+      },
+      "request_count": 0,
+      "wire_correctness": {
+        "status": "pass",
+        "feature_payload_bytes": 12800,
+        "maximum_int8_feature_error": 0,
+        "pcm_protocol_bytes": 0,
+        "requests": 0,
+        "pcm_payload_matches_fixture": true
+      },
+      "audit_status": "pass",
+      "errors": [],
+      "actions": {
+        "REPORT": 100
+      },
+      "latency": {
+        "n": 100,
+        "mean": 707.9402846634388,
+        "p95": 838.4935416132212,
+        "min": 572.2772499918938,
+        "max": 846.01341599226
+      },
+      "conservative_latency": {
+        "n": 100,
+        "mean": 707.9409296166897,
+        "p95": 838.4940395325423,
+        "min": 572.2775409817696,
+        "max": 846.0136659741402
+      },
+      "late_frames": 0,
+      "conservative_late_frames": 0,
+      "dropped_batches": 0,
+      "queue_high_water": 1,
+      "queue_delay_ms": {
+        "n": 20,
+        "mean": 0.567814615368843,
+        "p95": 0.7565559536218667,
+        "min": 0.29745805263519287,
+        "max": 3.855415999889374
+      },
+      "ready_intervals_ms": {
+        "n": 19,
+        "mean": 320.5263157894737,
+        "p95": 321.2,
+        "min": 320.0,
+        "max": 323.0
+      },
+      "arrival_intervals_ms": {
+        "n": 19,
+        "mean": 320.5721666310963,
+        "p95": 320.8844579875469,
+        "min": 320.25041699409485,
+        "max": 323.3020830154419
+      },
+      "first_ready_ms": 1141,
+      "first_arrival_ms": 1146.1956250071526,
+      "arrival_minus_ready_ms": {
+        "n": 20,
+        "mean": 5.38378092944622,
+        "p95": 5.870418384671211,
+        "min": 4.822207987308502,
+        "max": 6.066790997982025
+      },
+      "ready_intervals": [
+        320,
+        320,
+        321,
+        320,
+        321,
+        320,
+        321,
+        320,
+        321,
+        320,
+        320,
+        321,
+        320,
+        321,
+        320,
+        321,
+        320,
+        320,
+        323
+      ],
+      "arrival_intervals": [
+        320.3282909989357,
+        320.27316695451736,
+        320.6158329844475,
+        320.44716703891754,
+        320.25041699409485,
+        320.41870802640915,
+        320.5239579677582,
+        320.3138750195503,
+        320.4739589691162,
+        320.4500000476837,
+        320.45237493515015,
+        320.3470410108566,
+        320.41841703653336,
+        320.4911670088768,
+        320.4133749604225,
+        320.408833026886,
+        320.4621669650078,
+        320.48033303022385,
+        323.3020830154419
+      ],
+      "refinements": [],
+      "controller_ms": {
+        "n": 100,
+        "mean": 0.05978669,
+        "p95": 0.15555205,
+        "min": 0.014083,
+        "max": 0.20575
+      },
+      "compute_ms": {
+        "BiGRU": {
+          "n": 20,
+          "mean": 4.7073584,
+          "p95": 7.091718750000001,
+          "min": 0.893834,
+          "max": 8.281
+        },
+        "large CNN": null
+      },
+      "parity": {
+        "frames": 100,
+        "max_observation_error": 0.0,
+        "max_detector_error": 0.0,
+        "max_controller_score_error": 0.0,
+        "controller_decisions": 0
+      },
+      "safety_fallbacks": 0
+    },
+    {
+      "run": "long-report.wa8hWR",
+      "fixture": "long",
+      "policy": "REPORT",
+      "seed": 2026,
+      "refine_enabled": true,
+      "saved_status": "pass",
+      "saved_error": null,
+      "trace_sha256": "437711e2c887c5fc28fecd1d1bb2ff32d29b660b178ea5d4500e5cb84311db69",
+      "wire_sha256": "8ff9fe303f31eadf699935d60fe48231f3b76625e91b3de64af0f4a364d67180",
+      "wire_packets": 26,
+      "frames": 100,
+      "batches": 20,
+      "communication": {
+        "compact_payload": 12800,
+        "feature_protocol": 13323,
+        "pcm_payload": 0,
+        "pcm_protocol": 0,
+        "stream_protocol": 13354,
+        "startup": 201,
+        "total_application": 13555
+      },
+      "request_count": 0,
+      "wire_correctness": {
+        "status": "pass",
+        "feature_payload_bytes": 12800,
+        "maximum_int8_feature_error": 0,
+        "pcm_protocol_bytes": 0,
+        "requests": 0,
+        "pcm_payload_matches_fixture": true
+      },
+      "audit_status": "pass",
+      "errors": [],
+      "actions": {
+        "REPORT": 100
+      },
+      "latency": {
+        "n": 100,
+        "mean": 706.435817503333,
+        "p95": 838.506875282526,
+        "min": 573.4017500281334,
+        "max": 844.5252079963684
+      },
+      "conservative_latency": {
+        "n": 100,
+        "mean": 706.4362224811316,
+        "p95": 838.5073997110128,
+        "min": 573.4023329615593,
+        "max": 844.5254999995232
+      },
+      "late_frames": 0,
+      "conservative_late_frames": 0,
+      "dropped_batches": 0,
+      "queue_high_water": 1,
+      "queue_delay_ms": {
+        "n": 20,
+        "mean": 0.3116603493690491,
+        "p95": 0.47297220826149,
+        "min": 0.13599997758865356,
+        "max": 0.6331659555435181
+      },
+      "ready_intervals_ms": {
+        "n": 19,
+        "mean": 320.57894736842104,
+        "p95": 321.2,
+        "min": 320.0,
+        "max": 323.0
+      },
+      "arrival_intervals_ms": {
+        "n": 19,
+        "mean": 320.5608333129632,
+        "p95": 320.8095288991928,
+        "min": 320.19562500715256,
+        "max": 323.34704196453094
+      },
+      "first_ready_ms": 1140,
+      "first_arrival_ms": 1146.3979170322418,
+      "arrival_minus_ready_ms": {
+        "n": 20,
+        "mean": 5.938497903943062,
+        "p95": 6.4076982825994495,
+        "min": 5.47395795583725,
+        "max": 6.593542039394379
+      },
+      "ready_intervals": [
+        320,
+        321,
+        320,
+        321,
+        320,
+        321,
+        320,
+        321,
+        320,
+        320,
+        321,
+        320,
+        321,
+        320,
+        321,
+        320,
+        320,
+        321,
+        323
+      ],
+      "arrival_intervals": [
+        320.19562500715256,
+        320.40466594696045,
+        320.2913340330124,
+        320.45470798015594,
+        320.37712502479553,
+        320.3896669745445,
+        320.45033299922943,
+        320.5275830030441,
+        320.37254202365875,
+        320.32708299160004,
+        320.487124979496,
+        320.43591701984406,
+        320.4485419988632,
+        320.4030829668045,
+        320.5107079744339,
+        320.34650003910065,
+        320.42758399248123,
+        320.45866602659225,
+        323.34704196453094
+      ],
+      "refinements": [],
+      "controller_ms": {
+        "n": 100,
+        "mean": 0.04515124000000001,
+        "p95": 0.11406455,
+        "min": 0.01025,
+        "max": 0.573666
+      },
+      "compute_ms": {
+        "BiGRU": {
+          "n": 20,
+          "mean": 3.5646187499999997,
+          "p95": 7.0330958500000005,
+          "min": 1.150083,
+          "max": 7.514667
+        },
+        "large CNN": null
+      },
+      "parity": {
+        "frames": 100,
+        "max_observation_error": 0.0,
+        "max_detector_error": 0.0,
+        "max_controller_score_error": 0.0,
+        "controller_decisions": 0
+      },
+      "safety_fallbacks": 0
+    },
+    {
+      "run": "long-v1.rB5PHc",
+      "fixture": "long",
+      "policy": "V1-2000",
+      "seed": 2026,
+      "refine_enabled": true,
+      "saved_status": "pass",
+      "saved_error": null,
+      "trace_sha256": "1969e1db2698a5da97f5e4cc1f525875541258e6c91b25d4e360aa81d25a0052",
+      "wire_sha256": "3376f831a736213f69e531bec1da08d72ef88479aec005012b5fb702941c677f",
+      "wire_packets": 26,
+      "frames": 100,
+      "batches": 20,
+      "communication": {
+        "compact_payload": 12800,
+        "feature_protocol": 13323,
+        "pcm_payload": 0,
+        "pcm_protocol": 0,
+        "stream_protocol": 13354,
+        "startup": 201,
+        "total_application": 13555
+      },
+      "request_count": 0,
+      "wire_correctness": {
+        "status": "pass",
+        "feature_payload_bytes": 12800,
+        "maximum_int8_feature_error": 0,
+        "pcm_protocol_bytes": 0,
+        "requests": 0,
+        "pcm_payload_matches_fixture": true
+      },
+      "audit_status": "pass",
+      "errors": [],
+      "actions": {
+        "REPORT": 93,
+        "LOOKAHEAD": 7
+      },
+      "latency": {
+        "n": 100,
+        "mean": 753.1003806900978,
+        "p95": 959.8311794668437,
+        "min": 575.0306669473648,
+        "max": 968.8718749284744
+      },
+      "conservative_latency": {
+        "n": 100,
+        "mean": 753.1010528439283,
+        "p95": 959.8335669755936,
+        "min": 575.0312089920044,
+        "max": 968.8744589686394
+      },
+      "late_frames": 0,
+      "conservative_late_frames": 0,
+      "dropped_batches": 0,
+      "queue_high_water": 1,
+      "queue_delay_ms": {
+        "n": 20,
+        "mean": 0.3780958026647568,
+        "p95": 0.4409026503562929,
+        "min": 0.28883296251296997,
+        "max": 0.6512079834938049
+      },
+      "ready_intervals_ms": {
+        "n": 19,
+        "mean": 320.57894736842104,
+        "p95": 321.2,
+        "min": 320.0,
+        "max": 323.0
+      },
+      "arrival_intervals_ms": {
+        "n": 19,
+        "mean": 320.5683486869461,
+        "p95": 321.69140803813934,
+        "min": 320.0901669859886,
+        "max": 323.406583070755
+      },
+      "first_ready_ms": 1140,
+      "first_arrival_ms": 1146.5127919316292,
+      "arrival_minus_ready_ms": {
+        "n": 20,
+        "mean": 6.14852534532547,
+        "p95": 6.619575613737107,
+        "min": 5.613541960716248,
+        "max": 6.916291952133179
+      },
+      "ready_intervals": [
+        321,
+        320,
+        320,
+        321,
+        320,
+        321,
+        320,
+        321,
+        320,
+        320,
+        321,
+        320,
+        321,
+        320,
+        321,
+        320,
+        321,
+        320,
+        323
+      ],
+      "arrival_intervals": [
+        320.18791699409485,
+        320.41262501478195,
+        320.3512500524521,
+        320.4519999027252,
+        320.45691603422165,
+        320.42737501859665,
+        320.0901669859886,
+        321.5008330345154,
+        320.21208399534225,
+        320.31233298778534,
+        320.3128749728203,
+        320.32599997520447,
+        320.2901250720024,
+        320.2954999804497,
+        320.47275000810623,
+        320.44404196739197,
+        320.56958305835724,
+        320.277666926384,
+        323.406583070755
+      ],
+      "refinements": [],
+      "controller_ms": {
+        "n": 100,
+        "mean": 0.16909714,
+        "p95": 0.3741271,
+        "min": 0.039125,
+        "max": 3.162583
+      },
+      "compute_ms": {
+        "BiGRU": {
+          "n": 20,
+          "mean": 4.4690251000000005,
+          "p95": 6.9403027,
+          "min": 2.052459,
+          "max": 7.257958
+        },
+        "large CNN": null
+      },
+      "parity": {
+        "frames": 100,
+        "max_observation_error": 0.0,
+        "max_detector_error": 0.0,
+        "max_controller_score_error": 0.0,
+        "controller_decisions": 100
+      },
+      "safety_fallbacks": 0
+    },
+    {
+      "run": "long-v13-off.8hHdmx",
+      "fixture": "long",
+      "policy": "V1.3",
+      "seed": 2026,
+      "refine_enabled": false,
+      "saved_status": "pass",
+      "saved_error": null,
+      "trace_sha256": "391a3ea2a5e03c96512fd1086616a57f5e75ede2de2538d5fbc91faa67e5ffbf",
+      "wire_sha256": "8e58ef12d9296e2ef8d1b97369313a27b3f614dfaef6833a2a882cbfb4938c53",
+      "wire_packets": 26,
+      "frames": 100,
+      "batches": 20,
+      "communication": {
+        "compact_payload": 12800,
+        "feature_protocol": 13323,
+        "pcm_payload": 0,
+        "pcm_protocol": 0,
+        "stream_protocol": 13354,
+        "startup": 201,
+        "total_application": 13555
+      },
+      "request_count": 0,
+      "wire_correctness": {
+        "status": "pass",
+        "feature_payload_bytes": 12800,
+        "maximum_int8_feature_error": 0,
+        "pcm_protocol_bytes": 0,
+        "requests": 0,
+        "pcm_payload_matches_fixture": true
+      },
+      "audit_status": "pass",
+      "errors": [],
+      "actions": {
+        "LOOKAHEAD": 15,
+        "REPORT": 85
+      },
+      "latency": {
+        "n": 100,
+        "mean": 813.3599455857277,
+        "p95": 968.0626018017531,
+        "min": 574.1634160280228,
+        "max": 1148.7294580340385
+      },
+      "conservative_latency": {
+        "n": 100,
+        "mean": 813.3607134842873,
+        "p95": 968.0656458348036,
+        "min": 574.1639580726624,
+        "max": 1148.7327500581741
+      },
+      "late_frames": 0,
+      "conservative_late_frames": 0,
+      "dropped_batches": 0,
+      "queue_high_water": 1,
+      "queue_delay_ms": {
+        "n": 20,
+        "mean": 0.34217077791690825,
+        "p95": 0.42707466781139386,
+        "min": 0.23479193449020386,
+        "max": 0.5551669597625732
+      },
+      "ready_intervals_ms": {
+        "n": 19,
+        "mean": 320.57894736842104,
+        "p95": 321.2,
+        "min": 320.0,
+        "max": 323.0
+      },
+      "arrival_intervals_ms": {
+        "n": 19,
+        "mean": 320.5741513151872,
+        "p95": 320.80918267965313,
+        "min": 320.315042078495,
+        "max": 323.329332947731
+      },
+      "first_ready_ms": 1140,
+      "first_arrival_ms": 1146.199833035469,
+      "arrival_minus_ready_ms": {
+        "n": 20,
+        "mean": 6.067835158109665,
+        "p95": 6.506172329187393,
+        "min": 5.550333082675934,
+        "max": 6.563291072845459
+      },
+      "ready_intervals": [
+        320,
+        321,
+        320,
+        321,
+        320,
+        321,
+        320,
+        320,
+        321,
+        320,
+        321,
+        320,
+        321,
+        320,
+        320,
+        321,
+        320,
+        321,
+        323
+      ],
+      "arrival_intervals": [
+        320.3634580373764,
+        320.32395899295807,
+        320.5291659832001,
+        320.41216695308685,
+        320.315042078495,
+        320.40670800209045,
+        320.4776669740677,
+        320.46524995565414,
+        320.35950005054474,
+        320.4897499680519,
+        320.38308304548264,
+        320.37358301877975,
+        320.5004999637604,
+        320.4242089986801,
+        320.4792910218239,
+        320.38424998521805,
+        320.4365000128746,
+        320.4554589986801,
+        323.329332947731
+      ],
+      "refinements": [],
+      "controller_ms": {
+        "n": 100,
+        "mean": 0.11902745,
+        "p95": 0.2869458,
+        "min": 0.038166,
+        "max": 0.665916
+      },
+      "compute_ms": {
+        "BiGRU": {
+          "n": 20,
+          "mean": 4.4373584,
+          "p95": 6.736794049999999,
+          "min": 1.456667,
+          "max": 6.767708
+        },
+        "large CNN": null
+      },
+      "parity": {
+        "frames": 100,
+        "max_observation_error": 0.0,
+        "max_detector_error": 0.0,
+        "max_controller_score_error": 0.0,
+        "controller_decisions": 100
+      },
+      "safety_fallbacks": 0
+    },
+    {
+      "run": "long-v13.iZVN2D",
+      "fixture": "long",
+      "policy": "V1.3",
+      "seed": 2026,
+      "refine_enabled": true,
+      "saved_status": "pass",
+      "saved_error": null,
+      "trace_sha256": "f4d4f84b528d51a11afe53165424a98a662d05bb12213f2a2210e0f571c784f0",
+      "wire_sha256": "d1b57e58b5fa71b9d55d464025e5918066a247b2deae38b465a4e531d38463bb",
+      "wire_packets": 26,
+      "frames": 100,
+      "batches": 20,
+      "communication": {
+        "compact_payload": 12800,
+        "feature_protocol": 13323,
+        "pcm_payload": 0,
+        "pcm_protocol": 0,
+        "stream_protocol": 13354,
+        "startup": 201,
+        "total_application": 13555
+      },
+      "request_count": 0,
+      "wire_correctness": {
+        "status": "pass",
+        "feature_payload_bytes": 12800,
+        "maximum_int8_feature_error": 0,
+        "pcm_protocol_bytes": 0,
+        "requests": 0,
+        "pcm_payload_matches_fixture": true
+      },
+      "audit_status": "pass",
+      "errors": [],
+      "actions": {
+        "LOOKAHEAD": 15,
+        "REPORT": 85
+      },
+      "latency": {
+        "n": 100,
+        "mean": 813.7752921015024,
+        "p95": 967.8070896059274,
+        "min": 574.9317919611931,
+        "max": 1148.559416949749
+      },
+      "conservative_latency": {
+        "n": 100,
+        "mean": 813.7761141371727,
+        "p95": 967.8095169752836,
+        "min": 574.9322500228882,
+        "max": 1148.5625830292702
+      },
+      "late_frames": 0,
+      "conservative_late_frames": 0,
+      "dropped_batches": 0,
+      "queue_high_water": 1,
+      "queue_delay_ms": {
+        "n": 20,
+        "mean": 0.35881249606609344,
+        "p95": 0.4455479055643083,
+        "min": 0.2854999303817749,
+        "max": 0.5865839719772339
+      },
+      "ready_intervals_ms": {
+        "n": 19,
+        "mean": 320.5263157894737,
+        "p95": 321.1,
+        "min": 320.0,
+        "max": 322.0
+      },
+      "arrival_intervals_ms": {
+        "n": 19,
+        "mean": 320.5706359963668,
+        "p95": 321.67697436213496,
+        "min": 320.05674999952316,
+        "max": 323.40437495708466
+      },
+      "first_ready_ms": 1140,
+      "first_arrival_ms": 1146.302208006382,
+      "arrival_minus_ready_ms": {
+        "n": 20,
+        "mean": 6.386635488271713,
+        "p95": 7.1451231896877285,
+        "min": 5.739916980266571,
+        "max": 7.160916984081268
+      },
+      "ready_intervals": [
+        320,
+        321,
+        320,
+        321,
+        320,
+        320,
+        321,
+        320,
+        321,
+        320,
+        320,
+        321,
+        320,
+        321,
+        320,
+        321,
+        320,
+        321,
+        322
+      ],
+      "arrival_intervals": [
+        320.21045899391174,
+        320.46399998664856,
+        320.4201250076294,
+        320.41204100847244,
+        320.35729199647903,
+        320.4679579734802,
+        320.4469590187073,
+        320.05674999952316,
+        321.4850409626961,
+        320.2582090497017,
+        320.2798749804497,
+        320.30508303642273,
+        320.3837919831276,
+        320.2937079668045,
+        320.31233304739,
+        320.42566698789597,
+        320.489374935627,
+        320.36904203891754,
+        323.40437495708466
+      ],
+      "refinements": [],
+      "controller_ms": {
+        "n": 100,
+        "mean": 0.13834333,
+        "p95": 0.3481246999999999,
+        "min": 0.039458,
+        "max": 0.750875
+      },
+      "compute_ms": {
+        "BiGRU": {
+          "n": 20,
+          "mean": 4.5748853999999985,
+          "p95": 6.79865,
+          "min": 1.487875,
+          "max": 7.4095
+        },
+        "large CNN": null
+      },
+      "parity": {
+        "frames": 100,
+        "max_observation_error": 0.0,
+        "max_detector_error": 0.0,
+        "max_controller_score_error": 0.0,
+        "controller_decisions": 100
+      },
+      "safety_fallbacks": 0
+    },
+    {
+      "run": "long-wait.QCVoor",
+      "fixture": "long",
+      "policy": "Fixed-WAIT",
+      "seed": 2026,
+      "refine_enabled": true,
+      "saved_status": "pass",
+      "saved_error": null,
+      "trace_sha256": "94887744f047b3b2663e87a6ed1ac1a2d5ce418bbce0a6699ade87b222911a54",
+      "wire_sha256": "f0e6c9d8ada316874ee8a8db09713c8bed8c82667be77de79d8222029cb4e4f1",
+      "wire_packets": 26,
+      "frames": 100,
+      "batches": 20,
+      "communication": {
+        "compact_payload": 12800,
+        "feature_protocol": 13323,
+        "pcm_payload": 0,
+        "pcm_protocol": 0,
+        "stream_protocol": 13354,
+        "startup": 201,
+        "total_application": 13555
+      },
+      "request_count": 0,
+      "wire_correctness": {
+        "status": "pass",
+        "feature_payload_bytes": 12800,
+        "maximum_int8_feature_error": 0,
+        "pcm_protocol_bytes": 0,
+        "requests": 0,
+        "pcm_payload_matches_fixture": true
+      },
+      "audit_status": "pass",
+      "errors": [],
+      "actions": {
+        "LOOKAHEAD": 19,
+        "REPORT": 81
+      },
+      "latency": {
+        "n": 100,
+        "mean": 1012.5135468530655,
+        "p95": 1157.9914062678813,
+        "min": 589.8795830011368,
+        "max": 1165.2513750195503
+      },
+      "conservative_latency": {
+        "n": 100,
+        "mean": 1012.5144713932276,
+        "p95": 1157.9940062552691,
+        "min": 589.8799580335617,
+        "max": 1165.2536249756813
+      },
+      "late_frames": 0,
+      "conservative_late_frames": 0,
+      "dropped_batches": 0,
+      "queue_high_water": 1,
+      "queue_delay_ms": {
+        "n": 20,
+        "mean": 0.35971875488758087,
+        "p95": 0.4209660530090333,
+        "min": 0.2639999985694885,
+        "max": 0.4955419898033142
+      },
+      "ready_intervals_ms": {
+        "n": 19,
+        "mean": 320.57894736842104,
+        "p95": 321.2,
+        "min": 320.0,
+        "max": 323.0
+      },
+      "arrival_intervals_ms": {
+        "n": 19,
+        "mean": 320.5665526295963,
+        "p95": 320.78633685112,
+        "min": 320.2934169769287,
+        "max": 323.3551250100136
+      },
+      "first_ready_ms": 1141,
+      "first_arrival_ms": 1146.3416660428047,
+      "arrival_minus_ready_ms": {
+        "n": 20,
+        "mean": 5.159699612855912,
+        "p95": 5.564386874437332,
+        "min": 4.747125029563904,
+        "max": 5.635083019733429
+      },
+      "ready_intervals": [
+        320,
+        321,
+        320,
+        321,
+        320,
+        320,
+        321,
+        320,
+        321,
+        320,
+        321,
+        320,
+        320,
+        321,
+        320,
+        321,
+        320,
+        321,
+        323
+      ],
+      "arrival_intervals": [
+        320.2934169769287,
+        320.3069170117378,
+        320.37024998664856,
+        320.4511250257492,
+        320.3969159722328,
+        320.40037500858307,
+        320.4549169540405,
+        320.3953329920769,
+        320.44441705942154,
+        320.42774999141693,
+        320.4640420079231,
+        320.3665409684181,
+        320.43066704273224,
+        320.4750419855118,
+        320.50091594457626,
+        320.30554205179214,
+        320.46008294820786,
+        320.4651250243187,
+        323.3551250100136
+      ],
+      "refinements": [],
+      "controller_ms": {
+        "n": 100,
+        "mean": 0.04670083,
+        "p95": 0.11020624999999999,
+        "min": 0.012791,
+        "max": 0.244583
+      },
+      "compute_ms": {
+        "BiGRU": {
+          "n": 20,
+          "mean": 4.73816655,
+          "p95": 7.09346605,
+          "min": 1.397792,
+          "max": 7.697667
+        },
+        "large CNN": null
+      },
+      "parity": {
+        "frames": 100,
+        "max_observation_error": 0.0,
+        "max_detector_error": 0.0,
+        "max_controller_score_error": 0.0,
+        "controller_decisions": 0
+      },
+      "safety_fallbacks": 0
+    },
+    {
+      "run": "short-refine.62sHvV",
+      "fixture": "short",
+      "policy": "forced-REFINE",
+      "seed": 2026,
+      "refine_enabled": true,
+      "saved_status": "pass",
+      "saved_error": null,
+      "trace_sha256": "f309726184e08903dd38df075984ab954127cef345a8e05e5184da94be93c65f",
+      "wire_sha256": "90b61d80f7c221ff53eb4edbc71bdd2646ff2e949639a2cbe87078ddb2a04dea",
+      "wire_packets": 29,
+      "frames": 25,
+      "batches": 5,
+      "communication": {
+        "compact_payload": 3200,
+        "feature_protocol": 3328,
+        "pcm_payload": 8192,
+        "pcm_protocol": 8536,
+        "stream_protocol": 11895,
+        "startup": 201,
+        "total_application": 12096
+      },
+      "request_count": 1,
+      "wire_correctness": {
+        "status": "pass",
+        "feature_payload_bytes": 3200,
+        "maximum_int8_feature_error": 0,
+        "pcm_protocol_bytes": 8536,
+        "requests": 1,
+        "pcm_payload_matches_fixture": true
+      },
+      "audit_status": "pass",
+      "errors": [],
+      "actions": {
+        "REFINE": 1,
+        "REPORT": 24
+      },
+      "latency": {
+        "n": 25,
+        "mean": 763.8707185864448,
+        "p95": 889.9917417764664,
+        "min": 618.447125017643,
+        "max": 932.9888749718666
+      },
+      "conservative_latency": {
+        "n": 25,
+        "mean": 763.8714886713028,
+        "p95": 889.9925753831864,
+        "min": 618.4478749632835,
+        "max": 932.9910839796066
+      },
+      "late_frames": 0,
+      "conservative_late_frames": 0,
+      "dropped_batches": 0,
+      "queue_high_water": 3,
+      "queue_delay_ms": {
+        "n": 5,
+        "mean": 1.2472331762313842,
+        "p95": 3.9539997577667227,
+        "min": 0.2824159860610962,
+        "max": 4.83995795249939
+      },
+      "ready_intervals_ms": {
+        "n": 4,
+        "mean": 330.75,
+        "p95": 372.95,
+        "min": 312.0,
+        "max": 383.0
+      },
+      "arrival_intervals_ms": {
+        "n": 4,
+        "mean": 330.8934374898672,
+        "p95": 372.85602048933504,
+        "min": 311.58029198646545,
+        "max": 382.83045798540115
+      },
+      "first_ready_ms": 1141,
+      "first_arrival_ms": 1146.248417019844,
+      "arrival_minus_ready_ms": {
+        "n": 5,
+        "mean": 5.509016990661621,
+        "p95": 5.890566980838775,
+        "min": 5.078875005245209,
+        "max": 5.907666981220245
+      },
+      "ready_intervals": [
+        383,
+        312,
+        312,
+        316
+      ],
+      "arrival_intervals": [
+        382.83045798540115,
+        312.82879197597504,
+        311.58029198646545,
+        316.3342080116272
+      ],
+      "refinements": [
+        {
+          "id": 1,
+          "frame": 0,
+          "first": 2048,
+          "start_host_ms": 1152.7496669888496,
+          "status": "OK",
+          "wire_bytes": 8536,
+          "rtt_ms": 83.07783299684525,
+          "host_recompute_ms": 17.13587498664856,
+          "wire_receipt_rtt_ms": 82.9638329744339,
+          "retrieval_plus_recompute_ms": 100.2137079834938
+        }
+      ],
+      "controller_ms": {
+        "n": 25,
+        "mean": 0.049553320000000005,
+        "p95": 0.11038339999999999,
+        "min": 0.014958,
+        "max": 0.172541
+      },
+      "compute_ms": {
+        "BiGRU": {
+          "n": 6,
+          "mean": 1.845493,
+          "p95": 3.2311457499999996,
+          "min": 0.861792,
+          "max": 3.632125
+        },
+        "large CNN": {
+          "n": 1,
+          "mean": 16.218875,
+          "p95": 16.218875,
+          "min": 16.218875,
+          "max": 16.218875
+        }
+      },
+      "parity": {
+        "frames": 25,
+        "max_observation_error": 0.0,
+        "max_detector_error": 0.0,
+        "max_controller_score_error": 0.0,
+        "controller_decisions": 0
+      },
+      "safety_fallbacks": 0
+    },
+    {
+      "run": "short-report.fkpO7Z",
+      "fixture": "short",
+      "policy": "REPORT",
+      "seed": 2026,
+      "refine_enabled": true,
+      "saved_status": "pass",
+      "saved_error": null,
+      "trace_sha256": "e95d2e2bfd23a6c311f98f8dd70b6a036552d2f7cdadb54a4fd7e75f6c893120",
+      "wire_sha256": "357b6bf48c4a9d4db02056facbe5ad38046900936a845f9dfa8deb6fd86f3782",
+      "wire_packets": 11,
+      "frames": 25,
+      "batches": 5,
+      "communication": {
+        "compact_payload": 3200,
+        "feature_protocol": 3328,
+        "pcm_payload": 0,
+        "pcm_protocol": 0,
+        "stream_protocol": 3359,
+        "startup": 201,
+        "total_application": 3560
+      },
+      "request_count": 0,
+      "wire_correctness": {
+        "status": "pass",
+        "feature_payload_bytes": 3200,
+        "maximum_int8_feature_error": 0,
+        "pcm_protocol_bytes": 0,
+        "requests": 0,
+        "pcm_payload_matches_fixture": true
+      },
+      "audit_status": "pass",
+      "errors": [],
+      "actions": {
+        "REPORT": 25
+      },
+      "latency": {
+        "n": 25,
+        "mean": 703.5807650113106,
+        "p95": 832.3699085831643,
+        "min": 573.862666964531,
+        "max": 834.587249994278
+      },
+      "conservative_latency": {
+        "n": 25,
+        "mean": 703.581404967308,
+        "p95": 832.3708419680595,
+        "min": 573.8634999394417,
+        "max": 834.587916970253
+      },
+      "late_frames": 0,
+      "conservative_late_frames": 0,
+      "dropped_batches": 0,
+      "queue_high_water": 5,
+      "queue_delay_ms": {
+        "n": 5,
+        "mean": 1.3326997876167297,
+        "p95": 4.1087749838829035,
+        "min": 0.31704097986221313,
+        "max": 5.0176249742507935
+      },
+      "ready_intervals_ms": {
+        "n": 4,
+        "mean": 321.25,
+        "p95": 322.7,
+        "min": 320.0,
+        "max": 323.0
+      },
+      "arrival_intervals_ms": {
+        "n": 4,
+        "mean": 321.12320825457573,
+        "p95": 322.8643956363201,
+        "min": 320.3648329973221,
+        "max": 323.2868329882622
+      },
+      "first_ready_ms": 1140,
+      "first_arrival_ms": 1146.2222919464111,
+      "arrival_minus_ready_ms": {
+        "n": 5,
+        "mean": 5.78210836648941,
+        "p95": 6.169375157356262,
+        "min": 5.428291976451874,
+        "max": 6.222291946411133
+      },
+      "ready_intervals": [
+        321,
+        320,
+        321,
+        323
+      ],
+      "arrival_intervals": [
+        320.3648329973221,
+        320.37058305740356,
+        320.4705839753151,
+        323.2868329882622
+      ],
+      "refinements": [],
+      "controller_ms": {
+        "n": 25,
+        "mean": 0.06346164,
+        "p95": 0.15637479999999987,
+        "min": 0.0315,
+        "max": 0.197666
+      },
+      "compute_ms": {
+        "BiGRU": {
+          "n": 5,
+          "mean": 2.184925,
+          "p95": 3.0541083999999996,
+          "min": 1.29175,
+          "max": 3.232875
+        },
+        "large CNN": null
+      },
+      "parity": {
+        "frames": 25,
+        "max_observation_error": 0.0,
+        "max_detector_error": 0.0,
+        "max_controller_score_error": 0.0,
+        "controller_decisions": 0
+      },
+      "safety_fallbacks": 0
+    },
+    {
+      "run": "short-v1.P34Ydl",
+      "fixture": "short",
+      "policy": "V1-2000",
+      "seed": 2026,
+      "refine_enabled": true,
+      "saved_status": "pass",
+      "saved_error": null,
+      "trace_sha256": "b4ec01a00c334746101c67bb8de7cad2b91c5b1617a154aae2c357849e452c9e",
+      "wire_sha256": "8b327e3cd5f5fd2e7e19a5e22797798b125a065b259d1369c6da914a4d715c78",
+      "wire_packets": 11,
+      "frames": 25,
+      "batches": 5,
+      "communication": {
+        "compact_payload": 3200,
+        "feature_protocol": 3328,
+        "pcm_payload": 0,
+        "pcm_protocol": 0,
+        "stream_protocol": 3359,
+        "startup": 201,
+        "total_application": 3560
+      },
+      "request_count": 0,
+      "wire_correctness": {
+        "status": "pass",
+        "feature_payload_bytes": 3200,
+        "maximum_int8_feature_error": 0,
+        "pcm_protocol_bytes": 0,
+        "requests": 0,
+        "pcm_payload_matches_fixture": true
+      },
+      "audit_status": "pass",
+      "errors": [],
+      "actions": {
+        "REPORT": 24,
+        "LOOKAHEAD": 1
+      },
+      "latency": {
+        "n": 25,
+        "mean": 729.2655997586251,
+        "p95": 882.2576664447782,
+        "min": 573.7539580464363,
+        "max": 957.5623750686646
+      },
+      "conservative_latency": {
+        "n": 25,
+        "mean": 729.266459672451,
+        "p95": 882.2585580348967,
+        "min": 573.7544580101967,
+        "max": 957.5652910470963
+      },
+      "late_frames": 0,
+      "conservative_late_frames": 0,
+      "dropped_batches": 0,
+      "queue_high_water": 1,
+      "queue_delay_ms": {
+        "n": 5,
+        "mean": 0.4225082159042358,
+        "p95": 0.6139578342437744,
+        "min": 0.21012502908706665,
+        "max": 0.6367910504341125
+      },
+      "ready_intervals_ms": {
+        "n": 4,
+        "mean": 321.0,
+        "p95": 322.7,
+        "min": 320.0,
+        "max": 323.0
+      },
+      "arrival_intervals_ms": {
+        "n": 4,
+        "mean": 321.1185000091791,
+        "p95": 323.1002088755369,
+        "min": 320.2005829811096,
+        "max": 323.58245903253555
+      },
+      "first_ready_ms": 1140,
+      "first_arrival_ms": 1146.335000038147,
+      "arrival_minus_ready_ms": {
+        "n": 5,
+        "mean": 6.3530414462089535,
+        "p95": 6.754316663742065,
+        "min": 5.85908305644989,
+        "max": 6.809000074863434
+      },
+      "ready_intervals": [
+        320,
+        321,
+        320,
+        323
+      ],
+      "arrival_intervals": [
+        320.2005829811096,
+        320.3235000371933,
+        320.367457985878,
+        323.58245903253555
+      ],
+      "refinements": [],
+      "controller_ms": {
+        "n": 25,
+        "mean": 0.32864511999999996,
+        "p95": 0.4409749999999999,
+        "min": 0.085,
+        "max": 3.9465
+      },
+      "compute_ms": {
+        "BiGRU": {
+          "n": 5,
+          "mean": 1.9882832000000001,
+          "p95": 3.138525,
+          "min": 1.195208,
+          "max": 3.343
+        },
+        "large CNN": null
+      },
+      "parity": {
+        "frames": 25,
+        "max_observation_error": 0.0,
+        "max_detector_error": 0.0,
+        "max_controller_score_error": 0.0,
+        "controller_decisions": 25
+      },
+      "safety_fallbacks": 0
+    },
+    {
+      "run": "short-v13-off.PXCkls",
+      "fixture": "short",
+      "policy": "V1.3",
+      "seed": 2026,
+      "refine_enabled": false,
+      "saved_status": "failed",
+      "saved_error": "OSError(\"TimeoutError('Timed out waiting for Nano USB data')\")",
+      "trace_sha256": "30a8b68d3199ff8d32a0c623c723eef4c148abe68a357d77559de88cb8940620",
+      "wire_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wire_packets": 0,
+      "frames": 0,
+      "batches": 0,
+      "communication": {
+        "compact_payload": 0,
+        "feature_protocol": 0,
+        "pcm_payload": 0,
+        "pcm_protocol": 0,
+        "stream_protocol": 0,
+        "startup": 0,
+        "total_application": 0
+      },
+      "request_count": 0,
+      "audit_status": "consistent failure",
+      "errors": [],
+      "latency": null,
+      "wire_correctness": "no data; correctness not established"
+    },
+    {
+      "run": "short-v13-off.davUNR",
+      "fixture": "short",
+      "policy": "V1.3",
+      "seed": 2026,
+      "refine_enabled": false,
+      "saved_status": "pass",
+      "saved_error": null,
+      "trace_sha256": "6c9a91a1307c215dcefcbe8d52feafb754b3661eec505c765fdc21739f71582f",
+      "wire_sha256": "7ba0f132b8c72daef1ab6fcb8bf6968d047d83d0b1f5b0ea13c994a6ca1ea578",
+      "wire_packets": 11,
+      "frames": 25,
+      "batches": 5,
+      "communication": {
+        "compact_payload": 3200,
+        "feature_protocol": 3328,
+        "pcm_payload": 0,
+        "pcm_protocol": 0,
+        "stream_protocol": 3359,
+        "startup": 201,
+        "total_application": 3560
+      },
+      "request_count": 0,
+      "wire_correctness": {
+        "status": "pass",
+        "feature_payload_bytes": 3200,
+        "maximum_int8_feature_error": 0,
+        "pcm_protocol_bytes": 0,
+        "requests": 0,
+        "pcm_payload_matches_fixture": true
+      },
+      "audit_status": "pass",
+      "errors": [],
+      "actions": {
+        "LOOKAHEAD": 2,
+        "REPORT": 23
+      },
+      "latency": {
+        "n": 25,
+        "mean": 792.4964213752746,
+        "p95": 1071.8553832173345,
+        "min": 574.1920000314713,
+        "max": 1148.216375052929
+      },
+      "conservative_latency": {
+        "n": 25,
+        "mean": 792.4973613357544,
+        "p95": 1071.85620803833,
+        "min": 574.1924580335617,
+        "max": 1148.2190409898758
+      },
+      "late_frames": 0,
+      "conservative_late_frames": 0,
+      "dropped_batches": 0,
+      "queue_high_water": 1,
+      "queue_delay_ms": {
+        "n": 5,
+        "mean": 0.985217022895813,
+        "p95": 2.7756414413452144,
+        "min": 0.30545902252197266,
+        "max": 3.353333055973053
+      },
+      "ready_intervals_ms": {
+        "n": 4,
+        "mean": 321.0,
+        "p95": 322.7,
+        "min": 320.0,
+        "max": 323.0
+      },
+      "arrival_intervals_ms": {
+        "n": 4,
+        "mean": 321.10464575886726,
+        "p95": 322.9646331220865,
+        "min": 320.2094579935074,
+        "max": 323.41720801591873
+      },
+      "first_ready_ms": 1141,
+      "first_arrival_ms": 1146.3079580068588,
+      "arrival_minus_ready_ms": {
+        "n": 5,
+        "mean": 5.354107809066773,
+        "p95": 5.684716033935547,
+        "min": 4.909290969371796,
+        "max": 5.726541042327881
+      },
+      "ready_intervals": [
+        320,
+        321,
+        320,
+        323
+      ],
+      "arrival_intervals": [
+        320.2094579935074,
+        320.3918749690056,
+        320.40004205703735,
+        323.41720801591873
+      ],
+      "refinements": [],
+      "controller_ms": {
+        "n": 25,
+        "mean": 0.3236332,
+        "p95": 0.5601501999999994,
+        "min": 0.075791,
+        "max": 3.921625
+      },
+      "compute_ms": {
+        "BiGRU": {
+          "n": 5,
+          "mean": 1.8215332,
+          "p95": 2.9116831999999997,
+          "min": 0.728916,
+          "max": 3.062
+        },
+        "large CNN": null
+      },
+      "parity": {
+        "frames": 25,
+        "max_observation_error": 0.0,
+        "max_detector_error": 0.0,
+        "max_controller_score_error": 0.0,
+        "controller_decisions": 25
+      },
+      "safety_fallbacks": 0
+    },
+    {
+      "run": "short-v13.40KvYf",
+      "fixture": "short",
+      "policy": "V1.3",
+      "seed": 2026,
+      "refine_enabled": true,
+      "saved_status": "pass",
+      "saved_error": null,
+      "trace_sha256": "da7a200c52d9f03fde815c240e223941e068c36e10af79ea6d524faf34fed4d3",
+      "wire_sha256": "f26a869e91b4eeffaa86423a3e05da6248504eca21e458b03c5fb8899b3456da",
+      "wire_packets": 11,
+      "frames": 25,
+      "batches": 5,
+      "communication": {
+        "compact_payload": 3200,
+        "feature_protocol": 3328,
+        "pcm_payload": 0,
+        "pcm_protocol": 0,
+        "stream_protocol": 3359,
+        "startup": 201,
+        "total_application": 3560
+      },
+      "request_count": 0,
+      "wire_correctness": {
+        "status": "pass",
+        "feature_payload_bytes": 3200,
+        "maximum_int8_feature_error": 0,
+        "pcm_protocol_bytes": 0,
+        "requests": 0,
+        "pcm_payload_matches_fixture": true
+      },
+      "audit_status": "pass",
+      "errors": [],
+      "actions": {
+        "LOOKAHEAD": 2,
+        "REPORT": 23
+      },
+      "latency": {
+        "n": 25,
+        "mean": 792.472411980629,
+        "p95": 1071.3469421744344,
+        "min": 573.6279169917107,
+        "max": 1147.7750840187073
+      },
+      "conservative_latency": {
+        "n": 25,
+        "mean": 792.4730853080749,
+        "p95": 1071.3473670125006,
+        "min": 573.6282920241356,
+        "max": 1147.7766249775887
+      },
+      "late_frames": 0,
+      "conservative_late_frames": 0,
+      "dropped_batches": 0,
+      "queue_high_water": 1,
+      "queue_delay_ms": {
+        "n": 5,
+        "mean": 0.362624990940094,
+        "p95": 0.5743082046508788,
+        "min": 0.22133296728134155,
+        "max": 0.6203330159187317
+      },
+      "ready_intervals_ms": {
+        "n": 4,
+        "mean": 321.0,
+        "p95": 322.7,
+        "min": 320.0,
+        "max": 323.0
+      },
+      "arrival_intervals_ms": {
+        "n": 4,
+        "mean": 321.0077812373638,
+        "p95": 321.91573925316334,
+        "min": 319.99058401584625,
+        "max": 321.95520800352097
+      },
+      "first_ready_ms": 1140,
+      "first_arrival_ms": 1146.2356250286102,
+      "arrival_minus_ready_ms": {
+        "n": 5,
+        "mean": 6.4124501824378966,
+        "p95": 7.175008571147918,
+        "min": 5.619458973407745,
+        "max": 7.311541974544525
+      },
+      "ready_intervals": [
+        320,
+        321,
+        320,
+        323
+      ],
+      "arrival_intervals": [
+        320.39324992895126,
+        319.99058401584625,
+        321.6920830011368,
+        321.95520800352097
+      ],
+      "refinements": [],
+      "controller_ms": {
+        "n": 25,
+        "mean": 0.17451676,
+        "p95": 0.3986921999999999,
+        "min": 0.045625,
+        "max": 0.530083
+      },
+      "compute_ms": {
+        "BiGRU": {
+          "n": 5,
+          "mean": 1.9646333999999999,
+          "p95": 3.426742,
+          "min": 0.829833,
+          "max": 3.520792
+        },
+        "large CNN": null
+      },
+      "parity": {
+        "frames": 25,
+        "max_observation_error": 0.0,
+        "max_detector_error": 0.0,
+        "max_controller_score_error": 0.0,
+        "controller_decisions": 25
+      },
+      "safety_fallbacks": 0
+    },
+    {
+      "run": "short-wait.LRkdD4",
+      "fixture": "short",
+      "policy": "Fixed-WAIT",
+      "seed": 2026,
+      "refine_enabled": true,
+      "saved_status": "pass",
+      "saved_error": null,
+      "trace_sha256": "a562871e7eaa9bc8879ad1025c9451b145932dd00a969bac21bd3e197487e881",
+      "wire_sha256": "58f830cb908615a10d3faa2d81de600c76b3346ef67d733b73b839f48062e9ff",
+      "wire_packets": 11,
+      "frames": 25,
+      "batches": 5,
+      "communication": {
+        "compact_payload": 3200,
+        "feature_protocol": 3328,
+        "pcm_payload": 0,
+        "pcm_protocol": 0,
+        "stream_protocol": 3359,
+        "startup": 201,
+        "total_application": 3560
+      },
+      "request_count": 0,
+      "wire_correctness": {
+        "status": "pass",
+        "feature_payload_bytes": 3200,
+        "maximum_int8_feature_error": 0,
+        "pcm_protocol_bytes": 0,
+        "requests": 0,
+        "pcm_payload_matches_fixture": true
+      },
+      "audit_status": "pass",
+      "errors": [],
+      "actions": {
+        "LOOKAHEAD": 4,
+        "REPORT": 21
+      },
+      "latency": {
+        "n": 25,
+        "mean": 959.9051453733445,
+        "p95": 1150.3715254187584,
+        "min": 579.4029589891434,
+        "max": 1154.382000029087
+      },
+      "conservative_latency": {
+        "n": 25,
+        "mean": 959.9063886165619,
+        "p95": 1150.3750172138214,
+        "min": 579.4038340449333,
+        "max": 1154.3845419883728
+      },
+      "late_frames": 0,
+      "conservative_late_frames": 0,
+      "dropped_batches": 0,
+      "queue_high_water": 1,
+      "queue_delay_ms": {
+        "n": 5,
+        "mean": 0.4056999683380127,
+        "p95": 0.475824761390686,
+        "min": 0.3225000500679016,
+        "max": 0.47645795345306396
+      },
+      "ready_intervals_ms": {
+        "n": 4,
+        "mean": 321.0,
+        "p95": 322.7,
+        "min": 320.0,
+        "max": 323.0
+      },
+      "arrival_intervals_ms": {
+        "n": 4,
+        "mean": 321.1176980137825,
+        "p95": 322.86911253035066,
+        "min": 320.2769169807434,
+        "max": 323.2800000309944
+      },
+      "first_ready_ms": 1140,
+      "first_arrival_ms": 1146.0747500061989,
+      "arrival_minus_ready_ms": {
+        "n": 5,
+        "mean": 6.225983619689941,
+        "p95": 6.506767046451569,
+        "min": 5.892417013645172,
+        "max": 6.545542061328888
+      },
+      "ready_intervals": [
+        320,
+        321,
+        320,
+        323
+      ],
+      "arrival_intervals": [
+        320.2769169807434,
+        320.5407500267029,
+        320.3731250166893,
+        323.2800000309944
+      ],
+      "refinements": [],
+      "controller_ms": {
+        "n": 25,
+        "mean": 0.07770839999999998,
+        "p95": 0.1344672,
+        "min": 0.046042,
+        "max": 0.26325
+      },
+      "compute_ms": {
+        "BiGRU": {
+          "n": 5,
+          "mean": 2.2682500000000005,
+          "p95": 3.2452416,
+          "min": 1.3695,
+          "max": 3.3395
+        },
+        "large CNN": null
+      },
+      "parity": {
+        "frames": 25,
+        "max_observation_error": 0.0,
+        "max_detector_error": 0.0,
+        "max_controller_score_error": 0.0,
+        "controller_decisions": 0
+      },
+      "safety_fallbacks": 0
+    }
+  ],
+  "status": "pass",
+  "scope": "Retrospective audit of saved hardware logs; no new physical session; no accuracy evaluation or protected recordings accessed",
+  "counts": {
+    "pass": 13,
+    "failed": 1
+  }
+}

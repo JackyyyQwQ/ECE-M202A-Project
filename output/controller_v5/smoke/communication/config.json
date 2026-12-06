@@ -1,0 +1,168 @@
+{
+  "network": [
+    190,
+    128,
+    128,
+    1
+  ],
+  "hidden_activation": "ReLU",
+  "output_activation": "sigmoid",
+  "variants": {
+    "accuracy": 0.0,
+    "communication": 0.005
+  },
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "objective": "negative ratio of expected pooled timely counts + lambda * expected total wire bytes/(9000*N)",
+  "optimizer": "Adam",
+  "lr": 0.001,
+  "max_epochs": 200,
+  "minimum_epochs": 50,
+  "validation_interval": 5,
+  "patience_checks": 8,
+  "complete_recording_chunk": 64,
+  "gradient": "exact full-training pooled gradient, two passes with one optimizer step per epoch",
+  "gradient_clip_norm": 1.0,
+  "initial_conditional_probability": 0.01,
+  "final_weight_std": 0.001,
+  "thresholds": [
+    0.0,
+    0.001,
+    0.0025,
+    0.005,
+    0.0075,
+    0.01,
+    0.015,
+    0.02,
+    0.03,
+    0.05,
+    0.075,
+    0.1,
+    0.2,
+    0.35,
+    0.5,
+    0.75,
+    0.9,
+    0.99,
+    null
+  ],
+  "selection": "maximize complete validation timely F1; ties lower mean delay, lower bytes, higher threshold, earlier epoch",
+  "constrained_limits_ms": {
+    "mean": 850.0,
+    "p95": 1400.0
+  },
+  "deadline_ms": 2000,
+  "budget_bytes": 9000,
+  "diagnostic_delay_coefficient": 0.005,
+  "diagnostic_communication_coefficients": [
+    0.05,
+    0.025,
+    0.01,
+    0.0
+  ],
+  "diagnostic_rho": 0.3499098716997137,
+  "random_seeds": [
+    8101,
+    8102,
+    8103,
+    8104,
+    8105
+  ],
+  "traffic_match": "choose comparator threshold by nearest total validation wire bytes only, no F1 criterion",
+  "continuation": "same frozen V1 REPORT/WAIT before and after the sole request",
+  "input_history_ablation": "not automatic; first assess unchanged 190-input experiment",
+  "early_stop": "constrained validation timely F1, at validation intervals, after minimum epochs",
+  "test_access": "train and validation only; do not read internal-test/public audio or metrics",
+  "variant": "communication",
+  "regularization": 0.005,
+  "seed": 2026,
+  "epochs_limit": 2,
+  "train_recordings": [
+    {
+      "filename": "Y-0CamVQdP_Y_0.000_6.000.wav",
+      "source_id": "-0CamVQdP_Y",
+      "sha256": "ac9b148a9b4271e0d40d168d50c6c9e8c2c14d75cdfcbe61391f5c9a1d8cfb3f"
+    },
+    {
+      "filename": "Y-0X1juZHG6I_30.000_40.000.wav",
+      "source_id": "-0X1juZHG6I",
+      "sha256": "daccef05b951a424e1733b1e97ce2a26f692c6f3e92eb47eca5e2269dc6588b6"
+    },
+    {
+      "filename": "Y-1nilez17Dg_30.000_40.000.wav",
+      "source_id": "-1nilez17Dg",
+      "sha256": "edeaf5a3fd979eae1b959c89b746129cbd5408889a9fe24901fdafeaf586713c"
+    },
+    {
+      "filename": "Y-21_SXelVNo_30.000_40.000.wav",
+      "source_id": "-21_SXelVNo",
+      "sha256": "93071757242a2282fa8bd5dfa7496ddd5a075d45824978926d4437f140eede3f"
+    },
+    {
+      "filename": "Y-36qTeAdDMI_130.000_140.000.wav",
+      "source_id": "-36qTeAdDMI",
+      "sha256": "1a9bd73dad0bb7556d3d31b21456a25b9951e487e803885abe9159c90a1f189e"
+    },
+    {
+      "filename": "Y-4pmCrSdMhg_30.000_40.000.wav",
+      "source_id": "-4pmCrSdMhg",
+      "sha256": "204098a7fec9c2b25972142feb553023cc7487b2cf40cfed6fa67d344a8931b9"
+    },
+    {
+      "filename": "Y-6-rh8kbZf0_40.000_50.000.wav",
+      "source_id": "-6-rh8kbZf0",
+      "sha256": "a4c34bd23aca94de5a61c88df87f14791da72a7b7ea5b05aab474c472eb61457"
+    },
+    {
+      "filename": "Y-8Mzg0pjOzc_30.000_40.000.wav",
+      "source_id": "-8Mzg0pjOzc",
+      "sha256": "5a19e56316a51ddd446bd62121feb519059a5724806ee49733b0559842a8af15"
+    },
+    {
+      "filename": "Y-8pCMgGKZY8_12.000_22.000.wav",
+      "source_id": "-8pCMgGKZY8",
+      "sha256": "984dcbc3a741ad5ba721779921d5ead48368e3fbd297b2132c7158f7d76f6bbd"
+    },
+    {
+      "filename": "Y-A3zsFeU_OI_30.000_40.000.wav",
+      "source_id": "-A3zsFeU_OI",
+      "sha256": "f4f8907e33aa83df7c764ae604c3d6a068d2e385196f02b92ca8b0748a1954d5"
+    },
+    {
+      "filename": "Y-AeiYb4vDK0_340.000_350.000.wav",
+      "source_id": "-AeiYb4vDK0",
+      "sha256": "5e1b6867bd14483dc59a3dc9f4ec2ab21d0310777e5886279a0d46fbca9cb5c4"
+    },
+    {
+      "filename": "Y-Bp9Q5aYLOc_70.000_80.000.wav",
+      "source_id": "-Bp9Q5aYLOc",
+      "sha256": "90651f39c3d1bcb855be3f0b813448b8dbf966aa917cd3e9bf1ba7d3dc1808c0"
+    }
+  ],
+  "validation_recordings": [
+    {
+      "filename": "Y--4gqARaEJE_0.000_10.000.wav",
+      "source_id": "--4gqARaEJE",
+      "sha256": "b20b8dccbb1e25df270c9dac774f575b272eec347d2c804a37f88c0845f86b7b"
+    },
+    {
+      "filename": "Y--i-y1v8Hy8_0.000_9.000.wav",
+      "source_id": "--i-y1v8Hy8",
+      "sha256": "5a0f74f545d10879ec5235d65785c5b22e8e8acb13598bf888a255cb12b36e40"
+    },
+    {
+      "filename": "Y-0yRK50zyTI_30.000_40.000.wav",
+      "source_id": "-0yRK50zyTI",
+      "sha256": "385fb8e30d1bba989577fbdabdccd4c444896a3563f044ec0ebbd953161be26f"
+    },
+    {
+      "filename": "Y-1LQP2wemiQ_30.000_40.000.wav",
+      "source_id": "-1LQP2wemiQ",
+      "sha256": "c3557a660186d6e688d43514aeffd46a45bf4774c51200f7c79e9cbfa05690de"
+    }
+  ],
+  "protocol_sha256": "5d9159f76275a01e61b969e28e8d8381f7c307280d67f2403b1874672ff84abb"
+}

@@ -1,0 +1,10 @@
+{
+  "status": "pass",
+  "recording_policy_recounts": 5382,
+  "decisions_rechecked": 179055,
+  "bootstrap_explicit_recounts": 15,
+  "frozen_and_preflight_before_access": true,
+  "same_coverage_every_policy": true,
+  "source_partitions_disjoint": true,
+  "audio_hashes_verified": true
+}

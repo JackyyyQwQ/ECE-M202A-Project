@@ -1,0 +1,78 @@
+{
+  "version": "v2.0",
+  "deadline_ms": 2000,
+  "budget": 9000,
+  "rho": 0.3499098716997137,
+  "inputs": 61,
+  "hidden": [
+    128,
+    128
+  ],
+  "outputs": {
+    "A": 1,
+    "B": 2
+  },
+  "loss": "MSE, equal weight per legal candidate and per output; no resampling",
+  "optimizer": "Adam",
+  "lr": 0.0001,
+  "batch_size": 256,
+  "max_epochs": 30,
+  "patience": 5,
+  "thresholds": [
+    0.0,
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.4,
+    null
+  ],
+  "selection": "validation pooled timely F1, lower mean frame delay, fewer bytes, higher threshold; never is most conservative",
+  "primary_seed": 2026,
+  "repeat_seeds": [
+    2027,
+    2028
+  ],
+  "promising_repeat_rule": "primary-seed validation timely F1 exceeds backbone by >=0.001 and selects at least one request",
+  "B_continuation": "selected A seed 2026, frozen for all B seeds; strictly later causal decisions",
+  "final_seed_policy": "seed 2026 primary; repeated seeds measure dispersion, not replacement selection",
+  "early_stopping": "five epochs without improvement in primary validation timely F1",
+  "smoke": {
+    "train": 12,
+    "validation": 4,
+    "epochs": 2
+  },
+  "matched_heuristic": "REFINE if legal and min(abs(signed hysteresis margin)) <0.15; otherwise backbone",
+  "generation": "all eligible frames of no-refine backbone; complete unchanged V1 reward-enabled rollouts",
+  "bootstrap": {
+    "samples": 2000,
+    "seed": 2026,
+    "unit": "source group"
+  },
+  "test_policy": "no internal-test audio, branch generation, rollout or metric access",
+  "overhead": "measure observation + action selection; replay fixed validation p95 per frame separately",
+  "kind": "A",
+  "seed": 2026,
+  "epochs_limit": 2,
+  "train_recordings": [
+    "Y-0CamVQdP_Y_0.000_6.000.wav",
+    "Y-0X1juZHG6I_30.000_40.000.wav",
+    "Y-1nilez17Dg_30.000_40.000.wav",
+    "Y-21_SXelVNo_30.000_40.000.wav",
+    "Y-36qTeAdDMI_130.000_140.000.wav",
+    "Y-4pmCrSdMhg_30.000_40.000.wav",
+    "Y-6-rh8kbZf0_40.000_50.000.wav",
+    "Y-8Mzg0pjOzc_30.000_40.000.wav",
+    "Y-8pCMgGKZY8_12.000_22.000.wav",
+    "Y-A3zsFeU_OI_30.000_40.000.wav",
+    "Y-AeiYb4vDK0_340.000_350.000.wav",
+    "Y-Bp9Q5aYLOc_70.000_80.000.wav"
+  ],
+  "validation_recordings": [
+    "Y--4gqARaEJE_0.000_10.000.wav",
+    "Y--i-y1v8Hy8_0.000_9.000.wav",
+    "Y-0yRK50zyTI_30.000_40.000.wav",
+    "Y-1LQP2wemiQ_30.000_40.000.wav"
+  ],
+  "protocol_sha256": "e9cc02f2f120802e5d89fc05d0506b44cb6d408e44e739795c7e9e43df56795c"
+}

@@ -1,0 +1,13 @@
+{
+  "deadline": 2000,
+  "rho": 0.3499098716997137,
+  "partition": "train",
+  "method": "original scorer on saved immediate-REPORT training trajectories",
+  "counts": {
+    "tp": 1650,
+    "fp": 4162,
+    "fn": 1969,
+    "micro_f1": 0.3499098716997137,
+    "mae_ms": null
+  }
+}

@@ -1,0 +1,309 @@
+{
+  "criterion": "Earliest saved legal REFINE frame, then lexicographic filename; validation action coverage only, no accuracy/reward comparison",
+  "saved_outcomes_sha256": "7d627d2b30e76f015bfb14fcc9bbdf9b91d376af227b1246f074c1d7ea1f6089",
+  "candidates": [
+    {
+      "filename": "Y-8ju6V8B5Oc_40.000_50.000.wav",
+      "request_frame": 0,
+      "crop_first": 2048
+    },
+    {
+      "filename": "Y1asrcrzsvuo_160.000_170.000.wav",
+      "request_frame": 0,
+      "crop_first": 2048
+    },
+    {
+      "filename": "Y4v9CMU2SXso_260.000_270.000.wav",
+      "request_frame": 0,
+      "crop_first": 2048
+    },
+    {
+      "filename": "Y5aSyIbD6jY4_70.000_80.000.wav",
+      "request_frame": 0,
+      "crop_first": 2048
+    },
+    {
+      "filename": "Y8AY0aXAQjwY_250.000_260.000.wav",
+      "request_frame": 0,
+      "crop_first": 2048
+    },
+    {
+      "filename": "YA_RIRJV5AxE_30.000_40.000.wav",
+      "request_frame": 0,
+      "crop_first": 2048
+    },
+    {
+      "filename": "YCUpj8e4vfr0_10.000_20.000.wav",
+      "request_frame": 0,
+      "crop_first": 2048
+    },
+    {
+      "filename": "YGr-aT8sYNN8_30.000_40.000.wav",
+      "request_frame": 0,
+      "crop_first": 2048
+    },
+    {
+      "filename": "YJ_AaZl54Bro_10.000_20.000.wav",
+      "request_frame": 0,
+      "crop_first": 2048
+    },
+    {
+      "filename": "YNtJdN5aK1-U_0.000_10.000.wav",
+      "request_frame": 0,
+      "crop_first": 2048
+    },
+    {
+      "filename": "YQFnwnAHcttY_30.000_40.000.wav",
+      "request_frame": 0,
+      "crop_first": 2048
+    },
+    {
+      "filename": "Yd86YYbaFeRc_30.000_40.000.wav",
+      "request_frame": 0,
+      "crop_first": 2048
+    },
+    {
+      "filename": "Y0oI0BvmTLvA_20.000_30.000.wav",
+      "request_frame": 1,
+      "crop_first": 3072
+    },
+    {
+      "filename": "Y1FADrYkCEjY_30.000_40.000.wav",
+      "request_frame": 1,
+      "crop_first": 3072
+    },
+    {
+      "filename": "Y2IxkjMrJxng_50.000_60.000.wav",
+      "request_frame": 1,
+      "crop_first": 3072
+    },
+    {
+      "filename": "YAOijOUuUWwg_100.000_110.000.wav",
+      "request_frame": 1,
+      "crop_first": 3072
+    },
+    {
+      "filename": "YCSCvisy9SmA_500.000_510.000.wav",
+      "request_frame": 1,
+      "crop_first": 3072
+    },
+    {
+      "filename": "YCh5_-jvmUwQ_14.000_24.000.wav",
+      "request_frame": 1,
+      "crop_first": 3072
+    },
+    {
+      "filename": "YDV9DC4wwhfo_50.000_60.000.wav",
+      "request_frame": 1,
+      "crop_first": 3072
+    },
+    {
+      "filename": "YI_qBcFL7rys_0.000_3.000.wav",
+      "request_frame": 1,
+      "crop_first": 3072
+    },
+    {
+      "filename": "YNpBpCvW0Rus_60.000_70.000.wav",
+      "request_frame": 1,
+      "crop_first": 3072
+    },
+    {
+      "filename": "YP-QOd_28o9c_30.000_40.000.wav",
+      "request_frame": 1,
+      "crop_first": 3072
+    },
+    {
+      "filename": "YTslB1VMKXmM_10.000_20.000.wav",
+      "request_frame": 1,
+      "crop_first": 3072
+    },
+    {
+      "filename": "YVrZkUqz2WZI_290.000_300.000.wav",
+      "request_frame": 1,
+      "crop_first": 3072
+    },
+    {
+      "filename": "YWi6ef91IiUg_490.000_500.000.wav",
+      "request_frame": 1,
+      "crop_first": 3072
+    },
+    {
+      "filename": "YjF73O9J4KEI_30.000_40.000.wav",
+      "request_frame": 1,
+      "crop_first": 3072
+    },
+    {
+      "filename": "YuGbVK-U30dE_30.000_40.000.wav",
+      "request_frame": 1,
+      "crop_first": 3072
+    },
+    {
+      "filename": "YuXDi40QfH9E_320.000_330.000.wav",
+      "request_frame": 1,
+      "crop_first": 3072
+    },
+    {
+      "filename": "YGrOGLM09GPQ_110.000_120.000.wav",
+      "request_frame": 3,
+      "crop_first": 5120
+    },
+    {
+      "filename": "YRzxOif-w7mE_0.000_10.000.wav",
+      "request_frame": 4,
+      "crop_first": 6144
+    },
+    {
+      "filename": "YO_1Cqphz0oQ_30.000_40.000.wav",
+      "request_frame": 9,
+      "crop_first": 11264
+    },
+    {
+      "filename": "YGrnk9p9P7Qk_17.000_27.000.wav",
+      "request_frame": 10,
+      "crop_first": 12288
+    },
+    {
+      "filename": "YerYO0AUJDUQ_120.000_130.000.wav",
+      "request_frame": 13,
+      "crop_first": 15360
+    },
+    {
+      "filename": "Y1tFkjBMoUkM_90.000_100.000.wav",
+      "request_frame": 15,
+      "crop_first": 17408
+    },
+    {
+      "filename": "YIbEqfqTarSQ_210.000_220.000.wav",
+      "request_frame": 19,
+      "crop_first": 21504
+    },
+    {
+      "filename": "Y1easzswv0OM_130.000_140.000.wav",
+      "request_frame": 20,
+      "crop_first": 22528
+    },
+    {
+      "filename": "YzE6BVRSQNZU_50.000_60.000.wav",
+      "request_frame": 21,
+      "crop_first": 23552
+    },
+    {
+      "filename": "Y3dnn1v0osio_530.000_540.000.wav",
+      "request_frame": 22,
+      "crop_first": 24576
+    },
+    {
+      "filename": "YRQT5ssY1B68_30.000_40.000.wav",
+      "request_frame": 24,
+      "crop_first": 26624
+    },
+    {
+      "filename": "YABxbI3HIQbk_30.000_40.000.wav",
+      "request_frame": 26,
+      "crop_first": 28672
+    },
+    {
+      "filename": "Y4ByUnyBjmSs_80.000_90.000.wav",
+      "request_frame": 30,
+      "crop_first": 32768
+    },
+    {
+      "filename": "YChKx4LnaiUg_30.000_40.000.wav",
+      "request_frame": 35,
+      "crop_first": 37888
+    },
+    {
+      "filename": "YCNhIye_TpYo_0.000_10.000.wav",
+      "request_frame": 36,
+      "crop_first": 38912
+    },
+    {
+      "filename": "YrW9BQJBvEZQ_430.000_440.000.wav",
+      "request_frame": 37,
+      "crop_first": 39936
+    },
+    {
+      "filename": "Y_HDolAn2_us_60.000_70.000.wav",
+      "request_frame": 48,
+      "crop_first": 51200
+    },
+    {
+      "filename": "YeyanSta5aPI_30.000_40.000.wav",
+      "request_frame": 48,
+      "crop_first": 51200
+    },
+    {
+      "filename": "YJODPEwUPyUE_40.000_50.000.wav",
+      "request_frame": 56,
+      "crop_first": 59392
+    },
+    {
+      "filename": "Y--4gqARaEJE_0.000_10.000.wav",
+      "request_frame": 72,
+      "crop_first": 75776
+    },
+    {
+      "filename": "YIcOOOLZVXnA_30.000_40.000.wav",
+      "request_frame": 72,
+      "crop_first": 75776
+    },
+    {
+      "filename": "YVWwk76SEAno_0.000_9.000.wav",
+      "request_frame": 73,
+      "crop_first": 76800
+    },
+    {
+      "filename": "YKk6C7Mm6qWM_20.000_30.000.wav",
+      "request_frame": 75,
+      "crop_first": 78848
+    },
+    {
+      "filename": "YOni8cJ3oNic_0.000_10.000.wav",
+      "request_frame": 81,
+      "crop_first": 84992
+    },
+    {
+      "filename": "Y6hyBe3FO-xI_30.000_40.000.wav",
+      "request_frame": 111,
+      "crop_first": 115712
+    },
+    {
+      "filename": "Y--i-y1v8Hy8_0.000_9.000.wav",
+      "request_frame": 112,
+      "crop_first": 116736
+    },
+    {
+      "filename": "Ye0SHMVK7cec_170.000_180.000.wav",
+      "request_frame": 127,
+      "crop_first": 132096
+    },
+    {
+      "filename": "YbnLQeoB3ssU_130.000_140.000.wav",
+      "request_frame": 134,
+      "crop_first": 139264
+    },
+    {
+      "filename": "YnsxAMfzY_Wo_160.000_170.000.wav",
+      "request_frame": 136,
+      "crop_first": 141312
+    },
+    {
+      "filename": "YAg_YyTCOFqw_30.000_40.000.wav",
+      "request_frame": 138,
+      "crop_first": 143360
+    },
+    {
+      "filename": "YL3ZtE3rD2nc_50.000_60.000.wav",
+      "request_frame": 140,
+      "crop_first": 145408
+    }
+  ],
+  "chosen": {
+    "filename": "Y-8ju6V8B5Oc_40.000_50.000.wav",
+    "request_frame": 0,
+    "crop_first": 2048
+  },
+  "purpose": "separate adaptive-action demonstration, excluded from quantitative accuracy claims",
+  "seed": 2026,
+  "checkpoint": "output/controller_v1_3/round1/full/2026/best_constrained.pt"
+}

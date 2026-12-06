@@ -1,0 +1,10 @@
+{
+  "counts": [
+    1601,
+    3507,
+    2018
+  ],
+  "timely_f1": 0.3669072991864329,
+  "source": "training-only never-refine V1 backbone",
+  "median_request_bytes": 8555.0
+}

@@ -1,0 +1,12 @@
+{
+  "status": "blocked",
+  "time_utc": "2026-12-05T22:18:58.632350+00:00",
+  "command": ".conda/bin/python -u scripts/fetch_public_eval.py",
+  "error": "urllib.error.URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+  "source_host": "zenodo.org",
+  "log_sha256": "b949b1b3e0cee5e50c135f8bbecaa6fdd4373a83926fb58df1dec4a801e0db66",
+  "archive_obtained": false,
+  "public_audio_decoded": false,
+  "public_inference_executed": false,
+  "runtime_protocol_sha256": "fafec6d28e11f042554955423df78c255188206686346bae99fdd3677952a227"
+}

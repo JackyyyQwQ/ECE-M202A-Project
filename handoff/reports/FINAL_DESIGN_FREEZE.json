@@ -1,0 +1,3351 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-05T19:05:17.614175+00:00",
+  "repository_root_at_freeze": "/Users/weizz/UCLA/2026_Fall/M202/Project/Teamwork_Dec/ECE-M202A-Project",
+  "path_base": "ECE-M202A-Project; ../ paths refer to its parent",
+  "git": {
+    "head": "1cf5eaecb47aed4e5705b3ee1d4396b6c5926417",
+    "branch": "feasibility-checkpoint",
+    "status_porcelain_v1": [
+      "?? answers.txt",
+      "?? controller_overlooked/README.md",
+      "?? controller_overlooked/__init__.py",
+      "?? controller_overlooked/audit.py",
+      "?? controller_overlooked/check_reconstruction.py",
+      "?? controller_overlooked/common.py",
+      "?? controller_overlooked/core.py",
+      "?? controller_overlooked/experiment.py",
+      "?? controller_overlooked/report.py",
+      "?? controller_overlooked/tests.py",
+      "?? design_freeze/README.md",
+      "?? design_freeze/capture.py",
+      "?? design_freeze/verify.py",
+      "?? final_evaluation/README.md",
+      "?? final_evaluation/__init__.py",
+      "?? final_evaluation/analyze.py",
+      "?? final_evaluation/audit.py",
+      "?? final_evaluation/core.py",
+      "?? final_evaluation/protocol.py",
+      "?? final_evaluation/report.py",
+      "?? final_evaluation/run.py",
+      "?? learned_controller_v1/README.md",
+      "?? learned_controller_v1/__init__.py",
+      "?? learned_controller_v1/core.py",
+      "?? learned_controller_v1/data.py",
+      "?? learned_controller_v1/evaluate.py",
+      "?? learned_controller_v1/experience.py",
+      "?? learned_controller_v1/run.py",
+      "?? learned_controller_v1/tests.py",
+      "?? learned_controller_v1/train.py",
+      "?? learned_controller_v1_1/README.md",
+      "?? learned_controller_v1_1/__init__.py",
+      "?? learned_controller_v1_1/analyze.py",
+      "?? learned_controller_v1_1/audit.py",
+      "?? learned_controller_v1_1/common.py",
+      "?? learned_controller_v1_1/evaluate.py",
+      "?? learned_controller_v1_1/prepare.py",
+      "?? learned_controller_v1_1/report.py",
+      "?? learned_controller_v1_1/run.py",
+      "?? learned_controller_v1_1/train.py",
+      "?? learned_controller_v1_2/README.md",
+      "?? learned_controller_v1_2/__init__.py",
+      "?? learned_controller_v1_2/analyze.py",
+      "?? learned_controller_v1_2/audit.py",
+      "?? learned_controller_v1_2/common.py",
+      "?? learned_controller_v1_2/plots.py",
+      "?? learned_controller_v1_2/prepare.py",
+      "?? learned_controller_v1_2/report.py",
+      "?? learned_controller_v1_2/run.py",
+      "?? learned_controller_v1_3/README.md",
+      "?? learned_controller_v1_3/__init__.py",
+      "?? learned_controller_v1_3/analyze.py",
+      "?? learned_controller_v1_3/audit.py",
+      "?? learned_controller_v1_3/check_refresh.py",
+      "?? learned_controller_v1_3/checks.py",
+      "?? learned_controller_v1_3/common.py",
+      "?? learned_controller_v1_3/evaluate.py",
+      "?? learned_controller_v1_3/generate.py",
+      "?? learned_controller_v1_3/plots.py",
+      "?? learned_controller_v1_3/report.py",
+      "?? learned_controller_v1_3/run.py",
+      "?? learned_controller_v1_3/train.py",
+      "?? learned_controller_v2/README.md",
+      "?? learned_controller_v2/__init__.py",
+      "?? learned_controller_v2/checks.py",
+      "?? learned_controller_v2/config.py",
+      "?? learned_controller_v2/diagnostics.py",
+      "?? learned_controller_v2/policy.py",
+      "?? learned_controller_v2/run.py",
+      "?? learned_controller_v2/tables.py",
+      "?? learned_controller_v2/training.py",
+      "?? learned_controller_v3/README.md",
+      "?? learned_controller_v3/__init__.py",
+      "?? learned_controller_v3/checks.py",
+      "?? learned_controller_v3/core.py",
+      "?? learned_controller_v3/data.py",
+      "?? learned_controller_v3/diagnostics.py",
+      "?? learned_controller_v3/run.py",
+      "?? learned_controller_v3/train.py",
+      "?? learned_controller_v4/README.md",
+      "?? learned_controller_v4/__init__.py",
+      "?? learned_controller_v4/checks.py",
+      "?? learned_controller_v4/common.py",
+      "?? learned_controller_v4/data.py",
+      "?? learned_controller_v4/run.py",
+      "?? learned_controller_v4/train.py",
+      "?? learned_controller_v5/README.md",
+      "?? learned_controller_v5/__init__.py",
+      "?? learned_controller_v5/checks.py",
+      "?? learned_controller_v5/common.py",
+      "?? learned_controller_v5/data.py",
+      "?? learned_controller_v5/diagnostic.py",
+      "?? learned_controller_v5/evaluate.py",
+      "?? learned_controller_v5/run.py",
+      "?? learned_controller_v5/train.py",
+      "?? learned_controller_v6/README.md",
+      "?? learned_controller_v6/__init__.py",
+      "?? learned_controller_v6/checks.py",
+      "?? learned_controller_v6/common.py",
+      "?? learned_controller_v6/data.py",
+      "?? learned_controller_v6/evaluate.py",
+      "?? learned_controller_v6/features.py",
+      "?? learned_controller_v6/metrics.py",
+      "?? learned_controller_v6/run.py",
+      "?? learned_controller_v6/train.py",
+      "?? public_controller_evaluation/__init__.py",
+      "?? public_controller_evaluation/audit.py",
+      "?? public_controller_evaluation/report.py",
+      "?? public_controller_evaluation/run.py",
+      "?? public_controller_evaluation/tests.py",
+      "?? refinement_verification/README.md",
+      "?? refinement_verification/__init__.py",
+      "?? refinement_verification/analyze.py",
+      "?? refinement_verification/audit.py",
+      "?? refinement_verification/calibrate.py",
+      "?? refinement_verification/common.py",
+      "?? refinement_verification/core.py",
+      "?? refinement_verification/diagnostic.py",
+      "?? refinement_verification/evaluate.py",
+      "?? refinement_verification/fit.py",
+      "?? refinement_verification/generate.py",
+      "?? refinement_verification/report.py",
+      "?? refinement_verification/retime.py",
+      "?? refinement_verification/sensitivity.py",
+      "?? refinement_verification/tests.py",
+      "?? scripts/audit_controller_deadline_sweep.py",
+      "?? scripts/audit_controller_v2.py",
+      "?? scripts/audit_controller_v2_input_ablation.py",
+      "?? scripts/audit_controller_v3.py",
+      "?? scripts/audit_controller_v4.py",
+      "?? scripts/audit_controller_v5.py",
+      "?? scripts/audit_controller_v6.py",
+      "?? scripts/controller_deadline_sweep.py",
+      "?? scripts/controller_v2_input_ablation.py",
+      "?? scripts/evaluate_controller_v6_baselines.py",
+      "?? scripts/report_controller_deadline_sweep.py",
+      "?? scripts/report_controller_v2.py",
+      "?? scripts/report_controller_v3.py",
+      "?? scripts/report_controller_v4.py",
+      "?? scripts/report_controller_v5.py",
+      "?? scripts/report_controller_v6.py",
+      "?? scripts/validate_controller_v2_matched.py",
+      "?? streaming_integration/__init__.py",
+      "?? streaming_integration/build_fixture.sh",
+      "?? streaming_integration/engine.py",
+      "?? streaming_integration/inspect_trace.py",
+      "?? streaming_integration/real_smoke.py",
+      "?? streaming_integration/ring_test.c",
+      "?? streaming_integration/run.py",
+      "?? streaming_integration/tests.py",
+      "?? streaming_integration/transport.py",
+      "?? streaming_integration/verify_wire.py"
+    ],
+    "tracked_diff": "",
+    "staged_diff": "",
+    "remotes": "origin\thttps://github.com/JackyyyQwQ/ECE-M202A-Project.git (fetch)\norigin\thttps://github.com/JackyyyQwQ/ECE-M202A-Project.git (push)"
+  },
+  "decision": {
+    "primary": "V1.3 Round 1 seed 2026 full-training epoch 1",
+    "authority": "explicit user final design decision after V1.3 report",
+    "reason": "demonstrate unified deadline-aware REPORT/WAIT/REFINE; modest validation changes, no significant superiority claim",
+    "prior_report_conclusions_preserved": true,
+    "new_training_or_policy_evaluation": false,
+    "internal_test_recordings_accessed": false,
+    "reserved_public_data_accessed": false
+  },
+  "candidates": [
+    {
+      "seed": 2026,
+      "round": 1,
+      "epoch": 1,
+      "fitting_population": "full639",
+      "path": "output/controller_v1_3/round1/full/2026/best_constrained.pt",
+      "sha256": "d8f0624ae62f6079e4a318aae37bbf342844a6dd59ba6d015f18ee4e67c4929f",
+      "role": "primary",
+      "refine_enabled": true,
+      "selection": "existing best_constrained; identical weights to epoch_1 and best_unconstrained"
+    },
+    {
+      "seed": 2027,
+      "round": 1,
+      "epoch": 1,
+      "fitting_population": "full639",
+      "path": "output/controller_v1_3/round1/full/2027/best_constrained.pt",
+      "sha256": "17eb90716e513d6fb75ce2bb308e5aa73ccb4a296c24d7b1ad254d5db7d3993e",
+      "role": "retained_final_evaluation_seed",
+      "refine_enabled": true,
+      "selection": "existing best_constrained; identical weights to epoch_1 and best_unconstrained"
+    },
+    {
+      "seed": 2028,
+      "round": 1,
+      "epoch": 1,
+      "fitting_population": "full639",
+      "path": "output/controller_v1_3/round1/full/2028/best_constrained.pt",
+      "sha256": "7176474b986c398bc5ecba006eb07630c6764f7dd78d3dd2afeb87ae6e539b31",
+      "role": "retained_final_evaluation_seed",
+      "refine_enabled": true,
+      "selection": "existing best_constrained; identical weights to epoch_1 and best_unconstrained"
+    }
+  ],
+  "comparators": {
+    "original_V1": {
+      "path": "output/controller_deadline_sweep/2000/training/best.pt",
+      "epoch": 2,
+      "seed": 2026,
+      "no_retrieval_comparison": "explicitly mask REFINE for controlled ablation; historical unmasked V1 preserved"
+    },
+    "historical_frozen_policies": [
+      {
+        "id": "REPORT",
+        "kind": "report"
+      },
+      {
+        "id": "Fixed-WAIT",
+        "kind": "lookahead-one-batch"
+      },
+      {
+        "id": "Guarded-no-PCM",
+        "kind": "guarded"
+      },
+      {
+        "id": "Uncertainty-REFINE",
+        "kind": "uncertainty",
+        "threshold": 0.15
+      },
+      {
+        "id": "V1-2000",
+        "kind": "v1",
+        "checkpoint": "output/controller_deadline_sweep/2000/training/best.pt",
+        "checkpoint_sha256": "bdcbdc934fad1b73dfc0b74d727413009d4d046829cc54ebe4a4396b402aa0a6"
+      },
+      {
+        "id": "V5-2026",
+        "kind": "v5",
+        "seed": 2026,
+        "checkpoint": "output/controller_v5/accuracy/2026/best_constrained.pt",
+        "epoch": 25,
+        "threshold": 0.001,
+        "selection": "original V5 constrained validation selector",
+        "checkpoint_sha256": "0c283f725f6d04a4857d8047a338c6533a8227638a5a06d8a401551337d4a942"
+      },
+      {
+        "id": "V5-2027",
+        "kind": "v5",
+        "seed": 2027,
+        "checkpoint": "output/controller_v5/accuracy/2027/best_constrained.pt",
+        "epoch": 25,
+        "threshold": 0.001,
+        "selection": "original V5 constrained validation selector",
+        "checkpoint_sha256": "d7e46050536e0d59568cba50eaceaf4e4139cf9d5f070569507274993c21e344"
+      },
+      {
+        "id": "V5-2028",
+        "kind": "v5",
+        "seed": 2028,
+        "checkpoint": "output/controller_v5/accuracy/2028/best_constrained.pt",
+        "epoch": 25,
+        "threshold": 0.001,
+        "selection": "original V5 constrained validation selector",
+        "checkpoint_sha256": "1f4d93a3a7e1f3a0a07e5be7975d1d86c460072c387787a7c3a21931cd9dfe5c"
+      },
+      {
+        "id": "V6-3-2026",
+        "kind": "v6",
+        "seed": 2026,
+        "checkpoint": "output/controller_v6/V6-3/2026/best.pt",
+        "epoch": 1,
+        "threshold": 0.1746368706226349,
+        "selection": "existing V6-3 25% validation traffic operating point",
+        "checkpoint_sha256": "a3e3792f22ed7eae5a35ea77b884c138019de65ae1c7764d8d0f5d27d3c98ca9"
+      },
+      {
+        "id": "V6-3-2027",
+        "kind": "v6",
+        "seed": 2027,
+        "checkpoint": "output/controller_v6/V6-3/2027/best.pt",
+        "epoch": 9,
+        "threshold": 0.388067826628685,
+        "selection": "existing V6-3 25% validation traffic operating point",
+        "checkpoint_sha256": "b1e2957ba84e71560bc63b89eb3f04ed0de8398fd14300ea0d036fee6329f8ca"
+      },
+      {
+        "id": "V6-3-2028",
+        "kind": "v6",
+        "seed": 2028,
+        "checkpoint": "output/controller_v6/V6-3/2028/best.pt",
+        "epoch": 16,
+        "threshold": 0.3849465101957321,
+        "selection": "existing V6-3 25% validation traffic operating point",
+        "checkpoint_sha256": "17d56fb58986c339cb834e0324de0111dd58d7e530a8904b60fa9642cce13946"
+      }
+    ],
+    "V6_role_now": "refinement comparator, original 25% validation thresholds, all three seeds"
+  },
+  "parameters": {
+    "observation_dim": 61,
+    "network": [
+      61,
+      128,
+      128,
+      3
+    ],
+    "hidden": "ReLU",
+    "parameters": 24835,
+    "actions": [
+      "REPORT",
+      "WAIT",
+      "REFINE"
+    ],
+    "argmax_tie_order": [
+      0,
+      1,
+      2
+    ],
+    "score_margins": [
+      0,
+      0,
+      0
+    ],
+    "deadline_ms": 2000,
+    "pcm_budget_bytes": 9000,
+    "request_samples": 4096,
+    "sample_rate_hz": 16000,
+    "pcm_ring_samples": 32000,
+    "feature_stride_samples": 1024,
+    "first_feature_sample": 4096,
+    "features_per_batch": 5,
+    "feature_dimensions": 128,
+    "wait_min_slack_ms": 335,
+    "refine_min_slack_ms": 125,
+    "PCM_expiry_cushion_ms": 100,
+    "validation_mean_limit_ms": 850,
+    "validation_p95_limit_ms": 1400,
+    "hysteresis_on": 0.5,
+    "hysteresis_off": 0.3,
+    "replacement_alpha": 1,
+    "training_rho": 0.3499098716997137,
+    "delay_coefficient": 0.005,
+    "communication_coefficient": 0.05,
+    "training_protocol": "output/controller_v1_3/protocol.json",
+    "timing": {
+      "first_arrival_ms": 1146,
+      "batch_interval_ms": 320,
+      "next_batch_contention_ms": 61.70400000000001,
+      "refine_ms": 105.421,
+      "head_first_ms": 14,
+      "head_batch_ms": 2
+    }
+  },
+  "upstream": {
+    "path": "cache/DESED_task",
+    "commit": "c6bcb45b8b986ccde5c56bb86eefaf9d19b2320c",
+    "status": ""
+  },
+  "environment": {
+    "python": "3.11.18 (main, Oct 26 2026, 11:32:31) [Clang 21.1.8 ]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "executable": "/Users/weizz/UCLA/2026_Fall/M202/Project/Teamwork_Dec/ECE-M202A-Project/.conda/bin/python",
+    "packages": {
+      "torch": "2.11.0",
+      "torchaudio": "2.11.0",
+      "tensorflow": "2.18.1",
+      "numpy": "1.26.4",
+      "scipy": "1.17.1",
+      "soundfile": "0.14.0",
+      "librosa": "0.11.0",
+      "pandas": "2.3.3",
+      "matplotlib": "3.11.2",
+      "sed_eval": "0.2.1"
+    }
+  },
+  "unavailable_or_unverified": [
+    {
+      "item": "V1.3 streaming receiver policy adapter",
+      "status": "not implemented"
+    },
+    {
+      "item": "V1 explicit REFINE-off switch in streaming CLI",
+      "status": "not exposed"
+    },
+    {
+      "item": "Nano serial device",
+      "status": "none detected"
+    },
+    {
+      "item": "course-software/zephyr at documented sibling path",
+      "status": "absent"
+    },
+    {
+      "item": "Docker daemon/images",
+      "status": "client 29.8.2; sandbox socket permission denied, not verified"
+    },
+    {
+      "item": "compiled stream firmware zephyr.bin and .config",
+      "status": "absent from current project build outputs"
+    },
+    {
+      "item": "sustained/live-microphone learned-controller physical tests",
+      "status": "not performed"
+    }
+  ],
+  "review_scope": "Repository authored source/config/docs inventory plus parent handoff/controller reports; deployment path inspected in detail. Generated model arrays verified by hash and exact equality. Installed dependency trees, bulk experience shards and protected recordings are not a line-by-line review.",
+  "artifacts": [
+    {
+      "path": "../Controller_Deadline_Sweep.md",
+      "bytes": 20263,
+      "sha256": "28c06f2b3ddde4982f2aa99de9359f796ed33be4960f0a422c4ae74ba6f2083d",
+      "roles": [
+        "project_report_or_handoff"
+      ],
+      "git_status": "outside_repository"
+    },
+    {
+      "path": "../Controller_Final_Evaluation.md",
+      "bytes": 25981,
+      "sha256": "c888edc4d9c9f695d613b55511593945416c0bceebb7301275f0a30cf01ba656",
+      "roles": [
+        "project_report_or_handoff"
+      ],
+      "git_status": "outside_repository"
+    },
+    {
+      "path": "../Controller_Overlooked_Directions.md",
+      "bytes": 30899,
+      "sha256": "39ebb4f9556484742ae2669dc8bf2d3f49357d54d3a970614e35c5e51e1c9e81",
+      "roles": [
+        "project_report_or_handoff"
+      ],
+      "git_status": "outside_repository"
+    },
+    {
+      "path": "../Controller_Preparation_Results.md",
+      "bytes": 10424,
+      "sha256": "6ec7bf04d690a73abc4d07fc258601da9c68144e955eb88ec2511892e997e630",
+      "roles": [
+        "project_report_or_handoff"
+      ],
+      "git_status": "outside_repository"
+    },
+    {
+      "path": "../Controller_Public_Evaluation.md",
+      "bytes": 9111,
+      "sha256": "6de8be932e9eb54e7e880d3377f1354f8328f78d5b590ec9489dc2c3f97d7530",
+      "roles": [
+        "project_report_or_handoff"
+      ],
+      "git_status": "outside_repository"
+    },
+    {
+      "path": "../Controller_Refinement_Verification.md",
+      "bytes": 24227,
+      "sha256": "895402b7575bcb858c0f17181152647f0be48a6f7c4f5e884c49ff5bf3c6ea84",
+      "roles": [
+        "project_report_or_handoff"
+      ],
+      "git_status": "outside_repository"
+    },
+    {
+      "path": "../Controller_Training_Preparation.md",
+      "bytes": 44199,
+      "sha256": "11463d99f4fe9410d2f591a561bb2fec3c123286236606e2ded1900e7e74b0dd",
+      "roles": [
+        "project_report_or_handoff"
+      ],
+      "git_status": "outside_repository"
+    },
+    {
+      "path": "../Controller_V1_1_Results.md",
+      "bytes": 23451,
+      "sha256": "3e99b5b3a7d6824abcb79381bba1191cebeca6727599a4c671010b48748f41d8",
+      "roles": [
+        "project_report_or_handoff"
+      ],
+      "git_status": "outside_repository"
+    },
+    {
+      "path": "../Controller_V1_2_Results.md",
+      "bytes": 25029,
+      "sha256": "b0e5c77ee8c2c3c8b63bab1bccc7939841b40be897591e214a6c912a4b901b33",
+      "roles": [
+        "project_report_or_handoff"
+      ],
+      "git_status": "outside_repository"
+    },
+    {
+      "path": "../Controller_V1_3_Results.md",
+      "bytes": 28897,
+      "sha256": "eee14f4af38a5cb88edf2656de436d7862477b77ffa7464aac0e3b8041cb1e78",
+      "roles": [
+        "project_report_or_handoff"
+      ],
+      "git_status": "outside_repository"
+    },
+    {
+      "path": "../Controller_V1_Design.md",
+      "bytes": 26336,
+      "sha256": "8105e4f25bf0f5a6a8626e5ae7877814a7b5a7db47f7e44f9ad41e9bb5ccf50c",
+      "roles": [
+        "project_report_or_handoff"
+      ],
+      "git_status": "outside_repository"
+    },
+    {
+      "path": "../Controller_V1_Results.md",
+      "bytes": 17148,
+      "sha256": "3ea0064d053d93bc6b1d6f957a0f691b4ecb12521fa50b81b79d43e7e81c93f2",
+      "roles": [
+        "project_report_or_handoff"
+      ],
+      "git_status": "outside_repository"
+    },
+    {
+      "path": "../Controller_V2_Design.md",
+      "bytes": 26951,
+      "sha256": "a6db944bfc620de4163d80283f6652fd54e9fe3d76d119496a0d71805f0d7f70",
+      "roles": [
+        "project_report_or_handoff"
+      ],
+      "git_status": "outside_repository"
+    },
+    {
+      "path": "../Controller_V2_Results.md",
+      "bytes": 24905,
+      "sha256": "284714fd85e8c21cfe96237914e719e564b5f9408cc6817a4b71dd15edbe7f3f",
+      "roles": [
+        "project_report_or_handoff"
+      ],
+      "git_status": "outside_repository"
+    },
+    {
+      "path": "../Controller_V3_Results.md",
+      "bytes": 17240,
+      "sha256": "5f7940ea90851d88b1f127e86a48e23aa2ee9e1cba70eca8d086e80579325b4a",
+      "roles": [
+        "project_report_or_handoff"
+      ],
+      "git_status": "outside_repository"
+    },
+    {
+      "path": "../Controller_V4_Results.md",
+      "bytes": 27471,
+      "sha256": "901403a05faa7e4a1c8f2750b57694fa420433e169d341ebfa685ea10bc29bbb",
+      "roles": [
+        "project_report_or_handoff"
+      ],
+      "git_status": "outside_repository"
+    },
+    {
+      "path": "../Controller_V5_Results.md",
+      "bytes": 26692,
+      "sha256": "e83b1418a56d4a6d7d318d7f0b44984d4f0855e2f81daadff98287db309bb631",
+      "roles": [
+        "project_report_or_handoff"
+      ],
+      "git_status": "outside_repository"
+    },
+    {
+      "path": "../Controller_V6_Results.md",
+      "bytes": 26858,
+      "sha256": "9baddce5d189aa94aeec3d42a5b3cb9261882a30ac0708d4b4431be10e4e3055",
+      "roles": [
+        "project_report_or_handoff"
+      ],
+      "git_status": "outside_repository"
+    },
+    {
+      "path": "../FINAL_DESIGN_FREEZE.md",
+      "bytes": 33940,
+      "sha256": "f9cf43488650e4672f17d68db7d008421710011bfac40a36428c33de0bcd2817",
+      "roles": [
+        "project_report_or_handoff"
+      ],
+      "git_status": "outside_repository"
+    },
+    {
+      "path": "../P13-handoff.md",
+      "bytes": 8209,
+      "sha256": "3baa096c78175fc7ee310a238fd2f975501fd216bfc1a949bb7f2251e1e7562b",
+      "roles": [
+        "project_report_or_handoff"
+      ],
+      "git_status": "outside_repository"
+    },
+    {
+      "path": "../PHYSICAL_IMPLEMENTATION_HANDOFF.md",
+      "bytes": 34111,
+      "sha256": "fcc90a3708838b4ecd07d47de19d6cb7209b1f3713a6814a0a161ba70986c06e",
+      "roles": [
+        "project_report_or_handoff"
+      ],
+      "git_status": "outside_repository"
+    },
+    {
+      "path": "../Project_Progress_feasibility-checkpoint_2026-12-03.md",
+      "bytes": 24052,
+      "sha256": "7053c6b4fbcc18bfbf6b6a5296b32c5f4e771b190ee1ff5c0c050b828f352d17",
+      "roles": [
+        "project_report_or_handoff"
+      ],
+      "git_status": "outside_repository"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 188,
+      "sha256": "0f6ddb650fc4d446d4f201f9aaadfce8e00fe23453cbcb61370b59fa2d49a5c0",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "README.md",
+      "bytes": 11631,
+      "sha256": "8b9064c4a0ae2107dd1444a9d48f2321b54b7e3ef1c8bbe1e2047ff589ebc548",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "cache/DESED_task/LICENSE",
+      "bytes": 1071,
+      "sha256": "52af088b0d29c8c7d28b80a48be40f6b17288a5076963d1ef8f198b3474033c8",
+      "roles": [
+        "upstream_license"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "cache/DESED_task/desed_task/nnet/CNN.py",
+      "bytes": 3618,
+      "sha256": "024ade411118e427f8702b4b3d39e59f9395c03ae80c636674892270fa0f9a6d",
+      "roles": [
+        "upstream_model_source"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "cache/DESED_task/desed_task/nnet/CRNN.py",
+      "bytes": 12038,
+      "sha256": "22ca65f21a35da383b83492f2819f75859ef0c044ab8af9d6d8d1d461a5e5166",
+      "roles": [
+        "upstream_model_source"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "cache/DESED_task/desed_task/nnet/RNN.py",
+      "bytes": 1487,
+      "sha256": "486a2cf6ab5a161eac64c3d25e33fdbca85bde1fafbe48c89e73ca462f20cdad",
+      "roles": [
+        "upstream_model_source"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "cache/DESED_task/desed_task/nnet/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "roles": [
+        "upstream_model_source"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "checkpoints/dcase2023/legacy_epoch=176-step=20886.ckpt",
+      "bytes": 18511525,
+      "sha256": "16a7f4cef26265ce68623bc275a0dac0cdac1d0aa72c1ace4d89ff6c4d5fc4ce",
+      "roles": [
+        "frozen_audio_or_replay"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "configs/README.md",
+      "bytes": 475,
+      "sha256": "d444c78e03351870806cac00e7484204efebc1eb6c817af644cabaeaa5f45cb7",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "controller_overlooked/README.md",
+      "bytes": 1457,
+      "sha256": "97c00147b327dea4c85c1d1809535008827aabe36628160d9468d8276a630f5d",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "controller_overlooked/__init__.py",
+      "bytes": 79,
+      "sha256": "9620f8e625071ae4d9f0a7f961e68b14b9638693e3d6dc3eda7c779f3da74855",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "controller_overlooked/audit.py",
+      "bytes": 4788,
+      "sha256": "2865eba37ae8ef01146588a493683236440f9728109947f174ff722b07a069c9",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "controller_overlooked/check_reconstruction.py",
+      "bytes": 2406,
+      "sha256": "d3dd8154086536f66d5117e8a6fc396df47b416f22c26ad99b9c98d9d77d6ba1",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "controller_overlooked/common.py",
+      "bytes": 4811,
+      "sha256": "f93f39054ab6a2fbdde141dd87d29d91bffad50802b18b35e4ab68a74df9eec7",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "controller_overlooked/core.py",
+      "bytes": 10581,
+      "sha256": "8935c078598f75ef6b42ce4e53998277615dc05137d6d65bb71f4171ba6d8fe6",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "controller_overlooked/experiment.py",
+      "bytes": 14029,
+      "sha256": "d77486e220868403e4f8c46ccf4abe8cbbaf09b98668e026db82cbe3ff22ac4d",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "controller_overlooked/report.py",
+      "bytes": 29870,
+      "sha256": "9ee528195d3a093185352ddba968b4a936f12a40c86b6163cf0c23b781200338",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "controller_overlooked/tests.py",
+      "bytes": 3069,
+      "sha256": "b7e7707d53bc901b3c43b560479803e847d5e6aa60877a25bb56817a6bab32c5",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "data/README.md",
+      "bytes": 3539,
+      "sha256": "068c2a68444bb12e313a969af6a8594cb41f88cb7f6de3a1e84900d1e6e52a2e",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "data/__init__.py",
+      "bytes": 68,
+      "sha256": "bb2dc3b47ae94630f332567cb507637ca1cf8ed9561b9dd3b7955ff038938ee8",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "data/audio_dataset.py",
+      "bytes": 4208,
+      "sha256": "841109a6477addb02c6f38bd5d86ead2778bf943ae7f6322edf2055c650af886",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "data/sequence_dataset.py",
+      "bytes": 3737,
+      "sha256": "776c9f0dca9af4c9f7d1362d58ff2ef40a2526037b371ce5cb9edabef04b45b0",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "design_freeze/README.md",
+      "bytes": 1149,
+      "sha256": "7fb8aa2902551586ba456d9a8ccdf812f2b53f9776cd1564d2f3579f9273714f",
+      "roles": [
+        "freeze_tool"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "design_freeze/capture.py",
+      "bytes": 8862,
+      "sha256": "06bb895560b48cb1d45ea6611a811aebee0e209127ff2c7df5412aa4d6481003",
+      "roles": [
+        "freeze_tool"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "design_freeze/verify.py",
+      "bytes": 9155,
+      "sha256": "6db433cdb4e9099a68084678e5c60ac999d4dbc4e0f9d3df7720eb27922a3635",
+      "roles": [
+        "freeze_tool"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "docs/architecture.md",
+      "bytes": 3534,
+      "sha256": "6301120f94a3966a64e78835ddb74b166d505ba8ddd076609597065ff4d8fc61",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "docs/controller.md",
+      "bytes": 8981,
+      "sha256": "f9babf08db117f3c493dd8ddb23f92c865ff94bd94bab589b859ded80ec4b73a",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "docs/controller_usb_replay.md",
+      "bytes": 9568,
+      "sha256": "2e82aab57067640746b72abf2c58e8b1c69929f6157a4cdc43ebc832d9215be5",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "docs/dcase2019_model_comparison.md",
+      "bytes": 9215,
+      "sha256": "b3184b50461a2bf087dc41e46f8c9b6ea9606cb74aa03c332f0b54a845c442e9",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "docs/distillation_refine.md",
+      "bytes": 12391,
+      "sha256": "80af6aace7099103d880b8c5b5f54774f0e84e0555b8af1abc92406e3bec57f5",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "docs/feasibility.md",
+      "bytes": 9899,
+      "sha256": "5b4aca9dcf793bfdcf33575bf5e00952fbbfd755665a763e1a11bc1e350516fc",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "docs/lookahead_sweep.md",
+      "bytes": 4928,
+      "sha256": "89ae686e345a49701e07214ce2a0230b0418ccbda45f43a0610b5c648059f9cf",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "docs/nano_encoder_benchmark.md",
+      "bytes": 8196,
+      "sha256": "49b6443124c325a2f296d129396d62d1751c0ff1be53ec3b2933fa796b3fb3e5",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "docs/proposal.md",
+      "bytes": 8055,
+      "sha256": "8ca90dddb45fe1f8107c81ea3783f93f81933d39541e66ae2e62cf62467069b1",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "docs/references.md",
+      "bytes": 10821,
+      "sha256": "cc0399bf72f001f819c5d4a56788a753418527a7e14e72295d0260f1f4317c37",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "environment.yml",
+      "bytes": 297,
+      "sha256": "f2dd7f18e7fc49af52205d36c5e8289af6bd5a7b29582ff7a1c2db40b4c0c57c",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "final_evaluation/README.md",
+      "bytes": 2507,
+      "sha256": "2af70a7dcc1f4dd6a0386c6031d1f3b1b697ce91ebc9f4f4a6beb368dac30f95",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "final_evaluation/__init__.py",
+      "bytes": 145,
+      "sha256": "36dbf10f373e57f2167771db59125fcfc8ddbbd0f9f2e10a87c7e07e6b3933e6",
+      "roles": [
+        "source_or_configuration",
+        "historical_final_protocol_dependency"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "final_evaluation/analyze.py",
+      "bytes": 9352,
+      "sha256": "7c387a8568dc62025c71ad4bf53c9f0311bc7501197db38dab38643c0f0606c6",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "final_evaluation/audit.py",
+      "bytes": 4378,
+      "sha256": "3355778e50a53fc889efe814cb40e38caeec6b32eb35c395b96b7346a8829b23",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "final_evaluation/core.py",
+      "bytes": 10376,
+      "sha256": "dc24b916521ee8db5f32390e38b5fe685d045df46344bd9c94ec93ffb5e0b84b",
+      "roles": [
+        "source_or_configuration",
+        "historical_final_protocol_dependency"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "final_evaluation/protocol.py",
+      "bytes": 13151,
+      "sha256": "ad38410c5d9d3aa3a7cd5d03ec60abeb60317d7787a1a0d88e854a513e18fdad",
+      "roles": [
+        "source_or_configuration",
+        "historical_final_protocol_dependency"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "final_evaluation/report.py",
+      "bytes": 30924,
+      "sha256": "3493b0ca3ee92dac80ace7c7843316faac4ffa2c787772e1bf1aa25988907584",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "final_evaluation/run.py",
+      "bytes": 1753,
+      "sha256": "0416596ff719eed9b02f4a11c03bef255e097669fa8c437ab2bc69ac5e213636",
+      "roles": [
+        "source_or_configuration",
+        "historical_final_protocol_dependency"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "firmware/Dockerfile",
+      "bytes": 464,
+      "sha256": "3cc922c1758d6cdd89afe8903e5c5ae7101e821c520a7ccfabef913adf8f791a",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "firmware/README.md",
+      "bytes": 9266,
+      "sha256": "8bbd7c91a09608cc3ad27ab1511966fad9b3e8f70a286a8737c5f162c10c1aed",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "firmware/app/CMakeLists.txt",
+      "bytes": 169,
+      "sha256": "3f8c6b662ddcd8d9314ca8e5bf2274d18d5510712002a9c1462ab2fc63280153",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "firmware/app/prj.conf",
+      "bytes": 16,
+      "sha256": "2ecda269dab296e3a2b4ee077d08984e884540c39020aefca2ef550a4f7da61f",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "firmware/app/src/main.c",
+      "bytes": 5558,
+      "sha256": "fdb94aed688e87f82cede9878f50808df6b2d22fbaa9e1e81577894b6650ce9b",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "firmware/app/src/pcm_ring.c",
+      "bytes": 2875,
+      "sha256": "decce7a71f33e99d6981347aeeab7d0e1e696b018be4cf95aa3e370b3f3f448b",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "firmware/app/src/pcm_ring.h",
+      "bytes": 2697,
+      "sha256": "12e1144fd47f662c7ec5090eb9d9d3600ce164e8d6ea39fbd039568d6f53d3ce",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "firmware/run",
+      "bytes": 5339,
+      "sha256": "cc58550b3899521d2e34f05a2693e49b632ceba82ad2c56490e582384bfd73a6",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "firmware/tflm_probe/CMakeLists.txt",
+      "bytes": 1571,
+      "sha256": "d9aa75ddead6ac5fa16d68e274aace4507176ec977bcf3e9ebfa9c380c1297fb",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "firmware/tflm_probe/pcm.conf",
+      "bytes": 29,
+      "sha256": "663ce5a8c14b63e53893479dea9d503f4166f8b832ff10237ab1670fa419c20a",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "firmware/tflm_probe/prj.conf",
+      "bytes": 148,
+      "sha256": "1996259de7c380928916c1032d6edba10e047468debb49ea7bc90833a97b7062",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "firmware/tflm_probe/src/main.cpp",
+      "bytes": 3720,
+      "sha256": "0976ad7442d773bf64fb8b78574990534079f0dfd6086d8ba8d59ad467842349",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "firmware/tflm_probe/src/model_ds_w0125_window2.h",
+      "bytes": 108746,
+      "sha256": "cc2e38a889c7be312b84050979e22eb8666309c3e6d4cdcc4c6750bec47e4976",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "firmware/tflm_probe/src/model_ds_w0125_window2_block5.h",
+      "bytes": 108760,
+      "sha256": "6f2640de2d70b46efdb07459e990d454dbeca2c206c1dac418ed2f6c43ed65c5",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "firmware/tflm_probe/src/model_ds_w025.h",
+      "bytes": 156454,
+      "sha256": "fe62cd302aeb8d776f4d1787f085994580f09ed6648883234c083beadcca01a3",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "firmware/tflm_probe/src/model_ds_w025_window2.h",
+      "bytes": 156470,
+      "sha256": "36162ad9bdc3b9ca14e1d4f6353f24f89cf37aabbeda40ee4e559d7c282631df",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "firmware/tflm_probe/src/model_ds_w025_window2_block3.h",
+      "bytes": 156484,
+      "sha256": "f545e99e1eec5d19ccd0ff8f14d73cf061bde306dac16ca92b31606ddf729b46",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "firmware/tflm_probe/src/model_ds_w025_window2_block5.h",
+      "bytes": 156484,
+      "sha256": "1a4f1477d079a5230e22a9cc2dbb50775c2d2a5d9a7a6b62bab75063e4ea90e3",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "firmware/tflm_probe/src/pcm_probe.cpp",
+      "bytes": 7453,
+      "sha256": "56d7cc2b1bbf138bfdf197e20e577ef6cdaf581f925f219e9e338fb6bb97341a",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "firmware/tflm_probe/src/pcm_probe.h",
+      "bytes": 118,
+      "sha256": "c5091209a449a0803519d6a4432f0e306d0db371aea610c8c3c416a112816e64",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "firmware/tflm_probe/src/pcm_replay.cpp",
+      "bytes": 8469,
+      "sha256": "af1918f60785bd79c0a3241d8d8ec6dbea13edc4ae2526cfd74812c62d645c54",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "firmware/tflm_probe/src/pcm_replay.h",
+      "bytes": 450,
+      "sha256": "35c4e2bfc710bb5ea5196e9fa234828fb4a80f63cb4e452e9463fc10b98e87b6",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "firmware/tflm_probe/usb.conf",
+      "bytes": 36,
+      "sha256": "5926896b242b6befaede4e0aa152282219c43f180472e9273d2dd7bf7ab0ba68",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "index.html",
+      "bytes": 13834,
+      "sha256": "30d9cc2b058d73dbf4cc5808b50497b447ea3266b440bdf912891af9eee58fb1",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "learned_controller_v1/README.md",
+      "bytes": 7114,
+      "sha256": "7a28d477cdcbae7b4d61fe2102fd166318ef309c727421ae400cd60d80cf1ed2",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1/__init__.py",
+      "bytes": 310,
+      "sha256": "4e8848b0eb670464b0ff671c3ca2e56e0389b7f663091e61b46cfe65bff567f9",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1/core.py",
+      "bytes": 10989,
+      "sha256": "5a2e7e8d2a66259b30a09f0ddcb025527fee849d4be4b375e56b2bbd185d7c81",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1/data.py",
+      "bytes": 8627,
+      "sha256": "8ad1d93c6059af6e5559f49e413db97502b8752014e4f1ff5a0a425477dd5117",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1/evaluate.py",
+      "bytes": 5344,
+      "sha256": "5b5bef47ed1ca9af7c6da3a9c70b41c12d55a172c2b8bbd9dbdee6b903a5d1f3",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1/experience.py",
+      "bytes": 8138,
+      "sha256": "83aad1400a9b6a966e5189fc5ca8a0bf8ea8e4afc9447fe5065bb558a52d40f3",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1/run.py",
+      "bytes": 5053,
+      "sha256": "760bbeb1e331494a13706cba0ece2489184c46a60c18489219442b43530b26c9",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1/tests.py",
+      "bytes": 5889,
+      "sha256": "ad4c93cdd195ebaef410c30879cd00daa604b36d60d60be5a7da8f5e298caad3",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1/train.py",
+      "bytes": 5901,
+      "sha256": "2485fc036fbe29338b49102717970ae5f6cbd06751e13832f1e8114b08e6db28",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_1/README.md",
+      "bytes": 3180,
+      "sha256": "2e9e3b67152f879eaaf8de7be06f72b5429ecd6106f4a084d44f4177e96a3510",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_1/__init__.py",
+      "bytes": 72,
+      "sha256": "6f479f0bfba8db2fa39585b705e36f602cc8a4ab2d3a0ae6c978ace4c59b8de2",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_1/analyze.py",
+      "bytes": 7231,
+      "sha256": "728ded6d82995b95993223ae078f4648926adeb134b1bc5b8aba719fc3712504",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_1/audit.py",
+      "bytes": 6763,
+      "sha256": "1a9b3634f0c30053ff62647bb244fc9de6867291ae0e00a32ae5ddf81551efc8",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_1/common.py",
+      "bytes": 2009,
+      "sha256": "22972048b769887e1861e274bf35fea9b613f8541342cd195a11774f440309ae",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_1/evaluate.py",
+      "bytes": 3781,
+      "sha256": "bdada08c86a9c6d09c3d1bb0a991ef8329cbda10380b9dedbf9cd0e3e5dbaa38",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_1/prepare.py",
+      "bytes": 9822,
+      "sha256": "fefd46dd3a899119685a9a082afe676269edf63d6053bf542be88b4c2e67f350",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_1/report.py",
+      "bytes": 28475,
+      "sha256": "0fe3255fe2ecd3e54928a841da6dafae074ffa8ae874dce6d1702e24ec169c8b",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_1/run.py",
+      "bytes": 2478,
+      "sha256": "e8c34797d1d53c17f8b9d006be568362074c05690e3a3d87cb31fa995f384235",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_1/train.py",
+      "bytes": 8595,
+      "sha256": "8537735bfb923e65e572f730c5ee070d14e15b0795b4f71d8d6521bb6d27c3c4",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_2/README.md",
+      "bytes": 1568,
+      "sha256": "49b6bb77147ce303b58cd1525a962b1c86528bdcded9bdd296cc768a3138011d",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_2/__init__.py",
+      "bytes": 66,
+      "sha256": "7f375f84b4eed6a161ec828ebd5b44be118bb88e4bcbde2aaafa049d3db91122",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_2/analyze.py",
+      "bytes": 6637,
+      "sha256": "49536998049d11716b6a093f517911dbc31f1ba84f813412e960809363c18652",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_2/audit.py",
+      "bytes": 3825,
+      "sha256": "c3a21eb1f823dbc8fb0f10fbc381898f083d77b86b1cadf0987153b61dd722dd",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_2/common.py",
+      "bytes": 2666,
+      "sha256": "b263002a18931cdd103d662338e498617f40178ce599ea3a9a0eaa841c8e123b",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_2/plots.py",
+      "bytes": 4009,
+      "sha256": "e36f0b07a981f0e3aa7045ef9b12188a9d5365122bb5d08379c66d5098c57299",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_2/prepare.py",
+      "bytes": 6316,
+      "sha256": "cade77459f40bbe5686f9208b5c5b44b50409ddfc53cab6681ea759563ddf671",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_2/report.py",
+      "bytes": 22468,
+      "sha256": "e11e36478d3a609215d0f6a2ae446ec6f4cd4c145c05e463d021112e2d7ade84",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_2/run.py",
+      "bytes": 6264,
+      "sha256": "fe173ec64eca95f8503606362b9e266174fc35bdf6169b9b03b03a8ebb92b3e7",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_3/README.md",
+      "bytes": 1640,
+      "sha256": "fe41efe10cc4e1076195cc5bc9af13905d12e0edd1094dfee3c1f1954e6e337f",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_3/__init__.py",
+      "bytes": 82,
+      "sha256": "fe79c51615adc486ec9d04d36c2ff55cbc7a54277bdb4cb61798591a0b771892",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_3/analyze.py",
+      "bytes": 6323,
+      "sha256": "57335e65d3cda973775541cf567bb80a8ae29855d61fe09861e77f5c50dc201a",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_3/audit.py",
+      "bytes": 4587,
+      "sha256": "764eda78d8e58c2ac1bb881b2d86d2ae8a6307ee2e5e0e83bfdc9ea43bc0336f",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_3/check_refresh.py",
+      "bytes": 2575,
+      "sha256": "79ad1f5130e6be0ff380256b254baf748c4c5e459bfc0284e4742530d65b6781",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_3/checks.py",
+      "bytes": 3837,
+      "sha256": "4c081a3dc2734a3764958b626e88c9f8ab8c84c13bcedfca6ba263944defe4f5",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_3/common.py",
+      "bytes": 8240,
+      "sha256": "4f459c3669e5c34c4358e3209475c2b0d59a12a91d598bf9b80a8614af5c4965",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_3/evaluate.py",
+      "bytes": 6117,
+      "sha256": "aea7f60d731f46769501412c3b5d651d43c7155f428cc2eb6d3628cb849a1a8d",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_3/generate.py",
+      "bytes": 8432,
+      "sha256": "ff6486ea11269b2547e815c6341438f74d5c1cb44587071e5956411907170a70",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_3/plots.py",
+      "bytes": 4061,
+      "sha256": "6433f6c69dae4e11fc6f92ba979b65ee06b4e9da50591a8203f8c2d01d2b595e",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_3/report.py",
+      "bytes": 29209,
+      "sha256": "a81020d75c99b82946f292f6fd462d3373ec4178a4bb82f84090cdd8447f8295",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_3/run.py",
+      "bytes": 3647,
+      "sha256": "c4743ef9552cf89ed3886547530045c4524176a4aaf9d6a6aac093c49628a1d1",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v1_3/train.py",
+      "bytes": 6696,
+      "sha256": "d7e274858a57996a7990d446f7e30d2dedf2cf99327e14460be323f7e36b9647",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v2/README.md",
+      "bytes": 3496,
+      "sha256": "8dd9a40e7a00f057f321bbc573d1b33eb200b081f7de6c77e9418a0a2c964a78",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v2/__init__.py",
+      "bytes": 122,
+      "sha256": "0fcfb650db404abede21dfade8b60e36a50162047ec533396e9366711e808a7f",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v2/checks.py",
+      "bytes": 5957,
+      "sha256": "92b2b4a64c70b96ed551c4e252c11203b67d9dccabbfa103c4db5e5c93807fd9",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v2/config.py",
+      "bytes": 3721,
+      "sha256": "212518ab23b456b7c5ec0059e8772bb421c4bf498f9153c15ed9242979642e12",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v2/diagnostics.py",
+      "bytes": 3178,
+      "sha256": "432c2a8e44f4a8c225940a9f6c05782886ab75c361ed39c6918f794882328077",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v2/policy.py",
+      "bytes": 2103,
+      "sha256": "0ca03c91f980e25a516e335a58854110c21b904e5d4a3f34f3d9a3b9e104dd22",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v2/run.py",
+      "bytes": 11569,
+      "sha256": "80f5649b953c7f00e9355ddbcb09cf562cd6dbab1528652f00b779abf3817ba7",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v2/tables.py",
+      "bytes": 9203,
+      "sha256": "22e76392204a818df4217fecdfeb7835e8c1f764303a5b4d4fbf0289118f4de7",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v2/training.py",
+      "bytes": 9631,
+      "sha256": "aec987b4859e52fb3559bcb24a5c61dfc8c6d33c5920bc5fe2d7814ea0723c5f",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v3/README.md",
+      "bytes": 3042,
+      "sha256": "7e150faa93153e8d17f5d6479e9defa2f3482fb51788096b531d9fc605c8401b",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v3/__init__.py",
+      "bytes": 113,
+      "sha256": "caa3b5b1cd01743405a8915419f4fddfe7914ea4f9709b5196616fbad222412b",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v3/checks.py",
+      "bytes": 2348,
+      "sha256": "a121ba07600a387427d8828316acb059a2ab1e83c5e48fad68182102a458de47",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v3/core.py",
+      "bytes": 6217,
+      "sha256": "c160c1d97940a68d84a351a196d31ee9999f8ffa26fe89bf8a22271bb397779e",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v3/data.py",
+      "bytes": 4644,
+      "sha256": "442fd53ddbae4c510f0f04713c2e79bf49e300f93c2394d4f47e6a526bb78f88",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v3/diagnostics.py",
+      "bytes": 2532,
+      "sha256": "ef32fccefaf1826592db5bf5cf6c3edcd0e604c015af9aba5cf9941410ea7dbc",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v3/run.py",
+      "bytes": 5405,
+      "sha256": "ba88b0cc6382a269eccd57721894dfbc3642526a90af5d21a64fae8d6f84e58c",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v3/train.py",
+      "bytes": 3892,
+      "sha256": "b5474e627d739b476f26d1ceda427629926261a039654e4f60b29aec6b752ff2",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v4/README.md",
+      "bytes": 2765,
+      "sha256": "8dbd819343a959c6448ebad791ea4577cb24273989b0d96eb7a16debd7b575ec",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v4/__init__.py",
+      "bytes": 117,
+      "sha256": "07b93986eba7c3bbd034482cf8628c3b23c9736e2b11777a07cc918cca3a5534",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v4/checks.py",
+      "bytes": 1969,
+      "sha256": "561c547bb6d1d7e8010065de499c0c18296a0d6b20041a94f39126a141c012e6",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v4/common.py",
+      "bytes": 3746,
+      "sha256": "7715a42cf802d9e8e4b92009675817a091e1bfa450825fae813ac39f9a185b9d",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v4/data.py",
+      "bytes": 7790,
+      "sha256": "524938e83353ca6a873f2bad056ec0bf13124bfae36497cdf18df2dd641601fa",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v4/run.py",
+      "bytes": 5281,
+      "sha256": "1febe95769d2892e8de0edc988fb9b4322080d87f0e07ada7355136890bbda57",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v4/train.py",
+      "bytes": 3928,
+      "sha256": "645269efd64d85ef15d7aa98ca9e081dd4c174bad3e0a5737d03f971a3528fcb",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v5/README.md",
+      "bytes": 3075,
+      "sha256": "a74247a310b3a7f05e7031b844d8ca6b39195341499cc4ca44809a80f5da3c46",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v5/__init__.py",
+      "bytes": 39,
+      "sha256": "8a584ab70a10069f94351dcc9e5bdcde0ce9cde0b4208f5ad7d3c4786cc5136d",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v5/checks.py",
+      "bytes": 2888,
+      "sha256": "27d525e5b73e916e3baa86757103956f3b6a5c18440e1114e16b8e68f81bf616",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v5/common.py",
+      "bytes": 5368,
+      "sha256": "dfc00d35e38ad5e47123f2e31c682aed0db28f3a4ef2e9500c7f3d2a047f9a48",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v5/data.py",
+      "bytes": 5559,
+      "sha256": "c5aa37ac2e99fc4c70f43bb078163ca56797a32c567421297a6cf7eaa62ddfc8",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v5/diagnostic.py",
+      "bytes": 3455,
+      "sha256": "4b1f1cfa322576ead4aae726256221c2df26733e2ecccdb9e1064b3be2a5c3c0",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v5/evaluate.py",
+      "bytes": 4869,
+      "sha256": "963fba29ebbcec9ef395af2a1902c23a9e56b84c2b74d611bd19fdf1b60d17d8",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v5/run.py",
+      "bytes": 3987,
+      "sha256": "5a0e920ab6f0fdb5739be88b4cf21aaa980c1689d2ead70a7398f9a6183ac53a",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v5/train.py",
+      "bytes": 5541,
+      "sha256": "037023aed1d6b30afbab3c8b39c6e9adc67576446a6330a47f95b3e4b777a244",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v6/README.md",
+      "bytes": 3202,
+      "sha256": "18c7da63687e8c5dc36a827c7acbc55da293603578198593b61da46c8b9b1552",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v6/__init__.py",
+      "bytes": 39,
+      "sha256": "8a584ab70a10069f94351dcc9e5bdcde0ce9cde0b4208f5ad7d3c4786cc5136d",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v6/checks.py",
+      "bytes": 3110,
+      "sha256": "7859db32f0b468b003fa3bb5f485ebca254338dd8823328b782163175b21a80b",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v6/common.py",
+      "bytes": 4305,
+      "sha256": "7b8e8d2cb068457585973f05193232fc69144a569ba1fe70e2fdad92852fb258",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v6/data.py",
+      "bytes": 4898,
+      "sha256": "00249f29d8a186198a80cb00c028dbae897d7a3dd86111dec10e7d6eef3b9347",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v6/evaluate.py",
+      "bytes": 3268,
+      "sha256": "0d344a171737081bd6350f3a0376c00973cf1c0ed65642ae39a128aac458e584",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v6/features.py",
+      "bytes": 3006,
+      "sha256": "dfd56a7763f8e0a3480c8bd5605dcce12081da2e1995bf770014294187c52d3d",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v6/metrics.py",
+      "bytes": 3843,
+      "sha256": "015c9ebe0d97849bb7b2111dc4b94b11a6e79ec333864a7e49e36d71c2717f1e",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v6/run.py",
+      "bytes": 5251,
+      "sha256": "566939d98e6499be294afce5881864cce1c51e3889ef1d5f9cb8b9f6d3255578",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "learned_controller_v6/train.py",
+      "bytes": 3279,
+      "sha256": "f446fc51aa8a1ad62cd85226fefa5a142548cf814c1bbc0a2cd167988847d4d4",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "models/__init__.py",
+      "bytes": 250,
+      "sha256": "81b59651f166f92cfee8b04a50a52f3901c6c3a5047545147ad368787361332c",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "models/activity.py",
+      "bytes": 3303,
+      "sha256": "946ba647bf44416a1c09cfb19fb5cbf613570503a4211175ddadbfc84cdadd84",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "models/boundary_refinement.py",
+      "bytes": 6053,
+      "sha256": "26f8e2f1535fdc7ca46ea52c977c829c51ef619122619d2b79ef7bba842f931c",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "models/distill/ds_mse/train.json",
+      "bytes": 6372,
+      "sha256": "c93a39bb125f5f8c919b75e3808f0144247daecb08821e87237d5500febd8345",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "models/distill/ds_w0125_window2/student.pt",
+      "bytes": 37143,
+      "sha256": "44a17127290d0197f6848913b19cda019cbcb4d93da87b17a4a310ac11da0aca",
+      "roles": [
+        "deployment_or_evidence"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "models/distill/ds_w0125_window2/student_int8.tflite",
+      "bytes": 17712,
+      "sha256": "7d1444c03ef5ba059eaee7d38c175f2f7d32e18ece26e0638e4bb9d9efa92b1d",
+      "roles": [
+        "deployment_or_evidence"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "models/distill/ds_w0125_window2/student_int8_block5.json",
+      "bytes": 291,
+      "sha256": "1d15a10581af289d64c787c21a1f118e7c2f142db64bd6360f88f265aadb7f4f",
+      "roles": [
+        "source_or_configuration",
+        "deployment_or_evidence"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "models/distill/ds_w0125_window2/student_int8_block5.tflite",
+      "bytes": 17712,
+      "sha256": "94ff10d1e983ca529249372ce2db44f603b827d94f6bf6255fceb9cf60406a6e",
+      "roles": [
+        "frozen_audio_or_replay"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "models/distill/ds_w0125_window2/train.json",
+      "bytes": 6430,
+      "sha256": "43bf9abda5831f3225029af4664e24740fa7369d6507c86567d0b93fc83caaad",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "models/distill/ds_w025/train.json",
+      "bytes": 6375,
+      "sha256": "6e9bf32a4ac21f7bdacbfadbfb0142d1bbc903f4cd6936bacdb17826a911a9d6",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "models/distill/ds_w025_window2/train.json",
+      "bytes": 6430,
+      "sha256": "c5bfd4011ca62b6c7997a524328220a6fd1a5fb6f1e07fda661965524485bb1d",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "output/controller_deadline_sweep/2000/rho.json",
+      "bytes": 277,
+      "sha256": "b89cc39030a438615ceacacf67c8e24ec5f9d3201e0e58d7ae8493204ce12a95",
+      "roles": [
+        "deployment_or_evidence"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_deadline_sweep/2000/training/best.pt",
+      "bytes": 419153,
+      "sha256": "bdcbdc934fad1b73dfc0b74d727413009d4d046829cc54ebe4a4396b402aa0a6",
+      "roles": [
+        "historical_final_protocol_dependency"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v1/provenance.json",
+      "bytes": 1562,
+      "sha256": "7ebe3ce4dc61eda1ac39356f632a9211db7a1d22e61e0b28e04a2d2b142246bd",
+      "roles": [
+        "historical_final_protocol_dependency"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v1/splits.json",
+      "bytes": 176570,
+      "sha256": "117cc90b38f921fc9d4a106795a72f2ec1c477fa5729abf6a078d4c4ffbc8de1",
+      "roles": [
+        "historical_final_protocol_dependency"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v1_3/audit.json",
+      "bytes": 4083,
+      "sha256": "bf5229d19220755cafdf17b257bcf3306a53ac9f2cd57e2cbaaec19e32f8962b",
+      "roles": [
+        "deployment_or_evidence"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v1_3/comparison.csv",
+      "bytes": 14810,
+      "sha256": "0e8174845c76c975d42b7b383f427aa1f0a4134e7e607ab01133f90129469696",
+      "roles": [
+        "deployment_or_evidence"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v1_3/comparison.json",
+      "bytes": 901388,
+      "sha256": "2dc987f98e921a5f5c32e126889b93369d33098fddc3dd8f34f226f7952e6b90",
+      "roles": [
+        "deployment_or_evidence"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v1_3/protocol.json",
+      "bytes": 171661,
+      "sha256": "af8a91692392374699246af62a1e5918efe31d6f092c5235d781ae409675bc9f",
+      "roles": [
+        "deployment_or_evidence"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v1_3/round1/full/2026/best_constrained.pt",
+      "bytes": 310633,
+      "sha256": "d8f0624ae62f6079e4a318aae37bbf342844a6dd59ba6d015f18ee4e67c4929f",
+      "roles": [
+        "selected_round1_candidate"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v1_3/round1/full/2026/best_unconstrained.pt",
+      "bytes": 310693,
+      "sha256": "1aca0a55243de5f5ae42d684388d268fb98493d8d626f5ef9f55030e2086e5b4",
+      "roles": [
+        "selected_round1_candidate"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v1_3/round1/full/2026/complete.json",
+      "bytes": 12866,
+      "sha256": "9df412089bbe892102a7cdd8d6d40ae54932be9a9c0bd3b4f3a94e2f60d86de1",
+      "roles": [
+        "selected_round1_candidate"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v1_3/round1/full/2026/config.json",
+      "bytes": 2984,
+      "sha256": "ea70e785b431ff9100269b2f29065da33520a908a40c7f02e54d8f5be190e88f",
+      "roles": [
+        "selected_round1_candidate"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v1_3/round1/full/2026/epoch_1.pt",
+      "bytes": 309915,
+      "sha256": "59fa645463a534305c1a5a5d0a1f6ca01190823bbfe2a68a0ee5b4d08734428f",
+      "roles": [
+        "selected_round1_candidate"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v1_3/round1/full/2027/best_constrained.pt",
+      "bytes": 310633,
+      "sha256": "17eb90716e513d6fb75ce2bb308e5aa73ccb4a296c24d7b1ad254d5db7d3993e",
+      "roles": [
+        "selected_round1_candidate"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v1_3/round1/full/2027/best_unconstrained.pt",
+      "bytes": 310693,
+      "sha256": "24f2c58a7690b3f96738d1918c042417c448028ae6975bf9b2c0025b816cf3ae",
+      "roles": [
+        "selected_round1_candidate"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v1_3/round1/full/2027/complete.json",
+      "bytes": 12863,
+      "sha256": "326e08ce05b1cccec1cceef306699c289db5761cd9a0faa862073cb34056e73c",
+      "roles": [
+        "selected_round1_candidate"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v1_3/round1/full/2027/config.json",
+      "bytes": 2984,
+      "sha256": "6a592c5259e69d285fbf629d13c4f9ddb3f80fbf295980e81d272504cad1f3d4",
+      "roles": [
+        "selected_round1_candidate"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v1_3/round1/full/2027/epoch_1.pt",
+      "bytes": 309915,
+      "sha256": "8416ea04f8643964ae56df81054906510fe48c33f6138dfbc93117da0996fcfa",
+      "roles": [
+        "selected_round1_candidate"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v1_3/round1/full/2028/best_constrained.pt",
+      "bytes": 310633,
+      "sha256": "7176474b986c398bc5ecba006eb07630c6764f7dd78d3dd2afeb87ae6e539b31",
+      "roles": [
+        "selected_round1_candidate"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v1_3/round1/full/2028/best_unconstrained.pt",
+      "bytes": 310693,
+      "sha256": "c1e02720f4e0e5b3e86caee171891c70afa0890cd43254413cce68ad2ce3226b",
+      "roles": [
+        "selected_round1_candidate"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v1_3/round1/full/2028/complete.json",
+      "bytes": 12864,
+      "sha256": "cb477df4ddfca951f01b6cb003e4511cb5da7d52e326a617a7c4238bb50a9953",
+      "roles": [
+        "selected_round1_candidate"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v1_3/round1/full/2028/config.json",
+      "bytes": 2984,
+      "sha256": "2d460c15bd2acfa7893efec28eae5267b10eebc795def5030abc3a5576c7e3dc",
+      "roles": [
+        "selected_round1_candidate"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v1_3/round1/full/2028/epoch_1.pt",
+      "bytes": 309915,
+      "sha256": "769ead7914835aefa9658d5a345864cd505c86c5da0457b4484d877191b15694",
+      "roles": [
+        "selected_round1_candidate"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v1_3/started.json",
+      "bytes": 137,
+      "sha256": "7a9d15ce251e0a0a825deb971b4b70621059d075ce39b838b46f6a1357b89e5d",
+      "roles": [
+        "deployment_or_evidence"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v2/ablations/input190/scaler.npz",
+      "bytes": 1524,
+      "sha256": "b7257511138d15d56a4cdc7e8fea6295cc463b28f52ac443ed479a57a757a18e",
+      "roles": [
+        "historical_final_protocol_dependency"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v5/accuracy/2026/best_constrained.pt",
+      "bytes": 631919,
+      "sha256": "0c283f725f6d04a4857d8047a338c6533a8227638a5a06d8a401551337d4a942",
+      "roles": [
+        "historical_final_protocol_dependency"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v5/accuracy/2027/best_constrained.pt",
+      "bytes": 631919,
+      "sha256": "d7e46050536e0d59568cba50eaceaf4e4139cf9d5f070569507274993c21e344",
+      "roles": [
+        "historical_final_protocol_dependency"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v5/accuracy/2028/best_constrained.pt",
+      "bytes": 631919,
+      "sha256": "1f4d93a3a7e1f3a0a07e5be7975d1d86c460072c387787a7c3a21931cd9dfe5c",
+      "roles": [
+        "historical_final_protocol_dependency"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v6/V6-3/2026/best.pt",
+      "bytes": 867701,
+      "sha256": "a3e3792f22ed7eae5a35ea77b884c138019de65ae1c7764d8d0f5d27d3c98ca9",
+      "roles": [
+        "historical_final_protocol_dependency"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v6/V6-3/2027/best.pt",
+      "bytes": 867701,
+      "sha256": "b1e2957ba84e71560bc63b89eb3f04ed0de8398fd14300ea0d036fee6329f8ca",
+      "roles": [
+        "historical_final_protocol_dependency"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v6/V6-3/2028/best.pt",
+      "bytes": 867701,
+      "sha256": "17d56fb58986c339cb834e0324de0111dd58d7e530a8904b60fa9642cce13946",
+      "roles": [
+        "historical_final_protocol_dependency"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v6/label_reference.json",
+      "bytes": 174,
+      "sha256": "cda6e33aec88efca8084fc6674e6f18d0888d3f1d3aed7f62a9dc55636ff4152",
+      "roles": [
+        "historical_final_protocol_dependency"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/controller_v6/scalers/temporal.npz",
+      "bytes": 3160,
+      "sha256": "2787a7bfb7d402357f80a1091e1699059c3d92c1b9f23f99b5d41a45288e37fa",
+      "roles": [
+        "historical_final_protocol_dependency"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/final_design_freeze/conda_explicit.txt",
+      "bytes": 1625,
+      "sha256": "eb4e9d2f6806d5d9147e6ed3449b8003bddcf13ee4986400e0ecd5581a40a225",
+      "roles": [
+        "freeze_verification"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/final_design_freeze/hardware_readiness.json",
+      "bytes": 416,
+      "sha256": "7bcc9b7b007116290fad13c9f583b4804e74cb0e6f67f268a871cd0607cf3d78",
+      "roles": [
+        "freeze_verification"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/final_design_freeze/load_checks.json",
+      "bytes": 17569,
+      "sha256": "cadca17b39dffa04d2938197fb14c562e41ea111f7a1d3054f0fa1e1a96a5f79",
+      "roles": [
+        "freeze_verification"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/final_design_freeze/native_compile.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "roles": [
+        "freeze_verification"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/final_design_freeze/native_test.txt",
+      "bytes": 84,
+      "sha256": "14228b3ceb53f632365c5c195097d7ed44ff14ede4f5e0a6b22a3eb7a047c356",
+      "roles": [
+        "freeze_verification"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/final_design_freeze/pip_check.txt",
+      "bytes": 303,
+      "sha256": "9cd9a1b56c2d73b9cc54d060109d8bccccfcb73675e429174c55952b5e6247f6",
+      "roles": [
+        "freeze_verification"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/final_design_freeze/pip_freeze.txt",
+      "bytes": 1769,
+      "sha256": "9ab4dc87a758b4c7d3a198413015ece61155ae47d7f8ac9bb3b895cac27a90a6",
+      "roles": [
+        "freeze_verification"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/final_design_freeze/preservation_check.json",
+      "bytes": 256,
+      "sha256": "4cf7040b98d0962fb0aefa9da08822d5b53cfbf62e385a83216426acadbfb441",
+      "roles": [
+        "freeze_verification"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/final_design_freeze/requirements-lock.txt",
+      "bytes": 1679,
+      "sha256": "07efbe16aad88e5463b0f12da6af817367bf523cec4d6b94aef139663be8bbdd",
+      "roles": [
+        "freeze_verification"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/final_design_freeze/software_checks.json",
+      "bytes": 1045,
+      "sha256": "0914340b019da38be77f8cb9f5f3d1349e8367a6820bf56b4b9b4bb260140953",
+      "roles": [
+        "freeze_verification"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/final_design_freeze/software_tests.txt",
+      "bytes": 2191,
+      "sha256": "36a704c4ac8e4f130821e1a0901deee3215f67a5c379d83208f5d7fb936faacd",
+      "roles": [
+        "freeze_verification"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/final_evaluation/protocol.json",
+      "bytes": 10022,
+      "sha256": "ace44bdd57b3f90ee59c0ed20cd48ad80eb68c7de6d694fe04d20a638f19ff41",
+      "roles": [
+        "deployment_or_evidence"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/final_evaluation/protocol.sha256",
+      "bytes": 65,
+      "sha256": "c73f6e1e56cd2dcfd9e3f1a57dd5da3fce464f7c3891bf08e36f70add556c26e",
+      "roles": [
+        "deployment_or_evidence"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/hardware_integration/fixtures/long/pcm_fixture.h",
+      "bytes": 1096744,
+      "sha256": "71f9afec1d6e62446db0d50cb682b2f7f13492d03644e4bf006740569b4addfa",
+      "roles": [
+        "deployment_or_evidence"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/hardware_integration/fixtures/short/pcm_fixture.h",
+      "bytes": 388378,
+      "sha256": "f5e2f30942c1476d00ebcde8dc2393286ec2c0d49330d4cdc005c6663a1eaabf",
+      "roles": [
+        "deployment_or_evidence"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/hardware_integration/real_model_smoke.json",
+      "bytes": 3756,
+      "sha256": "0447d7a791158b570031f198300e902353df6e29903de50638a5f341aab9bb3c",
+      "roles": [
+        "deployment_or_evidence"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "output/hardware_integration/software_tests.json",
+      "bytes": 200,
+      "sha256": "ebcfc53135402a784759b7df3206b52270a8b636cb3265d14fd520d9a39be3bd",
+      "roles": [
+        "deployment_or_evidence"
+      ],
+      "git_status": "ignored"
+    },
+    {
+      "path": "public_controller_evaluation/__init__.py",
+      "bytes": 137,
+      "sha256": "cbd2acfbdb6e9323ac9ae86ca8658ec122e52b39edd5faf98d0c1d9a5ae4294f",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "public_controller_evaluation/audit.py",
+      "bytes": 3834,
+      "sha256": "3b8568b407c77a896c071cc262b0c0a9163e4fbaeaeaca2ddeb1c72f0d9a0374",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "public_controller_evaluation/report.py",
+      "bytes": 14344,
+      "sha256": "c2ec62c49eaa2a904644045bf7e69affc2835ba2ddc80c92fb38b64a9a10db9e",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "public_controller_evaluation/run.py",
+      "bytes": 10950,
+      "sha256": "f2f5985d20e5b2ff0faef52236906a2fa9e5abfbbb11527eb99e0bfc347fee4a",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "public_controller_evaluation/tests.py",
+      "bytes": 1013,
+      "sha256": "fa99a4eb192292c4de1d9fc97eed8aca8b497f13296bef93cc37322bcd9d3376",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "receiver/README.md",
+      "bytes": 10589,
+      "sha256": "17d562b507d5befb60b131f41b01b3b0f570958fc15e82cbdac9162e8b9c45d0",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "receiver/controller.py",
+      "bytes": 894,
+      "sha256": "d578da52b4b405aa761e225a649c550d56f6a44d1a15c9c8dc5e44c543c5642c",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "receiver/pcm_usb_probe.py",
+      "bytes": 8763,
+      "sha256": "00cde6c28d1d1084db0e21d9906019e661f59ff75dae469f9e81b5896023a2cb",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "receiver/replay_controller_eval.py",
+      "bytes": 22760,
+      "sha256": "5a71f8c025cc3b740e26b7ee7b911a3645cfc483689634ebb4ad1aecdf0ccf49",
+      "roles": [
+        "source_or_configuration",
+        "frozen_audio_or_replay"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "receiver/score_usb_traces.py",
+      "bytes": 5060,
+      "sha256": "7ce51763660493567e7a7867e85d33edb8567db3772a44678eb01a0490923438",
+      "roles": [
+        "source_or_configuration",
+        "frozen_audio_or_replay"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "receiver/usb_detect.py",
+      "bytes": 13714,
+      "sha256": "9775d6b5a6271d522c554d3f8bb7cd1cb90a36abd0922693455ea5f13f321340",
+      "roles": [
+        "source_or_configuration",
+        "frozen_audio_or_replay"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "refinement_verification/README.md",
+      "bytes": 3472,
+      "sha256": "dc73e3d1d941ea8b52cc3aaf7c2d813432812e490462ff4aa81b878574d2df44",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "refinement_verification/__init__.py",
+      "bytes": 83,
+      "sha256": "f7b8cc1e8e1ce6de1b9bea63d30c2c47270ec16a76801cd61b83636264d4a04b",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "refinement_verification/analyze.py",
+      "bytes": 5191,
+      "sha256": "68b07fb6bbca28ec231e208782552bf3ccc91a50c734023141d696414645761a",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "refinement_verification/audit.py",
+      "bytes": 4161,
+      "sha256": "e820a9c41f85cac2114ecfe27f2fbbfdc7523353c817a2d5a46ca66cf66cac7d",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "refinement_verification/calibrate.py",
+      "bytes": 3113,
+      "sha256": "f11352cf616ce2ae82c6890d274412fd3618556397a1fe833a30a2f8b9080f50",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "refinement_verification/common.py",
+      "bytes": 3907,
+      "sha256": "4525654408aad0680e371fd792348c158bdf4f42fa2d7c8eb44d79501bff1d4b",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "refinement_verification/core.py",
+      "bytes": 4568,
+      "sha256": "015c7be09e7a24366c57d885e725a1d835222ed5a728a9a9349734736611e641",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "refinement_verification/diagnostic.py",
+      "bytes": 4620,
+      "sha256": "adcac4fa406557783f73d42dad441ccbae88b2bd44c7da342d2bd91b81e144fe",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "refinement_verification/evaluate.py",
+      "bytes": 5538,
+      "sha256": "e4b120afd090121bfa3284d656a2d3f96706da5de2332f61e1984d54ca301531",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "refinement_verification/fit.py",
+      "bytes": 3398,
+      "sha256": "50fe9af790164fb5799dfab017479788e4708dbdc2c4ee6dfa4d61004eb7bff4",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "refinement_verification/generate.py",
+      "bytes": 3182,
+      "sha256": "02f0117e91b6b65281e63174fd5f7dc4276e338d5d2a06319fff6778b52fc6f8",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "refinement_verification/report.py",
+      "bytes": 26644,
+      "sha256": "dbe85ffe4a9f16cf33d4b8b166979cc30838f38a31d8cfe1d971e9a9051f03c7",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "refinement_verification/retime.py",
+      "bytes": 1997,
+      "sha256": "878b2dfc496a79edad45c4a09d1e337149d30091c53e4a05f23550f7426cbe60",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "refinement_verification/sensitivity.py",
+      "bytes": 3332,
+      "sha256": "9f64af608c1b11d34484fd41474621ad00ab7611126cf740499a497703694b46",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "refinement_verification/tests.py",
+      "bytes": 4297,
+      "sha256": "38a330ea1584ca8dc4ebae1302c1e1ae46884a82032541c8f1f2ebb7f81df2d9",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 651,
+      "sha256": "26e6001f9fef0b094a05ce1b81b6970448ec3067b54510eb2f12daf9989c8c00",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "results/distill/ds_w0125_window2_block5_pcm_paced.json",
+      "bytes": 1998,
+      "sha256": "1f3f2ed55849c961a589e94f8dae83b60db564ae823420d15cbaba144b9ea56b",
+      "roles": [
+        "historical_hardware_evidence"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "results/distill/ds_w0125_window2_block5_pcm_profile.json",
+      "bytes": 1745,
+      "sha256": "6870df4e58d5c00e73ab82b5fe15a81274edbde24bf4fd43bb61be5b53d8dd73",
+      "roles": [
+        "historical_hardware_evidence"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "results/distill/ds_w0125_window2_pcm_usb_probe.json",
+      "bytes": 496,
+      "sha256": "533a85be437b33012af4d6fccd3704156819b35683728ed38f233305a72b7d53",
+      "roles": [
+        "historical_hardware_evidence"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "results/distill/ds_w0125_window2_pcm_usb_stream.json",
+      "bytes": 1034,
+      "sha256": "875cf6a43db8114882fe827e3aff5f9cd9ae00d17dcfc73e2f61875c08e0480a",
+      "roles": [
+        "historical_hardware_evidence"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "results/distill/ds_w0125_window2_pcm_usb_stream_no_request.json",
+      "bytes": 892,
+      "sha256": "4663001e2d1d77b820019f8147088aeca44f9288e988750068e439e0850d1e8c",
+      "roles": [
+        "historical_hardware_evidence"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "results/distill/ds_w0125_window2_usb_detect_adaptive.json",
+      "bytes": 959,
+      "sha256": "776dd824fc2ace5e47f2ddb965aa77e98900ad2bc25f1539d78e6b4bdfe6121f",
+      "roles": [
+        "historical_hardware_evidence"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "results/distill/ds_w0125_window2_usb_detect_adaptive_1200ms.json",
+      "bytes": 931,
+      "sha256": "1a42593b191fdb3f50dbe8b0b25eb38f535072e547d7abca8c921deb7265d6fa",
+      "roles": [
+        "historical_hardware_evidence"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "results/distill/ds_w0125_window2_usb_detect_lookahead1.json",
+      "bytes": 3005,
+      "sha256": "4ca6dfa69bb6535342e56cd553c65343808a097027d930fde299fa866e62a104",
+      "roles": [
+        "historical_hardware_evidence"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "results/distill/ds_w0125_window2_usb_detect_refine.json",
+      "bytes": 2191,
+      "sha256": "9197273a716d340318ab9c72a2dcf99cda80dd5ca89d6e58999675ece2004cda",
+      "roles": [
+        "historical_hardware_evidence"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "results/distill/ds_w0125_window2_usb_detect_report.json",
+      "bytes": 2142,
+      "sha256": "b24db90acf691d17aa4c9a543945edc5749747f9a992d729939d3627db225c0e",
+      "roles": [
+        "historical_hardware_evidence"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "results/distill/ds_w0125_window2_usb_fixture_boundary_scores.json",
+      "bytes": 2022,
+      "sha256": "4b5b7f4a145c2af92777d7e113830e962ad34ef296303f5ae926cb8a92168997",
+      "roles": [
+        "historical_hardware_evidence"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "results/distill/ds_w025_window2_block3_nano_probe.json",
+      "bytes": 1266,
+      "sha256": "82512404c975d3abf16627325b76416a648dcff64037a1e7127a8db117d0e4d5",
+      "roles": [
+        "historical_hardware_evidence"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "results/distill/ds_w025_window2_block5_nano_probe.json",
+      "bytes": 446,
+      "sha256": "10a7c7634e509f086f0dce978ef7a613b24c056c2b3ca4a4d78a93d7cad47352",
+      "roles": [
+        "historical_hardware_evidence"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "results/distill/ds_w025_window2_block5_pcm_probe.json",
+      "bytes": 1314,
+      "sha256": "28cd2f4518e71d9e7e754849bd7912e35e83bbfee9ebfeec54f9a20b5b68161c",
+      "roles": [
+        "historical_hardware_evidence"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "results/distill/ds_w025_window2_block5_pcm_profile.json",
+      "bytes": 1604,
+      "sha256": "45b088185a33cf3415e7eff72fc42e0ede96aa3c026d08cb2a541955e883dfda",
+      "roles": [
+        "historical_hardware_evidence"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "results/distill/ds_w025_window2_nano_cmsis_nn.json",
+      "bytes": 719,
+      "sha256": "11d21dde7ccfc95e3d9c28fb6ff3947461d10258d0b1877818456b582ab4f52d",
+      "roles": [
+        "historical_hardware_evidence"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "results/distill/ds_w025_window2_nano_probe.json",
+      "bytes": 860,
+      "sha256": "3d5609505e918e397226821664a7a44c8cb4db33f1fb46ede05beed1280d374c",
+      "roles": [
+        "historical_hardware_evidence"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "scripts/README.md",
+      "bytes": 3723,
+      "sha256": "16b0d02aefbc1c2c0bdfb30815af965b015e786f466539a1f1583aed80267697",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "scripts/audit_controller_deadline_sweep.py",
+      "bytes": 5452,
+      "sha256": "82de20d71ab5a789ddd00688c38480711b17aabaab670f369858684f66fb7c16",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "scripts/audit_controller_v2.py",
+      "bytes": 4916,
+      "sha256": "fbff6018c921bcf508f4b4a0db31add4c4b74974f9fec22c318fcf91ff38cca7",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "scripts/audit_controller_v2_input_ablation.py",
+      "bytes": 3427,
+      "sha256": "825c730461354621dec7d5489d78e447ad7b014b3c3488f41b631b06299e339d",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "scripts/audit_controller_v3.py",
+      "bytes": 3255,
+      "sha256": "3ab913d65cc419ae3a5ea9f3fb3242c932664e0f6d2928be7fba8a84a71976a1",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "scripts/audit_controller_v4.py",
+      "bytes": 5841,
+      "sha256": "f9856bc55d37b2c75fec8c6ff0a79a1ff66f848ac8f20855852259d0fad1e25c",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "scripts/audit_controller_v5.py",
+      "bytes": 5458,
+      "sha256": "f07f26a4b3c1e415f1c29759b3fadd2fc7a877ff8d0d50f328ccffd9c13f3827",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "scripts/audit_controller_v6.py",
+      "bytes": 5570,
+      "sha256": "8aa72038448c5fad88d6ea52edd0fddabcdf4d07c72b0213dcd4121f930e98ea",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "scripts/controller_deadline_sweep.py",
+      "bytes": 15494,
+      "sha256": "b1f0b3821d52d90ff0389c5865f96fb5cb47cfcc17349ea50d95f97a17d2c94d",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "scripts/controller_sim.py",
+      "bytes": 19420,
+      "sha256": "581f53195315e37a169774a213188164938f49c78a7b4432ed7e373719ba3320",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "scripts/controller_v2_input_ablation.py",
+      "bytes": 13362,
+      "sha256": "e85368332a40b5fcd160eb85170e2c602d0d87e7f97fa4fdd8d474e5d78fecfc",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "scripts/dcase2019_model.py",
+      "bytes": 2613,
+      "sha256": "2706396594ddeb0d44944898f3cfd6818588367088132c233e32d51e3c6ede19",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "scripts/distill_cnn.py",
+      "bytes": 20454,
+      "sha256": "3335c680ca61ce16e55cc1e0cf94ca93e270d9be2b1170adf5224a1822b1239f",
+      "roles": [
+        "source_or_configuration",
+        "frozen_audio_or_replay"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "scripts/evaluate_controller_v6_baselines.py",
+      "bytes": 3273,
+      "sha256": "e7024ded1694f69e71d75c8e51509f44d17af7bdc4be08a1fc3c208792b6a242",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "scripts/evaluate_public.py",
+      "bytes": 13800,
+      "sha256": "1799619162eba1f0edc7d0b2222a75f8505c77bf90cd43f999f138372c62e151",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "scripts/export_tflite.py",
+      "bytes": 12118,
+      "sha256": "eddbc7572fe743d0b121ef7c4f72fbf6611d1dfc2fddfd29e02ded126e357393",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "scripts/fetch_dcase_pilot.py",
+      "bytes": 7488,
+      "sha256": "d77654b90f07140660bfa2a62dd7f06a2f1e33e6523318707c42abab2b3d4e52",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "scripts/fetch_public_eval.py",
+      "bytes": 3673,
+      "sha256": "07428331e3004a0ab21e0963249cad1bc67302d5fae1f5d1c525a4860b40e245",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "scripts/fetch_validation.py",
+      "bytes": 6714,
+      "sha256": "4713f6a317c4651fc247e9c3b5fc525945ab2d93cfca7de1d25537196e11efed",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "scripts/lookahead_sweep.py",
+      "bytes": 14124,
+      "sha256": "0f691342f8ffbf11361f4a6ec06751404da53beca1d8e12c1211846033077ed9",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "scripts/prepare_pcm_probe.py",
+      "bytes": 4241,
+      "sha256": "1b7190a18bdfb1033720e09ff5a41acbb796c131dc663dece65027c82a7872d4",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "scripts/pretrained_sed.py",
+      "bytes": 10605,
+      "sha256": "44e172f56e7197229552c4203d6a8768cab7c88b4643219fd1672ede0aa2f551",
+      "roles": [
+        "source_or_configuration",
+        "frozen_audio_or_replay"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "scripts/refine_sim.py",
+      "bytes": 9962,
+      "sha256": "45b57d504462e7331b16e1760eb8069f1ad8670d93a2e0e39a624b99c350aea1",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "scripts/report_controller_deadline_sweep.py",
+      "bytes": 24124,
+      "sha256": "0c326dfcbdc28ea961f46be176a2f8417b1c543ff54239c80c2fe9dbdbe58078",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "scripts/report_controller_v2.py",
+      "bytes": 33907,
+      "sha256": "e8e208b24f0ecc3f587a9487c8539a12d47a9064918f88f501d16535eca9f5d2",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "scripts/report_controller_v3.py",
+      "bytes": 20839,
+      "sha256": "6b03d6e92a6a35bbf490401a61931938d45c6d9576c95de92c1d02241c01443e",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "scripts/report_controller_v4.py",
+      "bytes": 30316,
+      "sha256": "94a5410aa58b68be0604d9f82841b10f47530e187df6e3b4ce7881ff81ef9f29",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "scripts/report_controller_v5.py",
+      "bytes": 34887,
+      "sha256": "96d3e54af6645f599dacc91bbafe569b828a84d4d59bed6bd1447b2fd660626e",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "scripts/report_controller_v6.py",
+      "bytes": 33825,
+      "sha256": "b8a94153eeb16748cf731e0fbaddc9a204453a42d2f1163975c9c41af06510d3",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "scripts/scoring.py",
+      "bytes": 1664,
+      "sha256": "e9d402ce210d31b3783aa16ffb077538a34d5b325e37e05ff638338bf37956e0",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "scripts/validate_controller_v2_matched.py",
+      "bytes": 3088,
+      "sha256": "3741335b0deb4a660f3cdc2427f5d1ce6a6be70b91e025dafc82286ad6b59d53",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "scripts/verify_public.py",
+      "bytes": 3541,
+      "sha256": "89b98d54fa57829f58d9f3dd99260c7c6c96abf7d13abad0c198f151952a2836",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "streaming_integration/__init__.py",
+      "bytes": 82,
+      "sha256": "be6d7c0ef1e55027506598a40f00d12f9b3dd4d45b143e8fa14d162f6f425446",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "streaming_integration/build_fixture.sh",
+      "bytes": 2010,
+      "sha256": "a4b7c1c8a7c919c38e31e474e80043e9346b4c032eb9dee2ba245c427be5ddbf",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "streaming_integration/engine.py",
+      "bytes": 14206,
+      "sha256": "849336796bd4669c0d572041d8dd3e6729cd4948589a3b176b8ac8dcb581ff4d",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "streaming_integration/inspect_trace.py",
+      "bytes": 2127,
+      "sha256": "2d2e1fb02fe4ebc4125fbd2fbda4092747528e62bcca08cfb90881eb625bead3",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "streaming_integration/real_smoke.py",
+      "bytes": 1907,
+      "sha256": "e0d430de71effbdd6823679c4eac976418f34cdc54a48833cb8bfb18d54d0255",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "streaming_integration/ring_test.c",
+      "bytes": 1637,
+      "sha256": "7edc5b28b57c80bf3f23d7917ff8b50173c0005f5c671d79b184f4b0881454d7",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "streaming_integration/run.py",
+      "bytes": 3548,
+      "sha256": "5ab51a928cecaa1100cb147c0d36cda043b1c18cc21773f7ecf93effa6f52e43",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "streaming_integration/tests.py",
+      "bytes": 10707,
+      "sha256": "b104d49c10c6bbeb4cb9463aaf774d7b8646eac888f89af94a747ace862de3ad",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "streaming_integration/transport.py",
+      "bytes": 7913,
+      "sha256": "62a5621db7d7de584d0f3994d099d1b56c9645f0066262e97c6489b3e83f790a",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "streaming_integration/verify_wire.py",
+      "bytes": 2654,
+      "sha256": "db3d80903cfe541834ebeb4d77bb7af52c8fe691bec85619766c2d896b62901b",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "untracked"
+    },
+    {
+      "path": "tests/README.md",
+      "bytes": 1033,
+      "sha256": "9e9f2114e66bfdea01daf990ed685af2c4cdc562c1bef101f5043ee242136a4a",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "tests/test_baseline.py",
+      "bytes": 5112,
+      "sha256": "83083a7f9c6be68dc5be0109bb02c27f6083553c1b1d94bbbf217b4979982a59",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "tests/test_pretrained_sed.py",
+      "bytes": 2067,
+      "sha256": "fa28a50df9618c4e18003da0b80dd6186de1e815d7c46ba2db8d118e8dd5ed2b",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    },
+    {
+      "path": "tests/test_scoring.py",
+      "bytes": 1305,
+      "sha256": "1c013c8596985b38c5a1e469062e924ab61e4ffc06e46d1d391af75c0e642084",
+      "roles": [
+        "source_or_configuration"
+      ],
+      "git_status": "tracked"
+    }
+  ]
+}

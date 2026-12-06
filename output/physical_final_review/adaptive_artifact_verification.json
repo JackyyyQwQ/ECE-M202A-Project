@@ -1,0 +1,18 @@
+{
+  "status": "pass",
+  "new_run_files": {
+    "output/physical_runs/adaptive-v13-off.AraocU/trace.json": "7b6725bcc311ef902e5d6eb1caac6473dfcc2f2a63a073883690d01e0339450c",
+    "output/physical_runs/adaptive-v13-off.AraocU/wire.jsonl": "31abb0a2b8b695e32917d316122d5ee4576f56886b9e1b88b59a0655651bf9a3",
+    "output/physical_runs/adaptive-v13-off.AraocU/intended-firmware.sha256": "3ef8cda5a853c86137d8341189ec8d9e05d877acb3d64674f9d559da6358488c",
+    "output/physical_runs/adaptive-v13-off.AraocU/console.log": "387840bfd94c51b88f1fa60e365124dd033f3fc83a953868e5803ab60c33d1b8",
+    "output/physical_runs/adaptive-v13-off.AraocU/wire_verification.json": "6f11fe88647611e7c4470aa1fe30fbc5f9a65bf75592bc7c301c3bc903f618e5",
+    "output/physical_runs/adaptive-v13.XSnYI9/trace.json": "0b6b0de7057eb86e853ca7da41f733d1aaa8ff884712428ce097419633bf591b",
+    "output/physical_runs/adaptive-v13.XSnYI9/wire.jsonl": "34901cf8e20eea1e8e17031b6f2a3d10bf86ec32586a70a0a30ec55fc2942dfd",
+    "output/physical_runs/adaptive-v13.XSnYI9/intended-firmware.sha256": "3ef8cda5a853c86137d8341189ec8d9e05d877acb3d64674f9d559da6358488c",
+    "output/physical_runs/adaptive-v13.XSnYI9/console.log": "6dadbc02683d0f6af8b8044364be5050e33c37a6b8a7c487c2f744825527ab00",
+    "output/physical_runs/adaptive-v13.XSnYI9/wire_verification.json": "bdb76de47aad96d5df6a241a34810ee517042d932c1c7eff28bd0d452baf9374"
+  },
+  "intended_binary_and_config_hashes_match": true,
+  "prior_fourteen_attempt_report_unchanged": true,
+  "old_report_sha256": "39c0bce468c65f23f68d28704b7b007d183269fed819f30c2dc547a713300ae5"
+}

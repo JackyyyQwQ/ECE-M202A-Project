@@ -1,0 +1,42 @@
+test_actual_arrival_latency (streaming_integration.tests.IntegrationTests.test_actual_arrival_latency) ... ok
+test_all_frozen_learned_policies_execute (streaming_integration.tests.IntegrationTests.test_all_frozen_learned_policies_execute) ... ok
+test_binary_payload_and_pcm_interleaving (streaming_integration.tests.IntegrationTests.test_binary_payload_and_pcm_interleaving) ... ok
+test_causal_prefix_and_future_perturbation (streaming_integration.tests.IntegrationTests.test_causal_prefix_and_future_perturbation) ... ok
+test_chunk_gap_rejected (streaming_integration.tests.IntegrationTests.test_chunk_gap_rejected) ... ok
+test_deadline_stops_wait_on_stall (streaming_integration.tests.IntegrationTests.test_deadline_stops_wait_on_stall) ... ok
+test_dropped_batch_fails_closed (streaming_integration.tests.IntegrationTests.test_dropped_batch_fails_closed) ... ok
+test_eof_during_pcm (streaming_integration.tests.IntegrationTests.test_eof_during_pcm) ... ok
+test_expired_pcm_mask (streaming_integration.tests.IntegrationTests.test_expired_pcm_mask) ... ok
+test_failed_pcm_is_charged_without_replacement (streaming_integration.tests.IntegrationTests.test_failed_pcm_is_charged_without_replacement) ... ok
+test_malformed_feature_rejected (streaming_integration.tests.IntegrationTests.test_malformed_feature_rejected) ... ok
+test_one_refine_and_exact_wire_budget (streaming_integration.tests.IntegrationTests.test_one_refine_and_exact_wire_budget) ... ok
+test_report_and_fixed_wait (streaming_integration.tests.IntegrationTests.test_report_and_fixed_wait) ... ok
+test_sustained_protocol (streaming_integration.tests.IntegrationTests.test_sustained_protocol) ... ok
+test_threaded_full_duplex_transport (streaming_integration.tests.IntegrationTests.test_threaded_full_duplex_transport) ... ok
+test_transport_failure_is_not_hidden_by_queued_eof (streaming_integration.tests.IntegrationTests.test_transport_failure_is_not_hidden_by_queued_eof) ... ok
+test_wait_satisfied_by_arrival_during_decision (streaming_integration.tests.IntegrationTests.test_wait_satisfied_by_arrival_during_decision) ... ok
+test_all_seeds_scores_actions_determinism_and_original_parity (streaming_integration.test_frozen.FrozenIntegrationTests.test_all_seeds_scores_actions_determinism_and_original_parity) ... ok
+test_argmax_tie_order_without_touching_saved_weights (streaming_integration.test_frozen.FrozenIntegrationTests.test_argmax_tie_order_without_touching_saved_weights) ... ok
+test_arrival_during_pcm_and_immutable_reports (streaming_integration.test_frozen.FrozenIntegrationTests.test_arrival_during_pcm_and_immutable_reports) ... ok
+test_clean_shutdown_joins_idle_reader_before_next_session (streaming_integration.test_frozen.FrozenIntegrationTests.test_clean_shutdown_joins_idle_reader_before_next_session) ... ok
+test_exact_61_vector_and_equivalent_resource_mask (streaming_integration.test_frozen.FrozenIntegrationTests.test_exact_61_vector_and_equivalent_resource_mask) ... ok
+test_exposed_comparators_execute (streaming_integration.test_frozen.FrozenIntegrationTests.test_exposed_comparators_execute) ... ok
+test_failed_partial_read_command_is_counted (streaming_integration.test_frozen.FrozenIntegrationTests.test_failed_partial_read_command_is_counted) ... ok
+test_frozen_hash_rejects_changed_checkpoint (streaming_integration.test_frozen.FrozenIntegrationTests.test_frozen_hash_rejects_changed_checkpoint) ... ok
+test_incomplete_success_aborts_and_preserves_charge (streaming_integration.test_frozen.FrozenIntegrationTests.test_incomplete_success_aborts_and_preserves_charge) ... ok
+test_missing_eof_and_failed_end_fail_visibly (streaming_integration.test_frozen.FrozenIntegrationTests.test_missing_eof_and_failed_end_fail_visibly) ... ok
+test_no_ground_truth_or_transport_future_inputs (streaming_integration.test_frozen.FrozenIntegrationTests.test_no_ground_truth_or_transport_future_inputs) ... ok
+test_one_attempt_after_partial_failed_retrieval (streaming_integration.test_frozen.FrozenIntegrationTests.test_one_attempt_after_partial_failed_retrieval) ... ok
+test_refine_legality_rechecked_after_controller_time (streaming_integration.test_frozen.FrozenIntegrationTests.test_refine_legality_rechecked_after_controller_time) ... ok
+test_refine_off_masks_original_and_v13_all_seeds (streaming_integration.test_frozen.FrozenIntegrationTests.test_refine_off_masks_original_and_v13_all_seeds) ... ok
+test_truncated_serial_pcm_counts_actual_received_bytes (streaming_integration.test_frozen.FrozenIntegrationTests.test_truncated_serial_pcm_counts_actual_received_bytes) ... ok
+test_bad_firmware_configuration_still_fails (streaming_integration.test_provenance.ProvenanceTests.test_bad_firmware_configuration_still_fails) ... ok
+test_list_failure_uses_direct_manifest_with_honest_limit (streaming_integration.test_provenance.ProvenanceTests.test_list_failure_uses_direct_manifest_with_honest_limit) ... ok
+test_missing_required_module_still_fails (streaming_integration.test_provenance.ProvenanceTests.test_missing_required_module_still_fails) ... ok
+test_successful_freeze_is_kept (streaming_integration.test_provenance.ProvenanceTests.test_successful_freeze_is_kept) ... ok
+test_uncloned_optional_project_does_not_abort (streaming_integration.test_provenance.ProvenanceTests.test_uncloned_optional_project_does_not_abort) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 1.825s
+
+OK

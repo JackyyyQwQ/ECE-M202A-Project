@@ -1,0 +1,320 @@
+{
+  "status": "planned, not an executed evaluation protocol; extend adapters and preflight on development data before protected access",
+  "created_utc": "2026-12-05T21:39:57.894240+00:00",
+  "git_revision": "1cf5eaecb47aed4e5705b3ee1d4396b6c5926417",
+  "primary": "V1.3-R1-2026",
+  "selection_origin": "user final design decision; before V1.3 internal/public evaluation",
+  "secondary_family": "report all three V1.3 fine-tuning seeds and their equal-weight metric mean and sample SD; no seed selection",
+  "legacy_protocol_path": "output/final_evaluation/protocol.json",
+  "legacy_protocol_sha256": "ace44bdd57b3f90ee59c0ed20cd48ad80eb68c7de6d694fe04d20a638f19ff41",
+  "legacy_protocol": {
+    "primary_learned_candidate": "V6-3, original 25% validation retrieval operating point, all seeds",
+    "primary_contrast": "mean of three V6-3 seed pooled timely F1 values minus REFINE-disabled frozen V1 backbone",
+    "seed_reporting": "all 2026/2027/2028 separately and equal-weight mean; no ensemble or favorable-seed selection",
+    "policies": [
+      {
+        "id": "REPORT",
+        "kind": "report"
+      },
+      {
+        "id": "Fixed-WAIT",
+        "kind": "lookahead-one-batch"
+      },
+      {
+        "id": "Guarded-no-PCM",
+        "kind": "guarded"
+      },
+      {
+        "id": "Uncertainty-REFINE",
+        "kind": "uncertainty",
+        "threshold": 0.15
+      },
+      {
+        "id": "V1-2000",
+        "kind": "v1",
+        "checkpoint": "output/controller_deadline_sweep/2000/training/best.pt",
+        "checkpoint_sha256": "bdcbdc934fad1b73dfc0b74d727413009d4d046829cc54ebe4a4396b402aa0a6"
+      },
+      {
+        "id": "V5-2026",
+        "kind": "v5",
+        "seed": 2026,
+        "checkpoint": "output/controller_v5/accuracy/2026/best_constrained.pt",
+        "epoch": 25,
+        "threshold": 0.001,
+        "selection": "original V5 constrained validation selector",
+        "checkpoint_sha256": "0c283f725f6d04a4857d8047a338c6533a8227638a5a06d8a401551337d4a942"
+      },
+      {
+        "id": "V5-2027",
+        "kind": "v5",
+        "seed": 2027,
+        "checkpoint": "output/controller_v5/accuracy/2027/best_constrained.pt",
+        "epoch": 25,
+        "threshold": 0.001,
+        "selection": "original V5 constrained validation selector",
+        "checkpoint_sha256": "d7e46050536e0d59568cba50eaceaf4e4139cf9d5f070569507274993c21e344"
+      },
+      {
+        "id": "V5-2028",
+        "kind": "v5",
+        "seed": 2028,
+        "checkpoint": "output/controller_v5/accuracy/2028/best_constrained.pt",
+        "epoch": 25,
+        "threshold": 0.001,
+        "selection": "original V5 constrained validation selector",
+        "checkpoint_sha256": "1f4d93a3a7e1f3a0a07e5be7975d1d86c460072c387787a7c3a21931cd9dfe5c"
+      },
+      {
+        "id": "V6-3-2026",
+        "kind": "v6",
+        "seed": 2026,
+        "checkpoint": "output/controller_v6/V6-3/2026/best.pt",
+        "epoch": 1,
+        "threshold": 0.1746368706226349,
+        "selection": "existing V6-3 25% validation traffic operating point",
+        "checkpoint_sha256": "a3e3792f22ed7eae5a35ea77b884c138019de65ae1c7764d8d0f5d27d3c98ca9"
+      },
+      {
+        "id": "V6-3-2027",
+        "kind": "v6",
+        "seed": 2027,
+        "checkpoint": "output/controller_v6/V6-3/2027/best.pt",
+        "epoch": 9,
+        "threshold": 0.388067826628685,
+        "selection": "existing V6-3 25% validation traffic operating point",
+        "checkpoint_sha256": "b1e2957ba84e71560bc63b89eb3f04ed0de8398fd14300ea0d036fee6329f8ca"
+      },
+      {
+        "id": "V6-3-2028",
+        "kind": "v6",
+        "seed": 2028,
+        "checkpoint": "output/controller_v6/V6-3/2028/best.pt",
+        "epoch": 16,
+        "threshold": 0.3849465101957321,
+        "selection": "existing V6-3 25% validation traffic operating point",
+        "checkpoint_sha256": "17d56fb58986c339cb834e0324de0111dd58d7e530a8904b60fa9642cce13946"
+      }
+    ],
+    "deadline_ms": 2000,
+    "per_recording_pcm_wire_cap": 9000,
+    "latency_reference_limits_ms": {
+      "mean": 850,
+      "p95": 1400
+    },
+    "timing": {
+      "first_arrival_ms": 1146,
+      "batch_interval_ms": 320,
+      "next_batch_contention_ms": 61.70400000000001,
+      "refine_ms": 105.421,
+      "head_first_ms": 14,
+      "head_batch_ms": 2
+    },
+    "mechanics": "unchanged V1 hardware-calibrated environment with arrival draining, exact frozen policies",
+    "fixed_wait": "unchanged lookahead-one-batch baseline; terminal flush at observed EOF",
+    "uncertainty": "min absolute signed hysteresis margin < 0.15 if legal; otherwise frozen V1 REPORT/WAIT backbone",
+    "test_partition": "existing 138 recordings, exact source-group split manifest; no resplitting",
+    "prior_test_exposure": "V1 and deadline sweep already reported this internal partition; not a globally untouched benchmark",
+    "threshold_policy": "no calibration, fitting, checkpoint selection or configuration change from test outcomes",
+    "primary_metrics": "pooled timely and ordinary boundary F1 using unchanged 200 ms onset / max(200 ms,20% duration) offset collar",
+    "event_metric": "supplementary offline event micro/macro F1: clip references to replay coverage, pair onset/offset transitions, close active predictions at coverage end only for event scoring; optimal class-wise matching with both collars",
+    "latency": "all frame finalization time minus frame end; mean/p95, >2000 ms late frames and deadline-lost boundary TPs separately",
+    "communication": "exact compact int8 payload (128 bytes/frame) + modeled FEAT ASCII headers + PCM STREAM/END markers + exact existing bidirectional PCM framing; exclude USB link-layer overhead, startup debug/model banners and offline input WAV upload",
+    "feature_header_estimate": "ready_ms=round(first_arrival-6+b*320), captured=min(audio_samples,ready_ms*16); used only for byte-length accounting, no timing or model change",
+    "useful_request": "strict positive change in pooled test timely F1 versus removing that request while keeping other recordings fixed; compare same-controller REFINE-disabled recording; also frozen training-reference label",
+    "refine_disabled": "same models/thresholds, acquisition masked; V1 explicitly masked; no retraining",
+    "overhead": "measure observation plus policy selection; freeze validation p95 before test and charge it in separate sensitivity replays; exclude audio-model inference already charged by hardware timings",
+    "bootstrap": {
+      "samples": 2000,
+      "seed": 2026,
+      "unit": "source-video group",
+      "confidence": 0.95,
+      "paired": true,
+      "seed_mean": "average per-seed pooled F1 in each common group resample, do not replicate recordings as independent",
+      "metrics": [
+        "timely F1",
+        "ordinary F1",
+        "event micro F1",
+        "mean/p95 frame delay",
+        "PCM bytes/recording",
+        "total modeled wire bytes/recording"
+      ],
+      "secondary_multiplicity": "unadjusted descriptive intervals; only declared V6-3 mean versus backbone contrast is primary"
+    },
+    "public": "metadata/provenance/readiness only, no public inference or download",
+    "new_training": false,
+    "frozen_at_utc": "2026-12-05T05:17:42.814420+00:00",
+    "validation_overhead_p95_ms": {
+      "REPORT": 0.002208,
+      "Fixed-WAIT": 0.002292,
+      "Guarded-no-PCM": 0.002375,
+      "Uncertainty-REFINE": 0.030292,
+      "V1-2000": 0.030083,
+      "V5-2026": 0.049667,
+      "V5-2027": 0.04925,
+      "V5-2028": 0.049666,
+      "V6-3-2026": 0.082792,
+      "V6-3-2027": 0.082625,
+      "V6-3-2028": 0.08275
+    },
+    "validation_replay_equivalence": {
+      "V5-2026": {
+        "source": "output/controller_v5/accuracy/2026/constrained_direct.json",
+        "sha256": "8c5f2d2cad7530d5e8234085b294a6824e017bf46310218dd63f62b63fcc13da",
+        "exact_full_trace_match": true
+      },
+      "V5-2027": {
+        "source": "output/controller_v5/accuracy/2027/constrained_direct.json",
+        "sha256": "9ce3da72969abb50ea2d8d78848756cdd7f33199731e71eb99168610500af9b3",
+        "exact_full_trace_match": true
+      },
+      "V5-2028": {
+        "source": "output/controller_v5/accuracy/2028/constrained_direct.json",
+        "sha256": "d81ccf3a883935c626d55ac0ba49602262aaa3ea49234bceb7274fb2492a2cb3",
+        "exact_full_trace_match": true
+      },
+      "V6-3-2026": {
+        "source": "output/controller_v6/V6-3/2026/validation_0.25.json",
+        "sha256": "59d0ee2d19d8cdd9fb47783692fdac004a93715ca0d6614a867f9531370b5e45",
+        "exact_full_trace_match": true
+      },
+      "V6-3-2027": {
+        "source": "output/controller_v6/V6-3/2027/validation_0.25.json",
+        "sha256": "beefafc38ad029e18e2a28c8270bc7dec705549c5156b3e13784e650f25735d3",
+        "exact_full_trace_match": true
+      },
+      "V6-3-2028": {
+        "source": "output/controller_v6/V6-3/2028/validation_0.25.json",
+        "sha256": "8a5cb4e16803037901642f995c4cfe45c09018bca30ed06285618e9adbca2a07",
+        "exact_full_trace_match": true
+      }
+    },
+    "event_metric_sed_eval_checks": 1507,
+    "frozen_inputs": {
+      "final_evaluation/__init__.py": "36dbf10f373e57f2167771db59125fcfc8ddbbd0f9f2e10a87c7e07e6b3933e6",
+      "final_evaluation/core.py": "dc24b916521ee8db5f32390e38b5fe685d045df46344bd9c94ec93ffb5e0b84b",
+      "final_evaluation/protocol.py": "ad38410c5d9d3aa3a7cd5d03ec60abeb60317d7787a1a0d88e854a513e18fdad",
+      "final_evaluation/run.py": "0416596ff719eed9b02f4a11c03bef255e097669fa8c437ab2bc69ac5e213636",
+      "output/controller_deadline_sweep/2000/training/best.pt": "bdcbdc934fad1b73dfc0b74d727413009d4d046829cc54ebe4a4396b402aa0a6",
+      "output/controller_v1/provenance.json": "7ebe3ce4dc61eda1ac39356f632a9211db7a1d22e61e0b28e04a2d2b142246bd",
+      "output/controller_v1/splits.json": "117cc90b38f921fc9d4a106795a72f2ec1c477fa5729abf6a078d4c4ffbc8de1",
+      "output/controller_v2/ablations/input190/scaler.npz": "b7257511138d15d56a4cdc7e8fea6295cc463b28f52ac443ed479a57a757a18e",
+      "output/controller_v5/accuracy/2026/best_constrained.pt": "0c283f725f6d04a4857d8047a338c6533a8227638a5a06d8a401551337d4a942",
+      "output/controller_v5/accuracy/2027/best_constrained.pt": "d7e46050536e0d59568cba50eaceaf4e4139cf9d5f070569507274993c21e344",
+      "output/controller_v5/accuracy/2028/best_constrained.pt": "1f4d93a3a7e1f3a0a07e5be7975d1d86c460072c387787a7c3a21931cd9dfe5c",
+      "output/controller_v6/V6-3/2026/best.pt": "a3e3792f22ed7eae5a35ea77b884c138019de65ae1c7764d8d0f5d27d3c98ca9",
+      "output/controller_v6/V6-3/2027/best.pt": "b1e2957ba84e71560bc63b89eb3f04ed0de8398fd14300ea0d036fee6329f8ca",
+      "output/controller_v6/V6-3/2028/best.pt": "17d56fb58986c339cb834e0324de0111dd58d7e530a8904b60fa9642cce13946",
+      "output/controller_v6/label_reference.json": "cda6e33aec88efca8084fc6674e6f18d0888d3f1d3aed7f62a9dc55636ff4152",
+      "output/controller_v6/scalers/temporal.npz": "2787a7bfb7d402357f80a1091e1699059c3d92c1b9f23f99b5d41a45288e37fa"
+    },
+    "environment": {
+      "python": "3.11.18",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "torch": "2.11.0",
+      "numpy": "1.26.4"
+    }
+  },
+  "additional_policies": [
+    {
+      "id": "V1.3-R1-2026",
+      "kind": "v1_3_round1",
+      "seed": 2026,
+      "checkpoint": "output/controller_v1_3/round1/full/2026/best_constrained.pt",
+      "checkpoint_sha256": "d8f0624ae62f6079e4a318aae37bbf342844a6dd59ba6d015f18ee4e67c4929f",
+      "epoch": 1,
+      "selection": "already frozen full-training epoch 1; no test-based selection",
+      "refine_disabled_comparison": true,
+      "validation_overhead_p95_ms": 0.024625,
+      "overhead_source": "output/controller_v1_3/round1/full/2026/epoch_1_validation.json",
+      "overhead_source_sha256": "7d627d2b30e76f015bfb14fcc9bbdf9b91d376af227b1246f074c1d7ea1f6089",
+      "overhead_samples": 19580
+    },
+    {
+      "id": "V1.3-R1-2027",
+      "kind": "v1_3_round1",
+      "seed": 2027,
+      "checkpoint": "output/controller_v1_3/round1/full/2027/best_constrained.pt",
+      "checkpoint_sha256": "17eb90716e513d6fb75ce2bb308e5aa73ccb4a296c24d7b1ad254d5db7d3993e",
+      "epoch": 1,
+      "selection": "already frozen full-training epoch 1; no test-based selection",
+      "refine_disabled_comparison": true,
+      "validation_overhead_p95_ms": 0.024625,
+      "overhead_source": "output/controller_v1_3/round1/full/2027/epoch_1_validation.json",
+      "overhead_source_sha256": "a0a7259628e255343a89600d38bb002e6bb36d76678100f97f3688d0f841f3e7",
+      "overhead_samples": 19580
+    },
+    {
+      "id": "V1.3-R1-2028",
+      "kind": "v1_3_round1",
+      "seed": 2028,
+      "checkpoint": "output/controller_v1_3/round1/full/2028/best_constrained.pt",
+      "checkpoint_sha256": "7176474b986c398bc5ecba006eb07630c6764f7dd78d3dd2afeb87ae6e539b31",
+      "epoch": 1,
+      "selection": "already frozen full-training epoch 1; no test-based selection",
+      "refine_disabled_comparison": true,
+      "validation_overhead_p95_ms": 0.02475,
+      "overhead_source": "output/controller_v1_3/round1/full/2028/epoch_1_validation.json",
+      "overhead_source_sha256": "63e11bfee6813b04d18a9ddaccd968b15f6c0c432e7e6aa62b64bc88cf3598a1",
+      "overhead_samples": 19580
+    }
+  ],
+  "primary_comparisons": [
+    "V1.3-R1-2026 versus V1-2000 with REFINE disabled",
+    "V1.3-R1-2026 REFINE enabled versus the same checkpoint with REFINE disabled"
+  ],
+  "development_demo_excluded": "Y-8ju6V8B5Oc_40.000_50.000.wav; validation action-coverage demonstration only",
+  "internal_test": {
+    "recordings": 138,
+    "new_access_this_task": false,
+    "future_scope": "V1.3 seeds enabled/disabled and overhead sensitivity; preserve/reuse verified legacy results; no tuning"
+  },
+  "public": {
+    "primary_n": 692,
+    "sensitivity_n": 688,
+    "exclude": [
+      "AaeemnJDijQ_250_260.wav",
+      "W7GdMZgJy64_480_490.wav",
+      "WP8aI1IXNCQ_0_5.wav",
+      "aBA1eEsIktM_19_29.wav"
+    ],
+    "resource_stat": [
+      {
+        "path": "data/raw/dcase2019_public_eval/DESED_public_eval.tar.gz",
+        "exists": false,
+        "bytes": null,
+        "check": "existence/size only; contents not opened"
+      },
+      {
+        "path": "data/raw/dcase2019_public_eval/manifest.json",
+        "exists": false,
+        "bytes": null,
+        "check": "existence/size only; contents not opened"
+      },
+      {
+        "path": "data/raw/dcase2019_public_eval/public.tsv",
+        "exists": false,
+        "bytes": null,
+        "check": "existence/size only; contents not opened"
+      }
+    ],
+    "new_access_this_task": false
+  },
+  "deadline_ms": 2000,
+  "pcm_budget_bytes": 9000,
+  "latency_limits_ms": {
+    "mean": 850,
+    "p95": 1400
+  },
+  "timing_model_changes": false,
+  "training": false,
+  "threshold_calibration": false,
+  "new_controller_architecture": false,
+  "physical_scope": "finite prerecorded Nano fixtures, fresh state/budget per recording; microphone and indefinite operation are future work",
+  "required_before_evaluation": [
+    "separate V1.3-compatible sealed protocol and output root; preserve old seals",
+    "development-only exact parity of masks/actions/reports/PCM/coverage with frozen implementation",
+    "verify all selected artifact hashes and dataset integrity before one-way frozen evaluation",
+    "all recordings/all seeds, complete REFINE-on/off comparisons, paired source-group bootstrap and independent recount"
+  ]
+}

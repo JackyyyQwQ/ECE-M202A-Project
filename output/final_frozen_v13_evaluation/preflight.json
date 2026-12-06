@@ -1,0 +1,45 @@
+{
+  "status": "pass",
+  "completed_utc": "2026-12-05T22:15:24.343591+00:00",
+  "public_audio_accessed": false,
+  "internal_test_accessed": false,
+  "diagnostic_records": [
+    {
+      "filename": "Y--4gqARaEJE_0.000_10.000.wav",
+      "source_id": "--4gqARaEJE",
+      "sha256": "b20b8dccbb1e25df270c9dac774f575b272eec347d2c804a37f88c0845f86b7b"
+    },
+    {
+      "filename": "Y--i-y1v8Hy8_0.000_9.000.wav",
+      "source_id": "--i-y1v8Hy8",
+      "sha256": "5a0f74f545d10879ec5235d65785c5b22e8e8acb13598bf888a255cb12b36e40"
+    },
+    {
+      "filename": "Y-0yRK50zyTI_30.000_40.000.wav",
+      "source_id": "-0yRK50zyTI",
+      "sha256": "385fb8e30d1bba989577fbdabdccd4c444896a3563f044ec0ebbd953161be26f"
+    },
+    {
+      "filename": "Y-8ju6V8B5Oc_40.000_50.000.wav",
+      "source_id": "-8ju6V8B5Oc",
+      "sha256": "958849776c89fc925e8c90027e21d1357522c11b360ea33c1650747d58c02015"
+    },
+    {
+      "filename": "YzY_7jujh3t4_300.000_310.000.wav",
+      "source_id": "zY_7jujh3t4",
+      "sha256": "90cd41b4de39cf754250bdc4f6f00f16703ea689b06b6edfeb8e338d27915291"
+    }
+  ],
+  "full_validation_recordings_reproduced": 411,
+  "equivalent_state_action_checks": 58740,
+  "streaming_score_checks": 58740,
+  "deterministic_repeat_checks": 15,
+  "disabled_rollout_checks": 15,
+  "event_sed_eval_checks": 15,
+  "legacy_policy_rollout_checks": 22,
+  "public_adapter_development_checks": 6,
+  "post_refinement_states": 19804,
+  "refine_unavailable_states": 19804,
+  "all_three_saved_validation_runs_exactly_reproduced": true,
+  "thresholds_or_checkpoint_selection_changed": false
+}

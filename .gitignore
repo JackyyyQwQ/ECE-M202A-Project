@@ -16,3 +16,10 @@ checkpoints/
 cache/
 *.wav
 *.zip
+
+# Local handoff transfers / private notes (deployment files are explicitly staged).
+*.tar.gz
+*.bundle
+.env
+.env.*
+answers.txt

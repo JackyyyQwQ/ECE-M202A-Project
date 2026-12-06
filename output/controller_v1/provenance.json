@@ -1,0 +1,39 @@
+{
+  "frozen_files": {
+    "models/distill/ds_w0125_window2/student_int8_block5.tflite": "94ff10d1e983ca529249372ce2db44f603b827d94f6bf6255fceb9cf60406a6e",
+    "checkpoints/dcase2023/legacy_epoch=176-step=20886.ckpt": "16a7f4cef26265ce68623bc275a0dac0cdac1d0aa72c1ace4d89ff6c4d5fc4ce",
+    "scripts/distill_cnn.py": "3335c680ca61ce16e55cc1e0cf94ca93e270d9be2b1170adf5224a1822b1239f",
+    "scripts/pretrained_sed.py": "44e172f56e7197229552c4203d6a8768cab7c88b4643219fd1672ede0aa2f551",
+    "receiver/replay_controller_eval.py": "5a71f8c025cc3b740e26b7ee7b911a3645cfc483689634ebb4ad1aecdf0ccf49",
+    "receiver/score_usb_traces.py": "7ce51763660493567e7a7867e85d33edb8567db3772a44678eb01a0490923438",
+    "receiver/usb_detect.py": "9775d6b5a6271d522c554d3f8bb7cd1cb90a36abd0922693455ea5f13f321340"
+  },
+  "annotation_sha256": "88f492cb543356e4ff11e5b0575a5edc78a66d885e80bc30ba3f2ec58ca5074c",
+  "timing": {
+    "first_arrival_ms": 1146,
+    "batch_interval_ms": 320,
+    "next_batch_contention_ms": 61.70400000000001,
+    "refine_ms": 105.421,
+    "head_first_ms": 14,
+    "head_batch_ms": 2
+  },
+  "upstream_commit": "c6bcb45b8b986ccde5c56bb86eefaf9d19b2320c",
+  "repository_commit": "1cf5eaecb47aed4e5705b3ee1d4396b6c5926417",
+  "DSP": {
+    "rate": 16000,
+    "FFT": 2048,
+    "hop": 256,
+    "mel_bands": 128,
+    "db_clamp": [
+      -50,
+      80
+    ],
+    "normalization": "existing causal 2 s rolling minmax",
+    "window": 56,
+    "advance": 20,
+    "output_slice": "[0,4:9,0]",
+    "stride": 1024,
+    "first": 4096
+  },
+  "generator_version": "v1.0"
+}

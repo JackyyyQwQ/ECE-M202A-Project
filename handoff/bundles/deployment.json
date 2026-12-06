@@ -1,0 +1,371 @@
+{
+  "name": "deployment",
+  "archive": "p13-deployment-2026-12-05.tar.gz",
+  "archive_sha256": "eb6ccaadb11dda1f2e591e8630c522d0b64e1f5bfe6d8981fba607985e137126",
+  "archive_bytes": 33838827,
+  "uncompressed_bytes": 59938447,
+  "files": {
+    "cache/_handoff/DESED_task.LICENSE": {
+      "sha256": "52af088b0d29c8c7d28b80a48be40f6b17288a5076963d1ef8f198b3474033c8",
+      "bytes": 1071
+    },
+    "cache/_handoff/DESED_task.bundle": {
+      "sha256": "68eb6dde4f0810e04ddd2c3b77094eed677a510dbf7437b243098a7d22d8872e",
+      "bytes": 4893688
+    },
+    "checkpoints/dcase2023/legacy_epoch=176-step=20886.ckpt": {
+      "sha256": "16a7f4cef26265ce68623bc275a0dac0cdac1d0aa72c1ace4d89ff6c4d5fc4ce",
+      "bytes": 18511525
+    },
+    "output/hardware_integration/build/adaptive/.config": {
+      "sha256": "52037f48faeb8a8d4372867c1ad2281fc2262fae801610c93de88d1e860d2129",
+      "bytes": 37854
+    },
+    "output/hardware_integration/build/adaptive/CMakeCache.txt": {
+      "sha256": "88e8e8177e1b4c6aa86b24c3204b34d0778aa8b90eda89e38db44b47624bde98",
+      "bytes": 79117
+    },
+    "output/hardware_integration/build/adaptive/PROVENANCE_STATUS.txt": {
+      "sha256": "4e188f582e2c3d523685b9f910e8fb2527649397ca328cabda0db6bca3696651",
+      "bytes": 319
+    },
+    "output/hardware_integration/build/adaptive/SHA256SUMS": {
+      "sha256": "5702b7872de1966f61433eaa63a53a02e5448731d1fd5e77c01743d6eb35734d",
+      "bytes": 228
+    },
+    "output/hardware_integration/build/adaptive/compiler-version.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "output/hardware_integration/build/adaptive/compiler-version.txt": {
+      "sha256": "c5b58a6437f0c2b2a60a04c7caa31aa4ab3bc4c8be846c518586efe5bbb03618",
+      "bytes": 248
+    },
+    "output/hardware_integration/build/adaptive/dependency-revisions.txt": {
+      "sha256": "9116dcefec57b6754e6d8e98365ae4bb9594f1136a35aec5b812e6e5cc2c4682",
+      "bytes": 10371
+    },
+    "output/hardware_integration/build/adaptive/export.log": {
+      "sha256": "cf6913cece29506a30744e140cd63de7372b4962d11a0d6c797369e0279aebb0",
+      "bytes": 83
+    },
+    "output/hardware_integration/build/adaptive/export.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "output/hardware_integration/build/adaptive/installed-dependencies.json": {
+      "sha256": "fc3d2d23197a573ae424690efff5b6c8bff89a05dc8098beabd2686a51fffd70",
+      "bytes": 2653
+    },
+    "output/hardware_integration/build/adaptive/manifest-export-command.json": {
+      "sha256": "e6a7ecb9ddf1dc41649e3635ccff0dfec26a8244d98ee99100e8a8fb6ca0f5a9",
+      "bytes": 2144
+    },
+    "output/hardware_integration/build/adaptive/provenance-status.json": {
+      "sha256": "3e86c0f373618a82ebac344228e921dd29d55768b5f6ab03b3ed3b6fac8d5d29",
+      "bytes": 541
+    },
+    "output/hardware_integration/build/adaptive/required-modules.json": {
+      "sha256": "51aa60bab57d64b00a7fedc690ffab1b53c025f7ca565573b0a1dbb06c545a7f",
+      "bytes": 10358
+    },
+    "output/hardware_integration/build/adaptive/uncloned-projects.json": {
+      "sha256": "0af4732a92721ee3d98cdfcd4063db7ea068d24ed9ec10382bb06a8632ace4bb",
+      "bytes": 17032
+    },
+    "output/hardware_integration/build/adaptive/version-commands.json": {
+      "sha256": "b8d49ce8a596ba5e2d469039eb14a20933a57391e6a1e24c56d3d9d0bdb0f563",
+      "bytes": 406
+    },
+    "output/hardware_integration/build/adaptive/west-list-command.json": {
+      "sha256": "c6dc918cc0a892c2a5e0a56f01567676c0a7ce36795687842f3e1aa5054bc85e",
+      "bytes": 8294
+    },
+    "output/hardware_integration/build/adaptive/west-manifest.failed.yml": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "output/hardware_integration/build/adaptive/west-manifest.stderr.txt": {
+      "sha256": "c12027390d1e99227b87bab1b9a13dbfbc186ac79dc9dab02c42e057b0689e5f",
+      "bytes": 1955
+    },
+    "output/hardware_integration/build/adaptive/west-version.txt": {
+      "sha256": "a941f958ec5b136c136f1c3609753619947912ef7ac8e722db5477b15997740f",
+      "bytes": 21
+    },
+    "output/hardware_integration/build/adaptive/zephyr-commit.txt": {
+      "sha256": "8df25450d4e0a69b6c3eaa150fab8dcef877fba07744691cbbece47ee4f22878",
+      "bytes": 41
+    },
+    "output/hardware_integration/build/adaptive/zephyr-version.txt": {
+      "sha256": "e004543915b8cd765b564e03e568cee5aa85ab055f71bce63023630536b9c4ec",
+      "bytes": 84
+    },
+    "output/hardware_integration/build/adaptive/zephyr.bin": {
+      "sha256": "2c00a05663ce77bd2db2cb1eb4f876d6a0cc07a4083fe44f5ac8e0e9bfb65cdb",
+      "bytes": 299712
+    },
+    "output/hardware_integration/build/adaptive/zephyr.dts": {
+      "sha256": "374a71609062cd6f7b8b5fdc56ee1772079e4de416d920f68a211b0f7976d4f4",
+      "bytes": 70373
+    },
+    "output/hardware_integration/build/adaptive/zephyr.elf": {
+      "sha256": "af06444f0c0df1e6d9fd8ca622d77388f112c14568bfca31896da07ccb428029",
+      "bytes": 8941476
+    },
+    "output/hardware_integration/build/adaptive/zephyr.map": {
+      "sha256": "ae0d8ab31d99a69ec5cede4beb556d16d5cdde9df63d640d6c1324809a01f050",
+      "bytes": 1932803
+    },
+    "output/hardware_integration/build/long/.config": {
+      "sha256": "52037f48faeb8a8d4372867c1ad2281fc2262fae801610c93de88d1e860d2129",
+      "bytes": 37854
+    },
+    "output/hardware_integration/build/long/CMakeCache.txt": {
+      "sha256": "88e8e8177e1b4c6aa86b24c3204b34d0778aa8b90eda89e38db44b47624bde98",
+      "bytes": 79117
+    },
+    "output/hardware_integration/build/long/PROVENANCE_STATUS.txt": {
+      "sha256": "4e188f582e2c3d523685b9f910e8fb2527649397ca328cabda0db6bca3696651",
+      "bytes": 319
+    },
+    "output/hardware_integration/build/long/SHA256SUMS": {
+      "sha256": "ee73a4f400aef61e65de1e94ba1295cb6ca960f2726b649a6ba5b5c3f269c9a5",
+      "bytes": 228
+    },
+    "output/hardware_integration/build/long/compiler-version.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "output/hardware_integration/build/long/compiler-version.txt": {
+      "sha256": "c5b58a6437f0c2b2a60a04c7caa31aa4ab3bc4c8be846c518586efe5bbb03618",
+      "bytes": 248
+    },
+    "output/hardware_integration/build/long/dependency-revisions.txt": {
+      "sha256": "9116dcefec57b6754e6d8e98365ae4bb9594f1136a35aec5b812e6e5cc2c4682",
+      "bytes": 10371
+    },
+    "output/hardware_integration/build/long/export.log": {
+      "sha256": "cf6913cece29506a30744e140cd63de7372b4962d11a0d6c797369e0279aebb0",
+      "bytes": 83
+    },
+    "output/hardware_integration/build/long/export.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "output/hardware_integration/build/long/installed-dependencies.json": {
+      "sha256": "fc3d2d23197a573ae424690efff5b6c8bff89a05dc8098beabd2686a51fffd70",
+      "bytes": 2653
+    },
+    "output/hardware_integration/build/long/manifest-export-command.json": {
+      "sha256": "e6a7ecb9ddf1dc41649e3635ccff0dfec26a8244d98ee99100e8a8fb6ca0f5a9",
+      "bytes": 2144
+    },
+    "output/hardware_integration/build/long/provenance-status.json": {
+      "sha256": "3e86c0f373618a82ebac344228e921dd29d55768b5f6ab03b3ed3b6fac8d5d29",
+      "bytes": 541
+    },
+    "output/hardware_integration/build/long/required-modules.json": {
+      "sha256": "51aa60bab57d64b00a7fedc690ffab1b53c025f7ca565573b0a1dbb06c545a7f",
+      "bytes": 10358
+    },
+    "output/hardware_integration/build/long/uncloned-projects.json": {
+      "sha256": "0af4732a92721ee3d98cdfcd4063db7ea068d24ed9ec10382bb06a8632ace4bb",
+      "bytes": 17032
+    },
+    "output/hardware_integration/build/long/version-commands.json": {
+      "sha256": "b8d49ce8a596ba5e2d469039eb14a20933a57391e6a1e24c56d3d9d0bdb0f563",
+      "bytes": 406
+    },
+    "output/hardware_integration/build/long/west-list-command.json": {
+      "sha256": "c6dc918cc0a892c2a5e0a56f01567676c0a7ce36795687842f3e1aa5054bc85e",
+      "bytes": 8294
+    },
+    "output/hardware_integration/build/long/west-manifest.failed.yml": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "output/hardware_integration/build/long/west-manifest.stderr.txt": {
+      "sha256": "c12027390d1e99227b87bab1b9a13dbfbc186ac79dc9dab02c42e057b0689e5f",
+      "bytes": 1955
+    },
+    "output/hardware_integration/build/long/west-version.txt": {
+      "sha256": "a941f958ec5b136c136f1c3609753619947912ef7ac8e722db5477b15997740f",
+      "bytes": 21
+    },
+    "output/hardware_integration/build/long/zephyr-commit.txt": {
+      "sha256": "8df25450d4e0a69b6c3eaa150fab8dcef877fba07744691cbbece47ee4f22878",
+      "bytes": 41
+    },
+    "output/hardware_integration/build/long/zephyr-version.txt": {
+      "sha256": "e004543915b8cd765b564e03e568cee5aa85ab055f71bce63023630536b9c4ec",
+      "bytes": 84
+    },
+    "output/hardware_integration/build/long/zephyr.bin": {
+      "sha256": "fec0edd11e3e1b893685dd2ce7db002ad62a0103e9f736d6ab0faa705f10619f",
+      "bytes": 501312
+    },
+    "output/hardware_integration/build/long/zephyr.dts": {
+      "sha256": "374a71609062cd6f7b8b5fdc56ee1772079e4de416d920f68a211b0f7976d4f4",
+      "bytes": 70373
+    },
+    "output/hardware_integration/build/long/zephyr.elf": {
+      "sha256": "0e7774a250a54a22556f9a7d19304dcdeaab9135ff35b08b59dbcda18f0a091d",
+      "bytes": 9143092
+    },
+    "output/hardware_integration/build/long/zephyr.map": {
+      "sha256": "95c066b9a63333452a63f3096f2d325f3cf17fb6e01e63dee9b3d843363506d0",
+      "bytes": 1932803
+    },
+    "output/hardware_integration/build/short/.config": {
+      "sha256": "52037f48faeb8a8d4372867c1ad2281fc2262fae801610c93de88d1e860d2129",
+      "bytes": 37854
+    },
+    "output/hardware_integration/build/short/CMakeCache.txt": {
+      "sha256": "88e8e8177e1b4c6aa86b24c3204b34d0778aa8b90eda89e38db44b47624bde98",
+      "bytes": 79117
+    },
+    "output/hardware_integration/build/short/SHA256SUMS": {
+      "sha256": "1cfdaaab7ba236fecad81e7d3e98ffd5a285d2358fead194be51cb44961dff86",
+      "bytes": 228
+    },
+    "output/hardware_integration/build/short/provenance-resume.Twc10X/export-scripts.sha256": {
+      "sha256": "dff39b70be006e3445cf58af8be002ea1b785a25b4cdfcd41b58b18fcf7a555f",
+      "bytes": 366
+    },
+    "output/hardware_integration/build/short/provenance-resume.Twc10X/project-image.json": {
+      "sha256": "24c5566c70a62c5fc6f726b8b179229843334a1a3a652521c137bd074470f3ea",
+      "bytes": 2739
+    },
+    "output/hardware_integration/build/short/provenance-resume.Twc10X/west-manifest.yml": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "output/hardware_integration/build/short/provenance-resume.Twc10X/west-version.txt": {
+      "sha256": "a941f958ec5b136c136f1c3609753619947912ef7ac8e722db5477b15997740f",
+      "bytes": 21
+    },
+    "output/hardware_integration/build/short/provenance-resume.vLtUGy/PROVENANCE_STATUS.txt": {
+      "sha256": "4e188f582e2c3d523685b9f910e8fb2527649397ca328cabda0db6bca3696651",
+      "bytes": 319
+    },
+    "output/hardware_integration/build/short/provenance-resume.vLtUGy/SHA256SUMS": {
+      "sha256": "1cfdaaab7ba236fecad81e7d3e98ffd5a285d2358fead194be51cb44961dff86",
+      "bytes": 228
+    },
+    "output/hardware_integration/build/short/provenance-resume.vLtUGy/compiler-version.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "output/hardware_integration/build/short/provenance-resume.vLtUGy/compiler-version.txt": {
+      "sha256": "c5b58a6437f0c2b2a60a04c7caa31aa4ab3bc4c8be846c518586efe5bbb03618",
+      "bytes": 248
+    },
+    "output/hardware_integration/build/short/provenance-resume.vLtUGy/dependency-revisions.txt": {
+      "sha256": "9116dcefec57b6754e6d8e98365ae4bb9594f1136a35aec5b812e6e5cc2c4682",
+      "bytes": 10371
+    },
+    "output/hardware_integration/build/short/provenance-resume.vLtUGy/export-scripts.sha256": {
+      "sha256": "d4852c217adf725c76387bde183fdbc781024415fb55ab19805caf5aea78f81a",
+      "bytes": 551
+    },
+    "output/hardware_integration/build/short/provenance-resume.vLtUGy/export.log": {
+      "sha256": "cf6913cece29506a30744e140cd63de7372b4962d11a0d6c797369e0279aebb0",
+      "bytes": 83
+    },
+    "output/hardware_integration/build/short/provenance-resume.vLtUGy/export.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "output/hardware_integration/build/short/provenance-resume.vLtUGy/installed-dependencies.json": {
+      "sha256": "fc3d2d23197a573ae424690efff5b6c8bff89a05dc8098beabd2686a51fffd70",
+      "bytes": 2653
+    },
+    "output/hardware_integration/build/short/provenance-resume.vLtUGy/manifest-export-command.json": {
+      "sha256": "e6a7ecb9ddf1dc41649e3635ccff0dfec26a8244d98ee99100e8a8fb6ca0f5a9",
+      "bytes": 2144
+    },
+    "output/hardware_integration/build/short/provenance-resume.vLtUGy/project-image.json": {
+      "sha256": "24c5566c70a62c5fc6f726b8b179229843334a1a3a652521c137bd074470f3ea",
+      "bytes": 2739
+    },
+    "output/hardware_integration/build/short/provenance-resume.vLtUGy/provenance-status.json": {
+      "sha256": "3e86c0f373618a82ebac344228e921dd29d55768b5f6ab03b3ed3b6fac8d5d29",
+      "bytes": 541
+    },
+    "output/hardware_integration/build/short/provenance-resume.vLtUGy/required-modules.json": {
+      "sha256": "51aa60bab57d64b00a7fedc690ffab1b53c025f7ca565573b0a1dbb06c545a7f",
+      "bytes": 10358
+    },
+    "output/hardware_integration/build/short/provenance-resume.vLtUGy/uncloned-projects.json": {
+      "sha256": "0af4732a92721ee3d98cdfcd4063db7ea068d24ed9ec10382bb06a8632ace4bb",
+      "bytes": 17032
+    },
+    "output/hardware_integration/build/short/provenance-resume.vLtUGy/version-commands.json": {
+      "sha256": "b8d49ce8a596ba5e2d469039eb14a20933a57391e6a1e24c56d3d9d0bdb0f563",
+      "bytes": 406
+    },
+    "output/hardware_integration/build/short/provenance-resume.vLtUGy/west-list-command.json": {
+      "sha256": "c6dc918cc0a892c2a5e0a56f01567676c0a7ce36795687842f3e1aa5054bc85e",
+      "bytes": 8294
+    },
+    "output/hardware_integration/build/short/provenance-resume.vLtUGy/west-manifest.failed.yml": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "output/hardware_integration/build/short/provenance-resume.vLtUGy/west-manifest.stderr.txt": {
+      "sha256": "c12027390d1e99227b87bab1b9a13dbfbc186ac79dc9dab02c42e057b0689e5f",
+      "bytes": 1955
+    },
+    "output/hardware_integration/build/short/provenance-resume.vLtUGy/west-version.txt": {
+      "sha256": "a941f958ec5b136c136f1c3609753619947912ef7ac8e722db5477b15997740f",
+      "bytes": 21
+    },
+    "output/hardware_integration/build/short/provenance-resume.vLtUGy/zephyr-commit.txt": {
+      "sha256": "8df25450d4e0a69b6c3eaa150fab8dcef877fba07744691cbbece47ee4f22878",
+      "bytes": 41
+    },
+    "output/hardware_integration/build/short/provenance-resume.vLtUGy/zephyr-version.txt": {
+      "sha256": "e004543915b8cd765b564e03e568cee5aa85ab055f71bce63023630536b9c4ec",
+      "bytes": 84
+    },
+    "output/hardware_integration/build/short/west-manifest.yml": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "output/hardware_integration/build/short/west-version.txt": {
+      "sha256": "a941f958ec5b136c136f1c3609753619947912ef7ac8e722db5477b15997740f",
+      "bytes": 21
+    },
+    "output/hardware_integration/build/short/zephyr.bin": {
+      "sha256": "19149979adebae172442c24383992f3e6ebb745458d5507fe1320bc9e02856b6",
+      "bytes": 299712
+    },
+    "output/hardware_integration/build/short/zephyr.dts": {
+      "sha256": "374a71609062cd6f7b8b5fdc56ee1772079e4de416d920f68a211b0f7976d4f4",
+      "bytes": 70373
+    },
+    "output/hardware_integration/build/short/zephyr.elf": {
+      "sha256": "c281dc7437ca995d5f045d88b5331467e20e54fc0d04b7a92d6da5cdf80dd5e7",
+      "bytes": 8941476
+    },
+    "output/hardware_integration/build/short/zephyr.map": {
+      "sha256": "ae0d8ab31d99a69ec5cede4beb556d16d5cdde9df63d640d6c1324809a01f050",
+      "bytes": 1932803
+    },
+    "output/hardware_integration/fixtures/adaptive/pcm_fixture.h": {
+      "sha256": "049676cfa3f221657d31d930e40ea4a72e611529bf3f015b7beb1987e491df25",
+      "bytes": 388821
+    },
+    "output/hardware_integration/fixtures/long/pcm_fixture.h": {
+      "sha256": "71f9afec1d6e62446db0d50cb682b2f7f13492d03644e4bf006740569b4addfa",
+      "bytes": 1096744
+    },
+    "output/hardware_integration/fixtures/short/pcm_fixture.h": {
+      "sha256": "f5e2f30942c1476d00ebcde8dc2393286ec2c0d49330d4cdc005c6663a1eaabf",
+      "bytes": 388378
+    }
+  },
+  "distribution": "Separate restricted team transfer; not a public GitHub asset. Check third-party checkpoint and audio rights before redistributing.",
+  "upstream_revision": "c6bcb45b8b986ccde5c56bb86eefaf9d19b2320c"
+}

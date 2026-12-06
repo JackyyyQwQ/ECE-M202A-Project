@@ -1,0 +1,41 @@
+{
+  "network": [
+    190,
+    128,
+    128,
+    3
+  ],
+  "activation": "ReLU",
+  "lr": 0.0001,
+  "batch_size": 256,
+  "max_epochs": 30,
+  "patience": 5,
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "deadline": 2000,
+  "budget": 9000,
+  "rho": 0.3499098716997137,
+  "margins": [
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.4,
+    1.0,
+    null
+  ],
+  "margin_rule": "subtract common margin from WAIT and REFINE scores, mask illegal, argmax REPORT then WAIT then REFINE on ties; None means REPORT-only",
+  "loss": "sum(abs(Ga-Gb)*softplus(-sign(Ga-Gb)*(sa-sb)))/sum(abs(Ga-Gb)) over legal unequal pairs in batch",
+  "equal_return_tolerance": 1e-10,
+  "generation": "all B-path states; two outcome-independent refinement histories at eligible-position quartiles .25 and .75; post-refinement states every tenth frame plus first and last",
+  "selection": "full validation timely F1, then lower frame delay, fewer bytes, larger margin; primary seed 2026",
+  "diagnostic_states": "every tenth visited validation frame with >=2 legal actions plus every selected REFINE; exact three-way rollouts with frozen selected V3 continuation",
+  "iteration_consideration": "seed2026 validation gain >=0.005 vs V1, paired CI lower>0, and mean reward >= V1; then inspect three-seed robustness before deciding",
+  "test_access": "no test/public audio, targets or evaluation",
+  "scaler_sha256": "b7257511138d15d56a4cdc7e8fea6295cc463b28f52ac443ed479a57a757a18e",
+  "split_sha256": "117cc90b38f921fc9d4a106795a72f2ec1c477fa5729abf6a078d4c4ffbc8de1",
+  "backbone_sha256": "bdcbdc934fad1b73dfc0b74d727413009d4d046829cc54ebe4a4396b402aa0a6"
+}

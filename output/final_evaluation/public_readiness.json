@@ -1,0 +1,89 @@
+{
+  "public_evaluated": false,
+  "public_audio_opened": false,
+  "official_record": "https://zenodo.org/records/4560759",
+  "archive_url": "https://zenodo.org/records/4560759/files/DESED_public_eval.tar.gz",
+  "archive_md5": "c1bf328257523f7e93244f3c1b160eb4",
+  "archive_bytes": 889698336,
+  "recordings": 692,
+  "annotation_rows": 2765,
+  "source_groups": 677,
+  "metadata_sha256": "da3f978674311b6a7a86224a58ebab9e45d66c1d0b32ad3bd6c126cb4af76f5d",
+  "metadata_commit": "90d35b6191a5d8de05bca816ebc1a836e4a83a00",
+  "controller_partition_overlap": {
+    "train": [],
+    "validation": [],
+    "test": []
+  },
+  "excluded_from_controller_splits": [
+    {
+      "filename": "YL3SIlxdLGxI_340.000_350.000.wav",
+      "source_id": "L3SIlxdLGxI",
+      "sha256": "00c3e5b34fa3b461507d1f25e6a2fdf89bd42b5d16f00eb3b7ef790ace3c43ed"
+    }
+  ],
+  "published_2019_training_source_overlap": {
+    "weak": [
+      "AaeemnJDijQ"
+    ],
+    "unlabeled": [
+      "W7GdMZgJy64",
+      "WP8aI1IXNCQ",
+      "aBA1eEsIktM"
+    ]
+  },
+  "known_overlap_public_files": [
+    "AaeemnJDijQ_250_260.wav",
+    "W7GdMZgJy64_480_490.wav",
+    "WP8aI1IXNCQ_0_5.wav",
+    "aBA1eEsIktM_19_29.wav"
+  ],
+  "no_known_2019_overlap_count": 688,
+  "availability": [
+    {
+      "path": "/Users/weizz/UCLA/2026_Fall/M202/Project/Teamwork_Dec/ECE-M202A-Project/data/raw/dcase2019_public_eval",
+      "exists": false,
+      "wav_files": 0,
+      "archive_present": false,
+      "manifest_present": false
+    },
+    {
+      "path": "/Users/weizz/UCLA/2026_Fall/M202/Project/ECE-M202A-feasibility/data/raw/dcase2019_public_eval",
+      "exists": false,
+      "wav_files": 0,
+      "archive_present": false,
+      "manifest_present": false
+    },
+    {
+      "path": "/Users/weizz/UCLA/2026_Fall/M202/Project/ECE-M202A-Project/data/raw/dcase2019_public_eval",
+      "exists": false,
+      "wav_files": 0,
+      "archive_present": false,
+      "manifest_present": false
+    },
+    {
+      "path": "/Users/weizz/UCLA/2026_Fall/M202/Project/Audio_Data/dcase2019_public_eval",
+      "exists": false,
+      "wav_files": 0,
+      "archive_present": false,
+      "manifest_present": false
+    }
+  ],
+  "provenance_notes": [
+    "Frozen reference detectors were previously evaluated on this public corpus; it is reserved for frozen controller comparisons, not globally unseen project data.",
+    "Published 2019 source lists cannot establish complete exposure history of the 2023 checkpoint or synthetic source recordings.",
+    "The real development corpus historically informed compact-model and project design choices; controller source separation does not undo that exposure."
+  ],
+  "blockers": [
+    "No complete public WAV corpus/verified archive is present in the inspected project locations.",
+    "A separate public data adapter is required: current frozen runtime hard-codes the real validation audio root and annotation loader.",
+    "Archive MD5, extracted file SHA-256, audio-format/coverage integrity and annotation identity must be verified before replay.",
+    "Public controller results must include all 692 clips and a predeclared 688-clip no-known-2019-source-overlap sensitivity view; neither certifies unseen pretrained-model exposure."
+  ],
+  "future_public_protocol": {
+    "primary_population": "all 692 official recordings",
+    "sensitivity_population": "exclude four published-2019-training-overlap source clips",
+    "selection": "same frozen internal-test protocol checkpoints and thresholds, no public calibration",
+    "authorization": "readiness inspection only in this task; no download or public evaluation"
+  }
+}

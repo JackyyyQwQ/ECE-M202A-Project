@@ -1,0 +1,52 @@
+{
+  "network": [
+    61,
+    128,
+    128,
+    3
+  ],
+  "rounds": 2,
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "deadline_ms": 2000,
+  "pcm_budget_bytes": 9000,
+  "delay_coefficient": 0.005,
+  "communication_coefficient": 0.05,
+  "rho": 0.3499098716997137,
+  "loss": "mean over states of mean legal non-base actions SmoothL1(beta=0.1) of (Q_a-Q_base)-(G_a-G_base), plus 0.02*KL(anchor softmax || current softmax), temperature=0.05, legal actions only",
+  "regularization_weight": 0.02,
+  "temperature": 0.05,
+  "huber_beta": 0.1,
+  "optimizer": "Adam",
+  "lr": 1e-05,
+  "batch_size": 256,
+  "weight_decay": 0.0,
+  "gradient_clip_norm": 1.0,
+  "pilot_epochs": 4,
+  "full_epochs": 12,
+  "patience": 4,
+  "state_sampling": "current-policy path: every fifth frame, every policy WAIT or REFINE, first/last; branches: one forced WAIT at middle eligible frame and REFINE at 25th/75th eligible positions; branch states first/last and every tenth frame",
+  "round2_retention": "every fourth Round-1 sampled history per recording; reconstruct exact original prefix, regenerate ALL legal complete outcomes under current Round-2 frozen continuation; 25% retained/75% fresh mini-batch sampling when both exist",
+  "reuse": "Round 1 V3/V2-derived outcomes only after exact state/mask/prefix and complete original full-policy suffix action/time/event/count verification; no V1-continuation lookup in Round 2",
+  "deployment": "one current network, original legal masked argmax, REPORT-WAIT-REFINE tie order; no margin, blend, gate or sampling",
+  "selection": "all 137 validation recordings each epoch; feasible mean<=850,p95<=1400; maximize timely F1 then lower mean delay then fewer PCM bytes then earlier epoch; unconstrained in parallel; epoch0 fallback saved separately from best updated epoch",
+  "pilot_expansion": "all three finite/legal; family mean validation F1 >= original minus 0.005; each seed >= original minus 0.01; each mean<=900,p95<=1450; each diagnostic-training F1 >= original minus 0.01; best updated feasible checkpoint if any else unconstrained",
+  "round2_if_round1_not_expanded": "still run bounded 96-recording refresh using best updated pilots unless any seed loses >0.02 validation F1 or exceeds mean1000/p951600; Round2 full expansion requires the same screen",
+  "convincing": "all three selected updated controllers meet 850/1400; seed-mean timely gain >=0.001; at least two seeds nonnegative vs original; paired source-group 95% lower bound >0; report traffic cost explicitly",
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 2026,
+    "unit": "source-video group"
+  },
+  "held_out": "no internal-test/public audio, cache shards, outcomes or fitting",
+  "seed": 2026,
+  "pilot": false,
+  "training_recordings": 639,
+  "states": 55084,
+  "initial_checkpoint": "output/controller_v1_3/round1/full/2026/best_constrained.pt",
+  "initial_sha256": "d8f0624ae62f6079e4a318aae37bbf342844a6dd59ba6d015f18ee4e67c4929f",
+  "targets": "output/controller_v1_3/targets/round2/2026"
+}

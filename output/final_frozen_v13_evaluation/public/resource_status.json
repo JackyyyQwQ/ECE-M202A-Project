@@ -1,0 +1,10 @@
+{
+  "status": "blocked",
+  "missing": [
+    "/Users/weizz/UCLA/2026_Fall/M202/Project/Teamwork_Dec/ECE-M202A-Project/data/raw/dcase2019_public_eval/DESED_public_eval.tar.gz",
+    "/Users/weizz/UCLA/2026_Fall/M202/Project/Teamwork_Dec/ECE-M202A-Project/data/raw/dcase2019_public_eval/manifest.json",
+    "/Users/weizz/UCLA/2026_Fall/M202/Project/Teamwork_Dec/ECE-M202A-Project/data/raw/dcase2019_public_eval/public.tsv"
+  ],
+  "reason": "Required official resources absent. See the separately saved downloader log.",
+  "public_audio_evaluated": false
+}
