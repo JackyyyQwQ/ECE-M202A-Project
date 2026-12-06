@@ -1,0 +1,26 @@
+usage: run.py [-h] (--port PORT | --wav WAV)
+              [--policy {REPORT,Fixed-WAIT,Guarded-no-PCM,Uncertainty-REFINE,V1-2000,V1.3,V6-3,forced-REFINE}]
+              [--disable-refine] [--seed {2026,2027,2028}]
+              [--force-frame FORCE_FRAME] --trace TRACE [--wire-log WIRE_LOG]
+              [--clip CLIP] [--timeout TIMEOUT]
+              [--expected-batches EXPECTED_BATCHES]
+
+Live Nano USB or prerecorded WAV packet replay using frozen controllers.
+
+options:
+  -h, --help            show this help message and exit
+  --port PORT
+  --wav WAV
+  --policy {REPORT,Fixed-WAIT,Guarded-no-PCM,Uncertainty-REFINE,V1-2000,V1.3,V6-3,forced-REFINE}
+  --disable-refine      mask REFINE, retaining the same frozen controller
+  --seed {2026,2027,2028}
+  --force-frame FORCE_FRAME
+                        first legal frame at or after this index, diagnostic
+                        only
+  --trace TRACE
+  --wire-log WIRE_LOG
+  --clip CLIP           annotation filename for subsequent scoring
+  --timeout TIMEOUT
+  --expected-batches EXPECTED_BATCHES
+                        fixture audit after completion only; never an
+                        inference input

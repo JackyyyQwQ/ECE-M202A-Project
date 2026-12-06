@@ -1,0 +1,37 @@
+/Users/weizz/UCLA/2026_Fall/M202/Project/Teamwork_Dec/ECE-M202A-Project/.conda/lib/python3.11/site-packages/tensorflow/lite/python/interpreter.py:451: UserWarning:     Warning: Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+short-REPORT-2026 PASS {'REPORT': 25} 0
+short-forced-REFINE-2026 PASS {'REFINE': 1, 'REPORT': 24} 8536
+short-Fixed-WAIT-2026 PASS {'LOOKAHEAD': 4, 'REPORT': 21} 0
+short-V1-2000-2026 PASS {'REPORT': 24, 'LOOKAHEAD': 1} 0
+short-V1-2000-2026-refine-off PASS {'REPORT': 24, 'LOOKAHEAD': 1} 0
+short-Guarded-no-PCM-2026 PASS {'REPORT': 23, 'LOOKAHEAD': 2} 0
+short-Uncertainty-REFINE-2026 PASS {'REPORT': 23, 'LOOKAHEAD': 1, 'REFINE': 1} 8555
+short-V1.3-2026 PASS {'LOOKAHEAD': 2, 'REPORT': 23} 0
+short-V1.3-2026-refine-off PASS {'LOOKAHEAD': 2, 'REPORT': 23} 0
+short-V1.3-2027 PASS {'LOOKAHEAD': 2, 'REPORT': 23} 0
+short-V1.3-2027-refine-off PASS {'LOOKAHEAD': 2, 'REPORT': 23} 0
+short-V1.3-2028 PASS {'LOOKAHEAD': 2, 'REPORT': 23} 0
+short-V1.3-2028-refine-off PASS {'LOOKAHEAD': 2, 'REPORT': 23} 0
+short-V6-3-2026 PASS {'REPORT': 24, 'LOOKAHEAD': 1} 0
+short-V6-3-2027 PASS {'REPORT': 24, 'LOOKAHEAD': 1} 0
+short-V6-3-2028 PASS {'REPORT': 24, 'LOOKAHEAD': 1} 0
+long-REPORT-2026 PASS {'REPORT': 100} 0
+long-forced-REFINE-2026 PASS {'REFINE': 1, 'REPORT': 99} 8536
+long-Fixed-WAIT-2026 PASS {'LOOKAHEAD': 19, 'REPORT': 81} 0
+long-V1-2000-2026 PASS {'REPORT': 93, 'LOOKAHEAD': 7} 0
+long-V1-2000-2026-refine-off PASS {'REPORT': 93, 'LOOKAHEAD': 7} 0
+long-Guarded-no-PCM-2026 PASS {'REPORT': 92, 'LOOKAHEAD': 8} 0
+long-Uncertainty-REFINE-2026 PASS {'REPORT': 98, 'LOOKAHEAD': 1, 'REFINE': 1} 8555
+long-V1.3-2026 PASS {'LOOKAHEAD': 15, 'REPORT': 85} 0
+long-V1.3-2026-refine-off PASS {'LOOKAHEAD': 15, 'REPORT': 85} 0
+long-V1.3-2027 PASS {'LOOKAHEAD': 15, 'REPORT': 85} 0
+long-V1.3-2027-refine-off PASS {'LOOKAHEAD': 15, 'REPORT': 85} 0
+long-V1.3-2028 PASS {'LOOKAHEAD': 15, 'REPORT': 85} 0
+long-V1.3-2028-refine-off PASS {'LOOKAHEAD': 15, 'REPORT': 85} 0
+long-V6-3-2026 PASS {'REPORT': 93, 'LOOKAHEAD': 7} 0
+long-V6-3-2027 PASS {'REPORT': 93, 'LOOKAHEAD': 7} 0
+long-V6-3-2028 PASS {'REPORT': 93, 'LOOKAHEAD': 7} 0

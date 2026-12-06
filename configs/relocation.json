@@ -1,0 +1,1449 @@
+{
+  "previous_main_revision": "4db796562bd3a4f59182f4863d3eacd2ddeefd6d",
+  "retained": {
+    "data/__init__.py": {
+      "path": "data/__init__.py",
+      "sha256": "bb2dc3b47ae94630f332567cb507637ca1cf8ed9561b9dd3b7955ff038938ee8",
+      "bytes": 68,
+      "reason": "package initializer; package initializer"
+    },
+    "data/audio_dataset.py": {
+      "path": "data/audio_dataset.py",
+      "sha256": "841109a6477addb02c6f38bd5d86ead2778bf943ae7f6322edf2055c650af886",
+      "bytes": 4208,
+      "reason": "imported by tests/test_baseline.py"
+    },
+    "data/sequence_dataset.py": {
+      "path": "data/sequence_dataset.py",
+      "sha256": "776c9f0dca9af4c9f7d1362d58ff2ef40a2526037b371ce5cb9edabef04b45b0",
+      "bytes": 3737,
+      "reason": "imported by tests/test_baseline.py"
+    },
+    "final_evaluation/__init__.py": {
+      "path": "scripts/evaluation/shared/__init__.py",
+      "sha256": "36dbf10f373e57f2167771db59125fcfc8ddbbd0f9f2e10a87c7e07e6b3933e6",
+      "bytes": 145,
+      "reason": "imported by learned_controller_v1_3/common.py; immutable final evaluation seal; package initializer; package initializer; package initializer; package initializer; package initializer"
+    },
+    "final_evaluation/analyze.py": {
+      "path": "scripts/evaluation/shared/analyze.py",
+      "sha256": "7c387a8568dc62025c71ad4bf53c9f0311bc7501197db38dab38643c0f0606c6",
+      "bytes": 9352,
+      "reason": "imported by public_controller_evaluation/run.py"
+    },
+    "final_evaluation/core.py": {
+      "path": "scripts/evaluation/shared/core.py",
+      "sha256": "dc24b916521ee8db5f32390e38b5fe685d045df46344bd9c94ec93ffb5e0b84b",
+      "bytes": 10376,
+      "reason": "imported by learned_controller_v1_3/common.py; immutable final evaluation seal"
+    },
+    "final_evaluation/protocol.py": {
+      "path": "scripts/evaluation/shared/protocol.py",
+      "sha256": "ad38410c5d9d3aa3a7cd5d03ec60abeb60317d7787a1a0d88e854a513e18fdad",
+      "bytes": 13151,
+      "reason": "imported by public_controller_evaluation/run.py; immutable final evaluation seal"
+    },
+    "final_evaluation/run.py": {
+      "path": "scripts/evaluation/shared/run.py",
+      "sha256": "0416596ff719eed9b02f4a11c03bef255e097669fa8c437ab2bc69ac5e213636",
+      "bytes": 1753,
+      "reason": "immutable final evaluation seal"
+    },
+    "frozen_v13_evaluation/__init__.py": {
+      "path": "scripts/evaluation/final/__init__.py",
+      "sha256": "9248d6d9fffd76a5fdaf5e8b55c632562dc1089c4e542f98af7bfb5c15e98743",
+      "bytes": 164,
+      "reason": "imported by frozen_v13_evaluation/core.py; immutable final evaluation seal; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer"
+    },
+    "frozen_v13_evaluation/analyze.py": {
+      "path": "scripts/evaluation/final/analyze.py",
+      "sha256": "0e4246eb332cc0d3ce1c896f3935c49c45b47b0a2759baff8f8814aed9eb848c",
+      "bytes": 6525,
+      "reason": "imported by frozen_v13_evaluation/run.py; immutable final evaluation seal"
+    },
+    "frozen_v13_evaluation/audit.py": {
+      "path": "scripts/evaluation/final/audit.py",
+      "sha256": "fcf5eae48d78e86627035427be2af0714d0d81b6b0acc5d665a2fdff8f8378c1",
+      "bytes": 5837,
+      "reason": "imported by frozen_v13_evaluation/run.py; immutable final evaluation seal"
+    },
+    "frozen_v13_evaluation/core.py": {
+      "path": "scripts/evaluation/final/core.py",
+      "sha256": "03dd637394bd133e8f5f8fded3268670ecd7cb576ac0165f04d0383db30180ab",
+      "bytes": 8292,
+      "reason": "imported by frozen_v13_evaluation/run.py; immutable final evaluation seal"
+    },
+    "frozen_v13_evaluation/protocol.py": {
+      "path": "scripts/evaluation/final/protocol.py",
+      "sha256": "ca7507601d81472a3d4251074558c2e385dfa15fb2cc6f38c64d77a4aff5940a",
+      "bytes": 10127,
+      "reason": "imported by frozen_v13_evaluation/run.py; immutable final evaluation seal"
+    },
+    "frozen_v13_evaluation/report.py": {
+      "path": "scripts/evaluation/final/report.py",
+      "sha256": "819f5878d12b8c2aa3d39ee335da84e9ad71b6ce25f04e09e223e9a57111553e",
+      "bytes": 16554,
+      "reason": "imported by frozen_v13_evaluation/run.py; immutable final evaluation seal"
+    },
+    "frozen_v13_evaluation/run.py": {
+      "path": "scripts/evaluation/final/run.py",
+      "sha256": "6fe6b10ab8b19d0be2aabf7e6e53853ec67d45ebca778bdd3e03d2285aed2426",
+      "bytes": 5980,
+      "reason": "entrypoint; immutable final evaluation seal"
+    },
+    "frozen_v13_evaluation/tests.py": {
+      "path": "scripts/evaluation/final/tests.py",
+      "sha256": "9ae63d5fca774d48d1f89eab44d772ca8228da3d4b49075639e7de2fec8dc4d2",
+      "bytes": 1591,
+      "reason": "immutable final evaluation seal"
+    },
+    "learned_controller_v1/__init__.py": {
+      "path": "receiver/controllers/v1/__init__.py",
+      "sha256": "4e8848b0eb670464b0ff671c3ca2e56e0389b7f663091e61b46cfe65bff567f9",
+      "bytes": 310,
+      "reason": "imported by learned_controller_v1_3/common.py; immutable final evaluation seal; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer"
+    },
+    "learned_controller_v1/core.py": {
+      "path": "receiver/controllers/v1/core.py",
+      "sha256": "5a2e7e8d2a66259b30a09f0ddcb025527fee849d4be4b375e56b2bbd185d7c81",
+      "bytes": 10989,
+      "reason": "imported by learned_controller_v1_3/common.py; immutable final evaluation seal"
+    },
+    "learned_controller_v1/data.py": {
+      "path": "receiver/controllers/v1/data.py",
+      "sha256": "8ad1d93c6059af6e5559f49e413db97502b8752014e4f1ff5a0a425477dd5117",
+      "bytes": 8627,
+      "reason": "imported by learned_controller_v1_3/common.py; immutable final evaluation seal"
+    },
+    "learned_controller_v1/evaluate.py": {
+      "path": "receiver/controllers/v1/evaluate.py",
+      "sha256": "5b5bef47ed1ca9af7c6da3a9c70b41c12d55a172c2b8bbd9dbdee6b903a5d1f3",
+      "bytes": 5344,
+      "reason": "imported by learned_controller_v1_3/common.py; immutable final evaluation seal"
+    },
+    "learned_controller_v1/experience.py": {
+      "path": "receiver/controllers/v1/experience.py",
+      "sha256": "83aad1400a9b6a966e5189fc5ca8a0bf8ea8e4afc9447fe5065bb558a52d40f3",
+      "bytes": 8138,
+      "reason": "immutable final evaluation seal"
+    },
+    "learned_controller_v1/run.py": {
+      "path": "receiver/controllers/v1/run.py",
+      "sha256": "760bbeb1e331494a13706cba0ece2489184c46a60c18489219442b43530b26c9",
+      "bytes": 5053,
+      "reason": "immutable final evaluation seal"
+    },
+    "learned_controller_v1/tests.py": {
+      "path": "receiver/controllers/v1/tests.py",
+      "sha256": "ad4c93cdd195ebaef410c30879cd00daa604b36d60d60be5a7da8f5e298caad3",
+      "bytes": 5889,
+      "reason": "immutable final evaluation seal"
+    },
+    "learned_controller_v1/train.py": {
+      "path": "receiver/controllers/v1/train.py",
+      "sha256": "2485fc036fbe29338b49102717970ae5f6cbd06751e13832f1e8114b08e6db28",
+      "bytes": 5901,
+      "reason": "entrypoint; immutable final evaluation seal"
+    },
+    "learned_controller_v1_3/__init__.py": {
+      "path": "receiver/controllers/v1_3/__init__.py",
+      "sha256": "fe79c51615adc486ec9d04d36c2ff55cbc7a54277bdb4cb61798591a0b771892",
+      "bytes": 82,
+      "reason": "immutable final evaluation seal; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer"
+    },
+    "learned_controller_v1_3/analyze.py": {
+      "path": "receiver/controllers/v1_3/analyze.py",
+      "sha256": "57335e65d3cda973775541cf567bb80a8ae29855d61fe09861e77f5c50dc201a",
+      "bytes": 6323,
+      "reason": "immutable final evaluation seal"
+    },
+    "learned_controller_v1_3/audit.py": {
+      "path": "receiver/controllers/v1_3/audit.py",
+      "sha256": "764eda78d8e58c2ac1bb881b2d86d2ae8a6307ee2e5e0e83bfdc9ea43bc0336f",
+      "bytes": 4587,
+      "reason": "immutable final evaluation seal"
+    },
+    "learned_controller_v1_3/check_refresh.py": {
+      "path": "receiver/controllers/v1_3/check_refresh.py",
+      "sha256": "79ad1f5130e6be0ff380256b254baf748c4c5e459bfc0284e4742530d65b6781",
+      "bytes": 2575,
+      "reason": "immutable final evaluation seal"
+    },
+    "learned_controller_v1_3/checks.py": {
+      "path": "receiver/controllers/v1_3/checks.py",
+      "sha256": "4c081a3dc2734a3764958b626e88c9f8ab8c84c13bcedfca6ba263944defe4f5",
+      "bytes": 3837,
+      "reason": "immutable final evaluation seal"
+    },
+    "learned_controller_v1_3/common.py": {
+      "path": "receiver/controllers/v1_3/common.py",
+      "sha256": "4f459c3669e5c34c4358e3209475c2b0d59a12a91d598bf9b80a8614af5c4965",
+      "bytes": 8240,
+      "reason": "imported by learned_controller_v1_3/generate.py; immutable final evaluation seal"
+    },
+    "learned_controller_v1_3/evaluate.py": {
+      "path": "receiver/controllers/v1_3/evaluate.py",
+      "sha256": "aea7f60d731f46769501412c3b5d651d43c7155f428cc2eb6d3628cb849a1a8d",
+      "bytes": 6117,
+      "reason": "immutable final evaluation seal"
+    },
+    "learned_controller_v1_3/generate.py": {
+      "path": "receiver/controllers/v1_3/generate.py",
+      "sha256": "ff6486ea11269b2547e815c6341438f74d5c1cb44587071e5956411907170a70",
+      "bytes": 8432,
+      "reason": "entrypoint; immutable final evaluation seal"
+    },
+    "learned_controller_v1_3/plots.py": {
+      "path": "receiver/controllers/v1_3/plots.py",
+      "sha256": "6433f6c69dae4e11fc6f92ba979b65ee06b4e9da50591a8203f8c2d01d2b595e",
+      "bytes": 4061,
+      "reason": "immutable final evaluation seal"
+    },
+    "learned_controller_v1_3/report.py": {
+      "path": "receiver/controllers/v1_3/report.py",
+      "sha256": "a81020d75c99b82946f292f6fd462d3373ec4178a4bb82f84090cdd8447f8295",
+      "bytes": 29209,
+      "reason": "immutable final evaluation seal"
+    },
+    "learned_controller_v1_3/run.py": {
+      "path": "receiver/controllers/v1_3/run.py",
+      "sha256": "c4743ef9552cf89ed3886547530045c4524176a4aaf9d6a6aac093c49628a1d1",
+      "bytes": 3647,
+      "reason": "immutable final evaluation seal"
+    },
+    "learned_controller_v1_3/train.py": {
+      "path": "receiver/controllers/v1_3/train.py",
+      "sha256": "d7e274858a57996a7990d446f7e30d2dedf2cf99327e14460be323f7e36b9647",
+      "bytes": 6696,
+      "reason": "entrypoint; immutable final evaluation seal"
+    },
+    "learned_controller_v2/__init__.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v2/__init__.py",
+      "sha256": "0fcfb650db404abede21dfade8b60e36a50162047ec533396e9366711e808a7f",
+      "bytes": 122,
+      "reason": "imported by learned_controller_v2/config.py; immutable final evaluation seal; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer"
+    },
+    "learned_controller_v2/checks.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v2/checks.py",
+      "sha256": "92b2b4a64c70b96ed551c4e252c11203b67d9dccabbfa103c4db5e5c93807fd9",
+      "bytes": 5957,
+      "reason": "imported by learned_controller_v5/evaluate.py; immutable final evaluation seal"
+    },
+    "learned_controller_v2/config.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v2/config.py",
+      "sha256": "212518ab23b456b7c5ec0059e8772bb421c4bf498f9153c15ed9242979642e12",
+      "bytes": 3721,
+      "reason": "imported by learned_controller_v1_3/common.py; immutable final evaluation seal"
+    },
+    "learned_controller_v2/diagnostics.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v2/diagnostics.py",
+      "sha256": "432c2a8e44f4a8c225940a9f6c05782886ab75c361ed39c6918f794882328077",
+      "bytes": 3178,
+      "reason": "immutable final evaluation seal"
+    },
+    "learned_controller_v2/policy.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v2/policy.py",
+      "sha256": "0ca03c91f980e25a516e335a58854110c21b904e5d4a3f34f3d9a3b9e104dd22",
+      "bytes": 2103,
+      "reason": "imported by final_evaluation/core.py; immutable final evaluation seal"
+    },
+    "learned_controller_v2/run.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v2/run.py",
+      "sha256": "80f5649b953c7f00e9355ddbcb09cf562cd6dbab1528652f00b779abf3817ba7",
+      "bytes": 11569,
+      "reason": "immutable final evaluation seal"
+    },
+    "learned_controller_v2/tables.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v2/tables.py",
+      "sha256": "22e76392204a818df4217fecdfeb7835e8c1f764303a5b4d4fbf0289118f4de7",
+      "bytes": 9203,
+      "reason": "imported by learned_controller_v5/evaluate.py; immutable final evaluation seal"
+    },
+    "learned_controller_v2/training.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v2/training.py",
+      "sha256": "aec987b4859e52fb3559bcb24a5c61dfc8c6d33c5920bc5fe2d7814ea0723c5f",
+      "bytes": 9631,
+      "reason": "imported by learned_controller_v2/checks.py; immutable final evaluation seal"
+    },
+    "learned_controller_v3/__init__.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v3/__init__.py",
+      "sha256": "caa3b5b1cd01743405a8915419f4fddfe7914ea4f9709b5196616fbad222412b",
+      "bytes": 113,
+      "reason": "imported by learned_controller_v3/core.py; package initializer; package initializer"
+    },
+    "learned_controller_v3/core.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v3/core.py",
+      "sha256": "c160c1d97940a68d84a351a196d31ee9999f8ffa26fe89bf8a22271bb397779e",
+      "bytes": 6217,
+      "reason": "imported by learned_controller_v5/common.py"
+    },
+    "learned_controller_v4/__init__.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v4/__init__.py",
+      "sha256": "07b93986eba7c3bbd034482cf8628c3b23c9736e2b11777a07cc918cca3a5534",
+      "bytes": 117,
+      "reason": "imported by learned_controller_v4/common.py; package initializer; package initializer"
+    },
+    "learned_controller_v4/common.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v4/common.py",
+      "sha256": "7715a42cf802d9e8e4b92009675817a091e1bfa450825fae813ac39f9a185b9d",
+      "bytes": 3746,
+      "reason": "imported by learned_controller_v5/common.py"
+    },
+    "learned_controller_v5/__init__.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v5/__init__.py",
+      "sha256": "8a584ab70a10069f94351dcc9e5bdcde0ce9cde0b4208f5ad7d3c4786cc5136d",
+      "bytes": 39,
+      "reason": "imported by learned_controller_v5/common.py; immutable final evaluation seal; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer"
+    },
+    "learned_controller_v5/checks.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v5/checks.py",
+      "sha256": "27d525e5b73e916e3baa86757103956f3b6a5c18440e1114e16b8e68f81bf616",
+      "bytes": 2888,
+      "reason": "immutable final evaluation seal"
+    },
+    "learned_controller_v5/common.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v5/common.py",
+      "sha256": "dfc00d35e38ad5e47123f2e31c682aed0db28f3a4ef2e9500c7f3d2a047f9a48",
+      "bytes": 5368,
+      "reason": "imported by final_evaluation/core.py; immutable final evaluation seal"
+    },
+    "learned_controller_v5/data.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v5/data.py",
+      "sha256": "c5aa37ac2e99fc4c70f43bb078163ca56797a32c567421297a6cf7eaa62ddfc8",
+      "bytes": 5559,
+      "reason": "imported by learned_controller_v6/common.py; immutable final evaluation seal"
+    },
+    "learned_controller_v5/diagnostic.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v5/diagnostic.py",
+      "sha256": "4b1f1cfa322576ead4aae726256221c2df26733e2ecccdb9e1064b3be2a5c3c0",
+      "bytes": 3455,
+      "reason": "immutable final evaluation seal"
+    },
+    "learned_controller_v5/evaluate.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v5/evaluate.py",
+      "sha256": "963fba29ebbcec9ef395af2a1902c23a9e56b84c2b74d611bd19fdf1b60d17d8",
+      "bytes": 4869,
+      "reason": "imported by learned_controller_v6/common.py; immutable final evaluation seal"
+    },
+    "learned_controller_v5/run.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v5/run.py",
+      "sha256": "5a0e920ab6f0fdb5739be88b4cf21aaa980c1689d2ead70a7398f9a6183ac53a",
+      "bytes": 3987,
+      "reason": "immutable final evaluation seal"
+    },
+    "learned_controller_v5/train.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v5/train.py",
+      "sha256": "037023aed1d6b30afbab3c8b39c6e9adc67576446a6330a47f95b3e4b777a244",
+      "bytes": 5541,
+      "reason": "immutable final evaluation seal"
+    },
+    "learned_controller_v6/__init__.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v6/__init__.py",
+      "sha256": "8a584ab70a10069f94351dcc9e5bdcde0ce9cde0b4208f5ad7d3c4786cc5136d",
+      "bytes": 39,
+      "reason": "imported by learned_controller_v6/common.py; immutable final evaluation seal; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer"
+    },
+    "learned_controller_v6/checks.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v6/checks.py",
+      "sha256": "7859db32f0b468b003fa3bb5f485ebca254338dd8823328b782163175b21a80b",
+      "bytes": 3110,
+      "reason": "immutable final evaluation seal"
+    },
+    "learned_controller_v6/common.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v6/common.py",
+      "sha256": "7b8e8d2cb068457585973f05193232fc69144a569ba1fe70e2fdad92852fb258",
+      "bytes": 4305,
+      "reason": "imported by learned_controller_v6/train.py; immutable final evaluation seal"
+    },
+    "learned_controller_v6/data.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v6/data.py",
+      "sha256": "00249f29d8a186198a80cb00c028dbae897d7a3dd86111dec10e7d6eef3b9347",
+      "bytes": 4898,
+      "reason": "imported by learned_controller_v6/train.py; immutable final evaluation seal"
+    },
+    "learned_controller_v6/evaluate.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v6/evaluate.py",
+      "sha256": "0d344a171737081bd6350f3a0376c00973cf1c0ed65642ae39a128aac458e584",
+      "bytes": 3268,
+      "reason": "immutable final evaluation seal"
+    },
+    "learned_controller_v6/features.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v6/features.py",
+      "sha256": "dfd56a7763f8e0a3480c8bd5605dcce12081da2e1995bf770014294187c52d3d",
+      "bytes": 3006,
+      "reason": "imported by final_evaluation/core.py; immutable final evaluation seal"
+    },
+    "learned_controller_v6/metrics.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v6/metrics.py",
+      "sha256": "015c9ebe0d97849bb7b2111dc4b94b11a6e79ec333864a7e49e36d71c2717f1e",
+      "bytes": 3843,
+      "reason": "imported by learned_controller_v6/train.py; immutable final evaluation seal"
+    },
+    "learned_controller_v6/run.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v6/run.py",
+      "sha256": "566939d98e6499be294afce5881864cce1c51e3889ef1d5f9cb8b9f6d3255578",
+      "bytes": 5251,
+      "reason": "immutable final evaluation seal"
+    },
+    "learned_controller_v6/train.py": {
+      "path": "receiver/controllers/_compat/learned_controller_v6/train.py",
+      "sha256": "f446fc51aa8a1ad62cd85226fefa5a142548cf814c1bbc0a2cd167988847d4d4",
+      "bytes": 3279,
+      "reason": "imported by final_evaluation/core.py; immutable final evaluation seal"
+    },
+    "models/__init__.py": {
+      "path": "models/__init__.py",
+      "sha256": "81b59651f166f92cfee8b04a50a52f3901c6c3a5047545147ad368787361332c",
+      "bytes": 250,
+      "reason": "imported by tests/test_baseline.py; package initializer; package initializer"
+    },
+    "models/activity.py": {
+      "path": "models/activity.py",
+      "sha256": "946ba647bf44416a1c09cfb19fb5cbf613570503a4211175ddadbfc84cdadd84",
+      "bytes": 3303,
+      "reason": "imported by models/__init__.py"
+    },
+    "physical_results/__init__.py": {
+      "path": "scripts/evaluation/physical/__init__.py",
+      "sha256": "e72fca48cd1f1a068b96f9d427898b3dd99f6eec330d55318bcff261a9aa4f83",
+      "bytes": 86,
+      "reason": "final training/test/audit entrypoint"
+    },
+    "physical_results/audit.py": {
+      "path": "scripts/evaluation/physical/audit.py",
+      "sha256": "6a1d8e38036359a8d30a9daf814b68b557b338a12f74c34a163b66ec32cc6a7c",
+      "bytes": 13710,
+      "reason": "final training/test/audit entrypoint"
+    },
+    "physical_results/summarize.py": {
+      "path": "scripts/evaluation/physical/summarize.py",
+      "sha256": "cc67aa7f3297415e50ea2b1c6f76a791aa04fbd93270cc9736eadf6679fbd4b8",
+      "bytes": 6825,
+      "reason": "final training/test/audit entrypoint"
+    },
+    "public_controller_evaluation/__init__.py": {
+      "path": "scripts/evaluation/public/__init__.py",
+      "sha256": "cbd2acfbdb6e9323ac9ae86ca8658ec122e52b39edd5faf98d0c1d9a5ae4294f",
+      "bytes": 137,
+      "reason": "imported by frozen_v13_evaluation/run.py; immutable final evaluation seal; package initializer; package initializer; package initializer; package initializer; package initializer"
+    },
+    "public_controller_evaluation/audit.py": {
+      "path": "scripts/evaluation/public/audit.py",
+      "sha256": "3b8568b407c77a896c071cc262b0c0a9163e4fbaeaeaca2ddeb1c72f0d9a0374",
+      "bytes": 3834,
+      "reason": "imported by public_controller_evaluation/run.py; immutable final evaluation seal"
+    },
+    "public_controller_evaluation/report.py": {
+      "path": "scripts/evaluation/public/report.py",
+      "sha256": "c2ec62c49eaa2a904644045bf7e69affc2835ba2ddc80c92fb38b64a9a10db9e",
+      "bytes": 14344,
+      "reason": "imported by public_controller_evaluation/run.py; immutable final evaluation seal"
+    },
+    "public_controller_evaluation/run.py": {
+      "path": "scripts/evaluation/public/run.py",
+      "sha256": "f2f5985d20e5b2ff0faef52236906a2fa9e5abfbbb11527eb99e0bfc347fee4a",
+      "bytes": 10950,
+      "reason": "imported by frozen_v13_evaluation/run.py; immutable final evaluation seal"
+    },
+    "public_controller_evaluation/tests.py": {
+      "path": "scripts/evaluation/public/tests.py",
+      "sha256": "fa99a4eb192292c4de1d9fc97eed8aca8b497f13296bef93cc37322bcd9d3376",
+      "bytes": 1013,
+      "reason": "immutable final evaluation seal"
+    },
+    "receiver/controller.py": {
+      "path": "receiver/controller.py",
+      "sha256": "d578da52b4b405aa761e225a649c550d56f6a44d1a15c9c8dc5e44c543c5642c",
+      "bytes": 894,
+      "reason": "imported by receiver/replay_controller_eval.py"
+    },
+    "receiver/pcm_usb_probe.py": {
+      "path": "receiver/pcm_usb_probe.py",
+      "sha256": "00cde6c28d1d1084db0e21d9906019e661f59ff75dae469f9e81b5896023a2cb",
+      "bytes": 8763,
+      "reason": "imported by receiver/replay_controller_eval.py"
+    },
+    "receiver/replay_controller_eval.py": {
+      "path": "receiver/replay_controller_eval.py",
+      "sha256": "5a71f8c025cc3b740e26b7ee7b911a3645cfc483689634ebb4ad1aecdf0ccf49",
+      "bytes": 22760,
+      "reason": "imported by learned_controller_v1/evaluate.py; immutable final evaluation seal"
+    },
+    "receiver/score_usb_traces.py": {
+      "path": "receiver/score_usb_traces.py",
+      "sha256": "7ce51763660493567e7a7867e85d33edb8567db3772a44678eb01a0490923438",
+      "bytes": 5060,
+      "reason": "imported by learned_controller_v1/evaluate.py; immutable final evaluation seal"
+    },
+    "receiver/usb_detect.py": {
+      "path": "receiver/usb_detect.py",
+      "sha256": "9775d6b5a6271d522c554d3f8bb7cd1cb90a36abd0922693455ea5f13f321340",
+      "bytes": 13714,
+      "reason": "imported by receiver/replay_controller_eval.py; immutable final evaluation seal"
+    },
+    "scripts/controller_deadline_sweep.py": {
+      "path": "scripts/training/controller_deadline_sweep.py",
+      "sha256": "b1f0b3821d52d90ff0389c5865f96fb5cb47cfcc17349ea50d95f97a17d2c94d",
+      "bytes": 15494,
+      "reason": "final training/test/audit entrypoint"
+    },
+    "scripts/distill_cnn.py": {
+      "path": "scripts/distill_cnn.py",
+      "sha256": "3335c680ca61ce16e55cc1e0cf94ca93e270d9be2b1170adf5224a1822b1239f",
+      "bytes": 20454,
+      "reason": "imported by receiver/replay_controller_eval.py; immutable final evaluation seal"
+    },
+    "scripts/fetch_public_eval.py": {
+      "path": "scripts/fetch_public_eval.py",
+      "sha256": "07428331e3004a0ab21e0963249cad1bc67302d5fae1f5d1c525a4860b40e245",
+      "bytes": 3673,
+      "reason": "imported by public_controller_evaluation/run.py; immutable final evaluation seal"
+    },
+    "scripts/lookahead_sweep.py": {
+      "path": "scripts/lookahead_sweep.py",
+      "sha256": "0f691342f8ffbf11361f4a6ec06751404da53beca1d8e12c1211846033077ed9",
+      "bytes": 14124,
+      "reason": "imported by scripts/distill_cnn.py"
+    },
+    "scripts/pretrained_sed.py": {
+      "path": "scripts/pretrained_sed.py",
+      "sha256": "44e172f56e7197229552c4203d6a8768cab7c88b4643219fd1672ede0aa2f551",
+      "bytes": 10605,
+      "reason": "imported by scripts/scoring.py; immutable final evaluation seal"
+    },
+    "scripts/scoring.py": {
+      "path": "scripts/scoring.py",
+      "sha256": "e9d402ce210d31b3783aa16ffb077538a34d5b325e37e05ff638338bf37956e0",
+      "bytes": 1664,
+      "reason": "imported by tests/test_scoring.py"
+    },
+    "streaming_integration/__init__.py": {
+      "path": "receiver/streaming/__init__.py",
+      "sha256": "be6d7c0ef1e55027506598a40f00d12f9b3dd4d45b143e8fa14d162f6f425446",
+      "bytes": 82,
+      "reason": "imported by streaming_integration/policies.py; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer; package initializer"
+    },
+    "streaming_integration/dependency_provenance.py": {
+      "path": "scripts/firmware/dependency_provenance.py",
+      "sha256": "b442c0804ffc1e524262d84b14cddf3b724eac1863d2c45b4bb8d6580cd6f5af",
+      "bytes": 10504,
+      "reason": "imported by streaming_integration/test_provenance.py"
+    },
+    "streaming_integration/engine.py": {
+      "path": "receiver/streaming/engine.py",
+      "sha256": "fc5bb1e32c68f4a69ca0a05d3a53b1c11eb73161c1f80e81249ea7e6eeae8cef",
+      "bytes": 16893,
+      "reason": "imported by streaming_integration/test_frozen.py"
+    },
+    "streaming_integration/fixture_smoke.py": {
+      "path": "scripts/deployment/fixture_smoke.py",
+      "sha256": "93131eec639f862ddcff772aa5e8e4f61ace299467850d241ba4b284214b5625",
+      "bytes": 6110,
+      "reason": "entrypoint"
+    },
+    "streaming_integration/inspect_trace.py": {
+      "path": "scripts/deployment/inspect_trace.py",
+      "sha256": "2d2e1fb02fe4ebc4125fbd2fbda4092747528e62bcca08cfb90881eb625bead3",
+      "bytes": 2127,
+      "reason": "final training/test/audit entrypoint"
+    },
+    "streaming_integration/policies.py": {
+      "path": "receiver/streaming/policies.py",
+      "sha256": "cc9c5003a5541986286b684920c7da4b2d426beca26426fe66a4e3e783480c48",
+      "bytes": 3382,
+      "reason": "imported by frozen_v13_evaluation/protocol.py; immutable final evaluation seal"
+    },
+    "streaming_integration/real_smoke.py": {
+      "path": "scripts/deployment/real_smoke.py",
+      "sha256": "e0d430de71effbdd6823679c4eac976418f34cdc54a48833cb8bfb18d54d0255",
+      "bytes": 1907,
+      "reason": "final training/test/audit entrypoint"
+    },
+    "streaming_integration/run.py": {
+      "path": "receiver/streaming/run.py",
+      "sha256": "f18a86363f61445b26a7095eb1ad04980a1d2ea837e3eb24283c401d44ad9738",
+      "bytes": 3805,
+      "reason": "entrypoint"
+    },
+    "streaming_integration/test_frozen.py": {
+      "path": "tests/streaming/test_frozen.py",
+      "sha256": "c9a1ee1affad21b89cdd9d89b43cb074d55a1a8af1a5f75fcaf22ada9f7b76c0",
+      "bytes": 11587,
+      "reason": "entrypoint"
+    },
+    "streaming_integration/test_provenance.py": {
+      "path": "tests/streaming/test_provenance.py",
+      "sha256": "8c1eb7f82205fa2aeff64f817a392e785b2c574f32856af759d5678f41dcf371",
+      "bytes": 6871,
+      "reason": "entrypoint",
+      "original_sha256": "6068424ea37579fdccaaea0dcbbafbc914b3c73d36c479143b6b8f1936353c08",
+      "packaging_adjustment": "Only the provenance test fixture now identifies the real Git checkout instead of assuming generated runtime is a checkout. Production exporter and all sealed source bytes unchanged."
+    },
+    "streaming_integration/tests.py": {
+      "path": "tests/streaming/tests.py",
+      "sha256": "b104d49c10c6bbeb4cb9463aaf774d7b8646eac888f89af94a747ace862de3ad",
+      "bytes": 10707,
+      "reason": "entrypoint"
+    },
+    "streaming_integration/transport.py": {
+      "path": "receiver/streaming/transport.py",
+      "sha256": "50ba5de9bba0123458ec6b892ed382b6d4f6bca5e0afca94d6ae1984820d3270",
+      "bytes": 9768,
+      "reason": "imported by streaming_integration/test_frozen.py"
+    },
+    "streaming_integration/verify_wire.py": {
+      "path": "scripts/deployment/verify_wire.py",
+      "sha256": "db3d80903cfe541834ebeb4d77bb7af52c8fe691bec85619766c2d896b62901b",
+      "bytes": 2654,
+      "reason": "imported by streaming_integration/tests.py"
+    },
+    "tests/test_baseline.py": {
+      "path": "tests/test_baseline.py",
+      "sha256": "83083a7f9c6be68dc5be0109bb02c27f6083553c1b1d94bbbf217b4979982a59",
+      "bytes": 5112,
+      "reason": "entrypoint"
+    },
+    "tests/test_pretrained_sed.py": {
+      "path": "tests/test_pretrained_sed.py",
+      "sha256": "fa28a50df9618c4e18003da0b80dd6186de1e815d7c46ba2db8d118e8dd5ed2b",
+      "bytes": 2067,
+      "reason": "entrypoint"
+    },
+    "tests/test_scoring.py": {
+      "path": "tests/test_scoring.py",
+      "sha256": "1c013c8596985b38c5a1e469062e924ab61e4ffc06e46d1d391af75c0e642084",
+      "bytes": 1305,
+      "reason": "entrypoint"
+    },
+    "firmware/Dockerfile": {
+      "path": "firmware/Dockerfile",
+      "sha256": "3cc922c1758d6cdd89afe8903e5c5ae7101e821c520a7ccfabef913adf8f791a",
+      "bytes": 464,
+      "reason": "final firmware source/build inputs"
+    },
+    "firmware/app/CMakeLists.txt": {
+      "path": "firmware/app/CMakeLists.txt",
+      "sha256": "3f8c6b662ddcd8d9314ca8e5bf2274d18d5510712002a9c1462ab2fc63280153",
+      "bytes": 169,
+      "reason": "final firmware source/build inputs"
+    },
+    "firmware/app/prj.conf": {
+      "path": "firmware/app/prj.conf",
+      "sha256": "2ecda269dab296e3a2b4ee077d08984e884540c39020aefca2ef550a4f7da61f",
+      "bytes": 16,
+      "reason": "final firmware source/build inputs"
+    },
+    "firmware/app/src/main.c": {
+      "path": "firmware/app/src/main.c",
+      "sha256": "fdb94aed688e87f82cede9878f50808df6b2d22fbaa9e1e81577894b6650ce9b",
+      "bytes": 5558,
+      "reason": "final firmware source/build inputs"
+    },
+    "firmware/app/src/pcm_ring.c": {
+      "path": "firmware/app/src/pcm_ring.c",
+      "sha256": "decce7a71f33e99d6981347aeeab7d0e1e696b018be4cf95aa3e370b3f3f448b",
+      "bytes": 2875,
+      "reason": "final firmware source/build inputs"
+    },
+    "firmware/app/src/pcm_ring.h": {
+      "path": "firmware/app/src/pcm_ring.h",
+      "sha256": "12e1144fd47f662c7ec5090eb9d9d3600ce164e8d6ea39fbd039568d6f53d3ce",
+      "bytes": 2697,
+      "reason": "final firmware source/build inputs"
+    },
+    "firmware/run": {
+      "path": "firmware/run",
+      "sha256": "cc58550b3899521d2e34f05a2693e49b632ceba82ad2c56490e582384bfd73a6",
+      "bytes": 5339,
+      "reason": "final firmware source/build inputs"
+    },
+    "firmware/tflm_probe/CMakeLists.txt": {
+      "path": "firmware/tflm_probe/CMakeLists.txt",
+      "sha256": "d9aa75ddead6ac5fa16d68e274aace4507176ec977bcf3e9ebfa9c380c1297fb",
+      "bytes": 1571,
+      "reason": "final firmware source/build inputs"
+    },
+    "firmware/tflm_probe/pcm.conf": {
+      "path": "firmware/tflm_probe/pcm.conf",
+      "sha256": "663ce5a8c14b63e53893479dea9d503f4166f8b832ff10237ab1670fa419c20a",
+      "bytes": 29,
+      "reason": "final firmware source/build inputs"
+    },
+    "firmware/tflm_probe/prj.conf": {
+      "path": "firmware/tflm_probe/prj.conf",
+      "sha256": "1996259de7c380928916c1032d6edba10e047468debb49ea7bc90833a97b7062",
+      "bytes": 148,
+      "reason": "final firmware source/build inputs"
+    },
+    "firmware/tflm_probe/src/main.cpp": {
+      "path": "firmware/tflm_probe/src/main.cpp",
+      "sha256": "0976ad7442d773bf64fb8b78574990534079f0dfd6086d8ba8d59ad467842349",
+      "bytes": 3720,
+      "reason": "final firmware source/build inputs"
+    },
+    "firmware/tflm_probe/src/model_ds_w0125_window2_block5.h": {
+      "path": "firmware/tflm_probe/src/model_ds_w0125_window2_block5.h",
+      "sha256": "6f2640de2d70b46efdb07459e990d454dbeca2c206c1dac418ed2f6c43ed65c5",
+      "bytes": 108760,
+      "reason": "final firmware source/build inputs"
+    },
+    "firmware/tflm_probe/src/pcm_probe.cpp": {
+      "path": "firmware/tflm_probe/src/pcm_probe.cpp",
+      "sha256": "56d7cc2b1bbf138bfdf197e20e577ef6cdaf581f925f219e9e338fb6bb97341a",
+      "bytes": 7453,
+      "reason": "final firmware source/build inputs"
+    },
+    "firmware/tflm_probe/src/pcm_probe.h": {
+      "path": "firmware/tflm_probe/src/pcm_probe.h",
+      "sha256": "c5091209a449a0803519d6a4432f0e306d0db371aea610c8c3c416a112816e64",
+      "bytes": 118,
+      "reason": "final firmware source/build inputs"
+    },
+    "firmware/tflm_probe/src/pcm_replay.cpp": {
+      "path": "firmware/tflm_probe/src/pcm_replay.cpp",
+      "sha256": "af1918f60785bd79c0a3241d8d8ec6dbea13edc4ae2526cfd74812c62d645c54",
+      "bytes": 8469,
+      "reason": "final firmware source/build inputs"
+    },
+    "firmware/tflm_probe/src/pcm_replay.h": {
+      "path": "firmware/tflm_probe/src/pcm_replay.h",
+      "sha256": "35c4e2bfc710bb5ea5196e9fa234828fb4a80f63cb4e452e9463fc10b98e87b6",
+      "bytes": 450,
+      "reason": "final firmware source/build inputs"
+    },
+    "firmware/tflm_probe/usb.conf": {
+      "path": "firmware/tflm_probe/usb.conf",
+      "sha256": "5926896b242b6befaede4e0aa152282219c43f180472e9273d2dd7bf7ab0ba68",
+      "bytes": 36,
+      "reason": "final firmware source/build inputs"
+    },
+    "streaming_integration/build_fixture.sh": {
+      "path": "scripts/firmware/build_fixture.sh",
+      "sha256": "4a2bece4c8e5a131538b8f8784aa94c92c0c02c95c379f73301d69a64fc9c690",
+      "bytes": 2699,
+      "reason": "firmware build/export or native test"
+    },
+    "streaming_integration/export_provenance.sh": {
+      "path": "scripts/firmware/export_provenance.sh",
+      "sha256": "0ba7ad69414b3ee416b830e37eb0f5a44a86cd4693e3ed7875261930b5530418",
+      "bytes": 2475,
+      "reason": "firmware build/export or native test"
+    },
+    "streaming_integration/resume_fixture_export.sh": {
+      "path": "scripts/firmware/resume_fixture_export.sh",
+      "sha256": "02c761532de3c8b1b0b26a3516f750cf5dd4caee169e1fc039ce60cbec66a2c1",
+      "bytes": 2238,
+      "reason": "firmware build/export or native test"
+    },
+    "streaming_integration/ring_test.c": {
+      "path": "tests/streaming/ring_test.c",
+      "sha256": "7edc5b28b57c80bf3f23d7917ff8b50173c0005f5c671d79b184f4b0881454d7",
+      "bytes": 1637,
+      "reason": "firmware build/export or native test"
+    },
+    "streaming_integration/terminal_build.sh": {
+      "path": "scripts/firmware/terminal_build.sh",
+      "sha256": "6b2b19c2b5555e479341819b974871ae67e86ad52b612f020167cd769a5f6f1c",
+      "bytes": 2719,
+      "reason": "firmware build/export or native test"
+    },
+    "models/distill/ds_w0125_window2/student.pt": {
+      "path": "models/distill/ds_w0125_window2/student.pt",
+      "sha256": "44a17127290d0197f6848913b19cda019cbcb4d93da87b17a4a310ac11da0aca",
+      "bytes": 37143,
+      "reason": "final compact encoder and provenance"
+    },
+    "models/distill/ds_w0125_window2/student_int8_block5.json": {
+      "path": "models/distill/ds_w0125_window2/student_int8_block5.json",
+      "sha256": "1d15a10581af289d64c787c21a1f118e7c2f142db64bd6360f88f265aadb7f4f",
+      "bytes": 291,
+      "reason": "final compact encoder and provenance"
+    },
+    "models/distill/ds_w0125_window2/student_int8_block5.tflite": {
+      "path": "models/distill/ds_w0125_window2/student_int8_block5.tflite",
+      "sha256": "94ff10d1e983ca529249372ce2db44f603b827d94f6bf6255fceb9cf60406a6e",
+      "bytes": 17712,
+      "reason": "final compact encoder and provenance"
+    },
+    "models/distill/ds_w0125_window2/train.json": {
+      "path": "models/distill/ds_w0125_window2/train.json",
+      "sha256": "43bf9abda5831f3225029af4664e24740fa7369d6507c86567d0b93fc83caaad",
+      "bytes": 6430,
+      "reason": "final compact encoder and provenance"
+    },
+    "results/distill/ds_w0125_window2_pcm_usb_stream_no_request.json": {
+      "path": "configs/timing/ds_w0125_window2_pcm_usb_stream_no_request.json",
+      "sha256": "4663001e2d1d77b820019f8147088aeca44f9288e988750068e439e0850d1e8c",
+      "bytes": 892,
+      "reason": "unchanged hardware timing calibration"
+    },
+    "results/distill/ds_w0125_window2_pcm_usb_stream.json": {
+      "path": "configs/timing/ds_w0125_window2_pcm_usb_stream.json",
+      "sha256": "875cf6a43db8114882fe827e3aff5f9cd9ae00d17dcfc73e2f61875c08e0480a",
+      "bytes": 1034,
+      "reason": "unchanged hardware timing calibration"
+    },
+    "results/distill/ds_w0125_window2_usb_detect_refine.json": {
+      "path": "configs/timing/ds_w0125_window2_usb_detect_refine.json",
+      "sha256": "9197273a716d340318ab9c72a2dcf99cda80dd5ca89d6e58999675ece2004cda",
+      "bytes": 2191,
+      "reason": "unchanged hardware timing calibration"
+    },
+    "output/controller_deadline_sweep/2000/rho.json": {
+      "path": "configs/frozen/controller_deadline_sweep/2000/rho.json",
+      "sha256": "b89cc39030a438615ceacacf67c8e24ec5f9d3201e0e58d7ae8493204ce12a95",
+      "bytes": 277,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/controller_deadline_sweep/2000/training/best.pt": {
+      "path": "models/controllers/v1_2000/best.pt",
+      "sha256": "bdcbdc934fad1b73dfc0b74d727413009d4d046829cc54ebe4a4396b402aa0a6",
+      "bytes": 419153,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/controller_deadline_sweep/2000/training/config.json": {
+      "path": "configs/frozen/controller_deadline_sweep/2000/training/config.json",
+      "sha256": "73258f2399eceed1641fa0529002879e223b5e54d8813c0964109dbc9bceb03d",
+      "bytes": 2307,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/controller_v1/config.json": {
+      "path": "configs/frozen/controller_v1/config.json",
+      "sha256": "a4a7d0ecc2ec7cea85b9d4a58a187fb9f13952f8c6671250a358f6c941306367",
+      "bytes": 2000,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/controller_v1/provenance.json": {
+      "path": "configs/frozen/controller_v1/provenance.json",
+      "sha256": "7ebe3ce4dc61eda1ac39356f632a9211db7a1d22e61e0b28e04a2d2b142246bd",
+      "bytes": 1562,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/controller_v1/splits.json": {
+      "path": "configs/frozen/controller_v1/splits.json",
+      "sha256": "117cc90b38f921fc9d4a106795a72f2ec1c477fa5729abf6a078d4c4ffbc8de1",
+      "bytes": 176570,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/controller_v1_3/round1/full/2026/best_constrained.pt": {
+      "path": "models/controllers/v1_3/2026/best_constrained.pt",
+      "sha256": "d8f0624ae62f6079e4a318aae37bbf342844a6dd59ba6d015f18ee4e67c4929f",
+      "bytes": 310633,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/controller_v1_3/round1/full/2026/config.json": {
+      "path": "configs/frozen/controller_v1_3/round1/full/2026/config.json",
+      "sha256": "ea70e785b431ff9100269b2f29065da33520a908a40c7f02e54d8f5be190e88f",
+      "bytes": 2984,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/controller_v1_3/round1/full/2027/best_constrained.pt": {
+      "path": "models/controllers/v1_3/2027/best_constrained.pt",
+      "sha256": "17eb90716e513d6fb75ce2bb308e5aa73ccb4a296c24d7b1ad254d5db7d3993e",
+      "bytes": 310633,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/controller_v1_3/round1/full/2027/config.json": {
+      "path": "configs/frozen/controller_v1_3/round1/full/2027/config.json",
+      "sha256": "6a592c5259e69d285fbf629d13c4f9ddb3f80fbf295980e81d272504cad1f3d4",
+      "bytes": 2984,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/controller_v1_3/round1/full/2028/best_constrained.pt": {
+      "path": "models/controllers/v1_3/2028/best_constrained.pt",
+      "sha256": "7176474b986c398bc5ecba006eb07630c6764f7dd78d3dd2afeb87ae6e539b31",
+      "bytes": 310633,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/controller_v1_3/round1/full/2028/config.json": {
+      "path": "configs/frozen/controller_v1_3/round1/full/2028/config.json",
+      "sha256": "2d460c15bd2acfa7893efec28eae5267b10eebc795def5030abc3a5576c7e3dc",
+      "bytes": 2984,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/controller_v2/ablations/input190/scaler.npz": {
+      "path": "models/controllers/comparators/controller_v2/ablations/input190/scaler.npz",
+      "sha256": "b7257511138d15d56a4cdc7e8fea6295cc463b28f52ac443ed479a57a757a18e",
+      "bytes": 1524,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/controller_v5/accuracy/2026/best_constrained.pt": {
+      "path": "models/controllers/comparators/v5/2026/best_constrained.pt",
+      "sha256": "0c283f725f6d04a4857d8047a338c6533a8227638a5a06d8a401551337d4a942",
+      "bytes": 631919,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/controller_v5/accuracy/2027/best_constrained.pt": {
+      "path": "models/controllers/comparators/v5/2027/best_constrained.pt",
+      "sha256": "d7e46050536e0d59568cba50eaceaf4e4139cf9d5f070569507274993c21e344",
+      "bytes": 631919,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/controller_v5/accuracy/2028/best_constrained.pt": {
+      "path": "models/controllers/comparators/v5/2028/best_constrained.pt",
+      "sha256": "1f4d93a3a7e1f3a0a07e5be7975d1d86c460072c387787a7c3a21931cd9dfe5c",
+      "bytes": 631919,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/controller_v6/V6-3/2026/best.pt": {
+      "path": "models/controllers/comparators/v6_3/2026/best.pt",
+      "sha256": "a3e3792f22ed7eae5a35ea77b884c138019de65ae1c7764d8d0f5d27d3c98ca9",
+      "bytes": 867701,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/controller_v6/V6-3/2027/best.pt": {
+      "path": "models/controllers/comparators/v6_3/2027/best.pt",
+      "sha256": "b1e2957ba84e71560bc63b89eb3f04ed0de8398fd14300ea0d036fee6329f8ca",
+      "bytes": 867701,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/controller_v6/V6-3/2028/best.pt": {
+      "path": "models/controllers/comparators/v6_3/2028/best.pt",
+      "sha256": "17d56fb58986c339cb834e0324de0111dd58d7e530a8904b60fa9642cce13946",
+      "bytes": 867701,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/controller_v6/label_reference.json": {
+      "path": "configs/frozen/controller_v6/label_reference.json",
+      "sha256": "cda6e33aec88efca8084fc6674e6f18d0888d3f1d3aed7f62a9dc55636ff4152",
+      "bytes": 174,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/controller_v6/scalers/temporal.npz": {
+      "path": "models/controllers/comparators/controller_v6/scalers/temporal.npz",
+      "sha256": "2787a7bfb7d402357f80a1091e1699059c3d92c1b9f23f99b5d41a45288e37fa",
+      "bytes": 3160,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/final_evaluation/protocol.json": {
+      "path": "configs/frozen/final_evaluation/protocol.json",
+      "sha256": "ace44bdd57b3f90ee59c0ed20cd48ad80eb68c7de6d694fe04d20a638f19ff41",
+      "bytes": 10022,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/final_evaluation/protocol.sha256": {
+      "path": "configs/frozen/final_evaluation/protocol.sha256",
+      "sha256": "c73f6e1e56cd2dcfd9e3f1a57dd5da3fce464f7c3891bf08e36f70add556c26e",
+      "bytes": 65,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/final_evaluation/public_readiness.json": {
+      "path": "configs/frozen/final_evaluation/public_readiness.json",
+      "sha256": "95a4fb92fdc7d69cc59137c9ef7de27233510a63aeab22ad49ec913503d1f1ef",
+      "bytes": 3601,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/final_frozen_v13_evaluation/preflight.json": {
+      "path": "configs/frozen/final_frozen_v13_evaluation/preflight.json",
+      "sha256": "22908f8ca93dc5d82ab781b870eef7b4447e92f4c0bb8f9263008795c71d4d22",
+      "bytes": 1583,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/final_frozen_v13_evaluation/protocol.json": {
+      "path": "configs/frozen/final_frozen_v13_evaluation/protocol.json",
+      "sha256": "fafec6d28e11f042554955423df78c255188206686346bae99fdd3677952a227",
+      "bytes": 20778,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/final_frozen_v13_evaluation/protocol.sha256": {
+      "path": "configs/frozen/final_frozen_v13_evaluation/protocol.sha256",
+      "sha256": "5b1f0d88e9cdb31c9b77f4f0d79ad6d2697b3101d497d0e68c2fe79f9f4374ce",
+      "bytes": 65,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/physical_test_review/final_evaluation_plan.json": {
+      "path": "configs/frozen/physical_test_review/final_evaluation_plan.json",
+      "sha256": "18de35b65f023cac408a597e78863b83e5aee9d54abbcdfde9c5fadd485e9590",
+      "bytes": 15380,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/physical_test_review/final_evaluation_plan.sha256": {
+      "path": "configs/frozen/physical_test_review/final_evaluation_plan.sha256",
+      "sha256": "301be3ec6c24ed8c6058a7625a40c1b2c2543766574ebb084d57857a94a827ba",
+      "bytes": 65,
+      "reason": "exact frozen deployment/evaluation or primary training input"
+    },
+    "output/final_frozen_v13_evaluation/internal/analysis/all138/comparison.csv": {
+      "path": "results/internal/comparison.csv",
+      "sha256": "421fa1d2936776de401e2ccd52362d27e279ad0de4667a404751f8dfe272c8cd",
+      "bytes": 7340,
+      "reason": "published final summary/figure"
+    },
+    "output/final_frozen_v13_evaluation/internal/analysis/all138/comparison.json": {
+      "path": "results/internal/comparison.json",
+      "sha256": "efc539eeb84de33ee633af3793361a5811a3e4e811a690e2300d2617dbd5b401",
+      "bytes": 647646,
+      "reason": "published final summary/figure"
+    },
+    "output/final_frozen_v13_evaluation/internal/analysis/all138/refine_effects.png": {
+      "path": "results/internal/refine_effects.png",
+      "sha256": "4e432edb9e5613fa0d6cedca432f53dfe334850a50b1d5562112f1f67ad65b98",
+      "bytes": 45480,
+      "reason": "published final summary/figure"
+    },
+    "output/final_frozen_v13_evaluation/internal/analysis/all138/tradeoffs.png": {
+      "path": "results/internal/tradeoffs.png",
+      "sha256": "1a418d90034ef2e1c641510ec1421571c774193beade020be9f885d99b45e181",
+      "bytes": 189328,
+      "reason": "published final summary/figure"
+    },
+    "output/physical_test_review/figures/feature_arrival_gaps.png": {
+      "path": "results/physical/figures/feature_arrival_gaps.png",
+      "sha256": "2dbed0cc9df8b76ba49f697b9d9c6b0690c3ede2b6248eeec9b221627dd1e119",
+      "bytes": 99786,
+      "reason": "published final summary/figure"
+    },
+    "output/physical_test_review/figures/inputs.json": {
+      "path": "results/physical/figures/inputs.json",
+      "sha256": "87e0216b28e7bec1d365574416ae40e57be4480bdcfae4440c2b9f4c07cc26e3",
+      "bytes": 251,
+      "reason": "published final summary/figure"
+    },
+    "output/physical_test_review/figures/physical_delays.png": {
+      "path": "results/physical/figures/physical_delays.png",
+      "sha256": "e620377ec8c4418636d2baddd5dce3770cab525a4f241d29060c985bb4789d64",
+      "bytes": 124698,
+      "reason": "published final summary/figure"
+    },
+    "output/physical_test_review/figures/physical_vs_software.png": {
+      "path": "results/physical/figures/physical_vs_software.png",
+      "sha256": "fad7281a30baf38c97f76630b882f4c2fc527af7a3cb540612cd4ab3d4480062",
+      "bytes": 83822,
+      "reason": "published final summary/figure"
+    },
+    "output/physical_test_review/figures/runs.csv": {
+      "path": "results/physical/figures/runs.csv",
+      "sha256": "fd38e384a895be14c4674d1f0d5f637a3f27b2c159676faad84c4e171798695b",
+      "bytes": 2227,
+      "reason": "published final summary/figure"
+    },
+    "output/physical_test_review/figures/software_comparison.json": {
+      "path": "results/physical/figures/software_comparison.json",
+      "sha256": "3c7978849058b218e9d342e3355468f8cd97e86a024562cb1f5e9163bf4844de",
+      "bytes": 3092,
+      "reason": "published final summary/figure"
+    },
+    "output/physical_test_review/figures/tables.md": {
+      "path": "results/physical/figures/tables.md",
+      "sha256": "ccb770d30c951593f7d6b82fd704d6c9e73ebd5ac087b60c08ede31af6dcbd2a",
+      "bytes": 4199,
+      "reason": "published final summary/figure"
+    },
+    "output/physical_final_review/audit/summary.json": {
+      "path": "results/physical/final_audit.json",
+      "sha256": "cb606dc89b1ca3166290bfbeb0ba7659aeefdadb2ef55c9f48be8732d180c9e8",
+      "bytes": 55975,
+      "reason": "published final evidence"
+    },
+    "output/physical_test_review/audit/summary.json": {
+      "path": "results/physical/initial_audit.json",
+      "sha256": "22ccc314c17e7660666c0842c382c71e20dcb091c6617745122186a254a77e27",
+      "bytes": 48898,
+      "reason": "published final evidence"
+    },
+    "output/physical_final_review/adaptive_artifact_verification.json": {
+      "path": "results/physical/adaptive_artifact_verification.json",
+      "sha256": "d2434ac852208fee9d03ea592ae553af5bb2d27a799bb1a5150bd617ce263d64",
+      "bytes": 1585,
+      "reason": "published final evidence"
+    },
+    "output/physical_test_review/adaptive_demo/manifest.json": {
+      "path": "results/physical/adaptive_fixture_selection.json",
+      "sha256": "faeb30d39b1e0f899dc86e0a099e5325c9ef11c167665c6224559ee611307cef",
+      "bytes": 17163,
+      "reason": "published final evidence"
+    },
+    "output/final_frozen_v13_evaluation/internal/acceptance_audit.json": {
+      "path": "results/internal/acceptance_audit.json",
+      "sha256": "ec44f08ba3ffd0fa12238b562eb39f194a97f0715e8a8286a6febee339257000",
+      "bytes": 285,
+      "reason": "published final evidence"
+    },
+    "output/final_frozen_v13_evaluation/completion.json": {
+      "path": "results/internal/completion.json",
+      "sha256": "cecf2bcd8058c3770c38764cb3afd1d2842d9b55ee6985e9f1142f5ffffe455e",
+      "bytes": 10167,
+      "reason": "published final evidence"
+    },
+    "output/final_frozen_v13_evaluation/public/resource_status.json": {
+      "path": "results/internal/public_resource_status.json",
+      "sha256": "2cd805ee6038db53c21ae0463d166c3f58e68f99b42ccff9a91f32ca8bf8510a",
+      "bytes": 552,
+      "reason": "published final evidence"
+    },
+    "handoff/reports/FINAL_DESIGN_FREEZE.md": {
+      "path": "docs/reports/FINAL_DESIGN_FREEZE.md",
+      "sha256": "f9cf43488650e4672f17d68db7d008421710011bfac40a36428c33de0bcd2817",
+      "bytes": 33940,
+      "reason": "verbatim final/primary-controller report"
+    },
+    "handoff/reports/FINAL_DESIGN_FREEZE.json": {
+      "path": "docs/reports/FINAL_DESIGN_FREEZE.json",
+      "sha256": "739b53376cbeea9b911a223608511e4f36eb6aa4c6737c28784feec4c602a2a6",
+      "bytes": 101616,
+      "reason": "verbatim final/primary-controller report"
+    },
+    "handoff/reports/FINAL_DESIGN_FREEZE.sha256": {
+      "path": "docs/reports/FINAL_DESIGN_FREEZE.sha256",
+      "sha256": "79fea21023dcf09309efe12b7e8a4abb211bd2730605a6f100b73a2733cba94a",
+      "bytes": 91,
+      "reason": "verbatim final/primary-controller report"
+    },
+    "handoff/reports/FINAL_EVALUATION_PLAN.md": {
+      "path": "docs/reports/FINAL_EVALUATION_PLAN.md",
+      "sha256": "31b622d84a08d179ae3b62057cff0b8e2fb281e8687b550796c04be51a507a3f",
+      "bytes": 18052,
+      "reason": "verbatim final/primary-controller report"
+    },
+    "handoff/reports/Controller_V1_Results.md": {
+      "path": "docs/reports/Controller_V1_Results.md",
+      "sha256": "3ea0064d053d93bc6b1d6f957a0f691b4ecb12521fa50b81b79d43e7e81c93f2",
+      "bytes": 17148,
+      "reason": "verbatim final/primary-controller report"
+    },
+    "handoff/reports/Controller_Deadline_Sweep.md": {
+      "path": "docs/reports/Controller_Deadline_Sweep.md",
+      "sha256": "28c06f2b3ddde4982f2aa99de9359f796ed33be4960f0a422c4ae74ba6f2083d",
+      "bytes": 20263,
+      "reason": "verbatim final/primary-controller report"
+    },
+    "handoff/reports/Controller_V1_3_Results.md": {
+      "path": "docs/reports/Controller_V1_3_Results.md",
+      "sha256": "eee14f4af38a5cb88edf2656de436d7862477b77ffa7464aac0e3b8041cb1e78",
+      "bytes": 28897,
+      "reason": "verbatim final/primary-controller report"
+    },
+    "handoff/reports/Controller_Final_Evaluation.md": {
+      "path": "docs/reports/Controller_Final_Evaluation.md",
+      "sha256": "c888edc4d9c9f695d613b55511593945416c0bceebb7301275f0a30cf01ba656",
+      "bytes": 25981,
+      "reason": "verbatim final/primary-controller report"
+    },
+    "handoff/reports/Controller_V1_3_Final_Internal_Evaluation.md": {
+      "path": "docs/reports/Controller_V1_3_Final_Internal_Evaluation.md",
+      "sha256": "8db77058422392e23fb6be4b2a41458257e374b66dabcee143421aa56f2c542a",
+      "bytes": 16056,
+      "reason": "verbatim final/primary-controller report"
+    },
+    "handoff/reports/Controller_V1_3_Public_Evaluation_Status.md": {
+      "path": "docs/reports/Controller_V1_3_Public_Evaluation_Status.md",
+      "sha256": "d38665793a321acd3cb0dcb1bc6a5b5e3a51d74e4755fe93007de11e8e84aee8",
+      "bytes": 8423,
+      "reason": "verbatim final/primary-controller report"
+    },
+    "handoff/reports/PHYSICAL_TEST_RESULTS.md": {
+      "path": "docs/reports/PHYSICAL_TEST_RESULTS.md",
+      "sha256": "39c0bce468c65f23f68d28704b7b007d183269fed819f30c2dc547a713300ae5",
+      "bytes": 27186,
+      "reason": "verbatim final/primary-controller report"
+    },
+    "handoff/reports/PHYSICAL_TEST_RESULTS_FINAL.md": {
+      "path": "docs/reports/PHYSICAL_TEST_RESULTS_FINAL.md",
+      "sha256": "a250c697a5a76417dffd6243c5ccabb5c1b22361b12a494fa73152020578423d",
+      "bytes": 15550,
+      "reason": "verbatim final/primary-controller report"
+    },
+    "docs/proposal.md": {
+      "path": "docs/proposal.md",
+      "sha256": "8ca90dddb45fe1f8107c81ea3783f93f81933d39541e66ae2e62cf62467069b1",
+      "bytes": 8055,
+      "reason": "original project motivation and requirements"
+    },
+    "handoff/bundles/deployment.json": {
+      "path": "configs/artifacts/deployment.json",
+      "sha256": "2a52619ca325e04b6e938df07c27b43949b0b428d7635cb2147de7739d49c452",
+      "bytes": 17164,
+      "reason": "existing external asset inventory"
+    },
+    "handoff/bundles/evaluation-support.json": {
+      "path": "configs/artifacts/evaluation-support.json",
+      "sha256": "cd8958a3550ee51ba44e3f3346b0bf01c7cc4435ae1cb7c7bfadcd3f09c1cabe",
+      "bytes": 308073,
+      "reason": "existing external asset inventory"
+    },
+    "handoff/bundles/evidence.json": {
+      "path": "configs/artifacts/evidence.json",
+      "sha256": "3467989d2e8a91426f324718bd104530c9e50c0c2dffc57f072ce6ecda79841b",
+      "bytes": 23284,
+      "reason": "existing external asset inventory"
+    },
+    "handoff/environment/requirements-frozen.txt": {
+      "path": "requirements.txt",
+      "sha256": "fb864252bcfbdae1658b6a241a167a3632470a6c3cb5ba22488cc883afec113d",
+      "bytes": 1564,
+      "reason": "verified exact Python dependency pins"
+    },
+    "handoff/environment/conda-explicit-macos-arm64.txt": {
+      "path": "configs/environment/conda-explicit-macos-arm64.txt",
+      "sha256": "eb4e9d2f6806d5d9147e6ed3449b8003bddcf13ee4986400e0ecd5581a40a225",
+      "bytes": 1625,
+      "reason": "tested platform environment provenance"
+    }
+  },
+  "archived_from_previous_tree": [
+    "configs/README.md",
+    "controller_overlooked/README.md",
+    "controller_overlooked/__init__.py",
+    "controller_overlooked/audit.py",
+    "controller_overlooked/check_reconstruction.py",
+    "controller_overlooked/common.py",
+    "controller_overlooked/core.py",
+    "controller_overlooked/experiment.py",
+    "controller_overlooked/report.py",
+    "controller_overlooked/tests.py",
+    "data/README.md",
+    "design_freeze/README.md",
+    "design_freeze/capture.py",
+    "design_freeze/verify.py",
+    "docs/architecture.md",
+    "docs/controller.md",
+    "docs/controller_usb_replay.md",
+    "docs/dcase2019_model_comparison.md",
+    "docs/distillation_refine.md",
+    "docs/feasibility.md",
+    "docs/lookahead_sweep.md",
+    "docs/nano_encoder_benchmark.md",
+    "docs/references.md",
+    "final_evaluation/README.md",
+    "final_evaluation/audit.py",
+    "final_evaluation/report.py",
+    "firmware/README.md",
+    "firmware/tflm_probe/src/model_ds_w0125_window2.h",
+    "firmware/tflm_probe/src/model_ds_w025.h",
+    "firmware/tflm_probe/src/model_ds_w025_window2.h",
+    "firmware/tflm_probe/src/model_ds_w025_window2_block3.h",
+    "firmware/tflm_probe/src/model_ds_w025_window2_block5.h",
+    "frozen_v13_evaluation/README.md",
+    "handoff/README.md",
+    "handoff/REPORTS.md",
+    "handoff/VERIFICATION.md",
+    "handoff/deployment_manifest.json",
+    "handoff/environment/environment.yml",
+    "handoff/environment/original-requirements-lock.txt",
+    "handoff/history/README_before_final.md",
+    "handoff/reports/Controller_Overlooked_Directions.md",
+    "handoff/reports/Controller_Preparation_Results.md",
+    "handoff/reports/Controller_Public_Evaluation.md",
+    "handoff/reports/Controller_Refinement_Verification.md",
+    "handoff/reports/Controller_Training_Preparation.md",
+    "handoff/reports/Controller_V1_1_Results.md",
+    "handoff/reports/Controller_V1_2_Results.md",
+    "handoff/reports/Controller_V1_Design.md",
+    "handoff/reports/Controller_V2_Design.md",
+    "handoff/reports/Controller_V2_Results.md",
+    "handoff/reports/Controller_V3_Results.md",
+    "handoff/reports/Controller_V4_Results.md",
+    "handoff/reports/Controller_V5_Results.md",
+    "handoff/reports/Controller_V6_Results.md",
+    "handoff/reports/PHYSICAL_IMPLEMENTATION_HANDOFF.md",
+    "handoff/reports/PHYSICAL_INTEGRATION_STATUS.md",
+    "handoff/reports/Project_Progress_feasibility-checkpoint_2026-12-03.md",
+    "handoff/reports_manifest.json",
+    "handoff/restore.py",
+    "handoff/source_identity.json",
+    "handoff/verification/fixture-summary.json",
+    "handoff/verification/frozen-check.log",
+    "handoff/verification/pip-check.log",
+    "handoff/verification/project-tests.log",
+    "handoff/verification/receiver-tests.log",
+    "handoff/verification/summary.json",
+    "handoff/verify.py",
+    "index.html",
+    "learned_controller_v1/README.md",
+    "learned_controller_v1_1/README.md",
+    "learned_controller_v1_1/__init__.py",
+    "learned_controller_v1_1/analyze.py",
+    "learned_controller_v1_1/audit.py",
+    "learned_controller_v1_1/common.py",
+    "learned_controller_v1_1/evaluate.py",
+    "learned_controller_v1_1/prepare.py",
+    "learned_controller_v1_1/report.py",
+    "learned_controller_v1_1/run.py",
+    "learned_controller_v1_1/train.py",
+    "learned_controller_v1_2/README.md",
+    "learned_controller_v1_2/__init__.py",
+    "learned_controller_v1_2/analyze.py",
+    "learned_controller_v1_2/audit.py",
+    "learned_controller_v1_2/common.py",
+    "learned_controller_v1_2/plots.py",
+    "learned_controller_v1_2/prepare.py",
+    "learned_controller_v1_2/report.py",
+    "learned_controller_v1_2/run.py",
+    "learned_controller_v1_3/README.md",
+    "learned_controller_v2/README.md",
+    "learned_controller_v3/README.md",
+    "learned_controller_v3/checks.py",
+    "learned_controller_v3/data.py",
+    "learned_controller_v3/diagnostics.py",
+    "learned_controller_v3/run.py",
+    "learned_controller_v3/train.py",
+    "learned_controller_v4/README.md",
+    "learned_controller_v4/checks.py",
+    "learned_controller_v4/data.py",
+    "learned_controller_v4/run.py",
+    "learned_controller_v4/train.py",
+    "learned_controller_v5/README.md",
+    "learned_controller_v6/README.md",
+    "models/boundary_refinement.py",
+    "models/distill/ds_mse/student.pt",
+    "models/distill/ds_mse/train.json",
+    "models/distill/ds_w0125_window2/student_int8.tflite",
+    "models/distill/ds_w025/student.pt",
+    "models/distill/ds_w025/train.json",
+    "models/distill/ds_w025_window2/student.pt",
+    "models/distill/ds_w025_window2/student_int8.tflite",
+    "models/distill/ds_w025_window2/student_int8_block5.tflite",
+    "models/distill/ds_w025_window2/train.json",
+    "output/controller_deadline_sweep/1500/smoke_training/config.json",
+    "output/controller_deadline_sweep/1500/training/config.json",
+    "output/controller_deadline_sweep/2000/smoke_training/config.json",
+    "output/controller_deadline_sweep/protocol.json",
+    "output/controller_overlooked/protocol.json",
+    "output/controller_v1/1000/smoke_training/config.json",
+    "output/controller_v1/1000/training/config.json",
+    "output/controller_v1/1200/smoke_training/config.json",
+    "output/controller_v1/1200/training/config.json",
+    "output/controller_v1/initial_coverage_run/config.json",
+    "output/controller_v1/initial_coverage_run/smoke_training/config.json",
+    "output/controller_v1_1/pilot/0.005/2026/config.json",
+    "output/controller_v1_1/pilot/0.02/2026/config.json",
+    "output/controller_v1_1/pilot/original_reference/config.json",
+    "output/controller_v1_1/training/0.005/2026/config.json",
+    "output/controller_v1_1/training/0.005/2027/config.json",
+    "output/controller_v1_1/training/0.005/2028/config.json",
+    "output/controller_v1_1/training/0.02/2026/config.json",
+    "output/controller_v1_1/training/0.02/2027/config.json",
+    "output/controller_v1_1/training/0.02/2028/config.json",
+    "output/controller_v1_3/round1/pilot/2026/config.json",
+    "output/controller_v1_3/round1/pilot/2027/config.json",
+    "output/controller_v1_3/round1/pilot/2028/config.json",
+    "output/controller_v1_3/round2/full/2026/config.json",
+    "output/controller_v1_3/round2/full/2027/config.json",
+    "output/controller_v1_3/round2/full/2028/config.json",
+    "output/controller_v1_3/round2/pilot/2026/config.json",
+    "output/controller_v1_3/round2/pilot/2027/config.json",
+    "output/controller_v1_3/round2/pilot/2028/config.json",
+    "output/controller_v2/A/2026/config.json",
+    "output/controller_v2/B/2026/config.json",
+    "output/controller_v2/ablations/input190/A/2026/config.json",
+    "output/controller_v2/ablations/input190/A/2027/config.json",
+    "output/controller_v2/ablations/input190/A/2028/config.json",
+    "output/controller_v2/ablations/input190/B/2026/config.json",
+    "output/controller_v2/ablations/input190/B/2027/config.json",
+    "output/controller_v2/ablations/input190/B/2028/config.json",
+    "output/controller_v2/protocol.json",
+    "output/controller_v2/smoke/A/config.json",
+    "output/controller_v2/smoke/B/config.json",
+    "output/controller_v3/protocol.json",
+    "output/controller_v3/smoke/config.json",
+    "output/controller_v4/protocol.json",
+    "output/controller_v4/smoke/config.json",
+    "output/controller_v5/protocol.json",
+    "output/controller_v5/smoke/accuracy/config.json",
+    "output/controller_v5/smoke/communication/config.json",
+    "output/controller_v6/protocol.json",
+    "output/controller_v6/smoke/V6-0/config.json",
+    "output/controller_v6/smoke/V6-1/config.json",
+    "output/controller_v6/smoke/V6-2/config.json",
+    "output/controller_v6/smoke/V6-3/config.json",
+    "output/final_frozen_v13_evaluation/completion.sha256",
+    "output/final_frozen_v13_evaluation/internal/access.json",
+    "output/final_frozen_v13_evaluation/internal/dataset_verified.json",
+    "output/final_frozen_v13_evaluation/internal/legacy_reuse.json",
+    "output/final_frozen_v13_evaluation/internal/replays_complete.json",
+    "output/final_frozen_v13_evaluation/preservation_audit.json",
+    "output/final_frozen_v13_evaluation/public/download_status.json",
+    "output/final_frozen_v13_evaluation/unit_checks.log",
+    "output/physical_test_review/adaptive_demo/selection.json",
+    "physical_results/README.md",
+    "physical_results/prepare_demo.py",
+    "receiver/README.md",
+    "refinement_verification/README.md",
+    "refinement_verification/__init__.py",
+    "refinement_verification/analyze.py",
+    "refinement_verification/audit.py",
+    "refinement_verification/calibrate.py",
+    "refinement_verification/common.py",
+    "refinement_verification/core.py",
+    "refinement_verification/diagnostic.py",
+    "refinement_verification/evaluate.py",
+    "refinement_verification/fit.py",
+    "refinement_verification/generate.py",
+    "refinement_verification/report.py",
+    "refinement_verification/retime.py",
+    "refinement_verification/sensitivity.py",
+    "refinement_verification/tests.py",
+    "requirements.txt",
+    "results/baseline_prediction.png",
+    "results/controller/ds_w025_lookahead_student-causal.json",
+    "results/controller/ds_w025_lookahead_student.json",
+    "results/controller/ds_w025_lookahead_teacher-causal.json",
+    "results/controller/ds_w025_lookahead_teacher.json",
+    "results/controller/ds_w025_summary.json",
+    "results/controller/ds_w025_window2_past_summary.json",
+    "results/distill/ds_mse_eval.json",
+    "results/distill/ds_w0125_window2_block5_pcm_paced.json",
+    "results/distill/ds_w0125_window2_block5_pcm_profile.json",
+    "results/distill/ds_w0125_window2_controller_refine_context.json",
+    "results/distill/ds_w0125_window2_controller_refine_position.json",
+    "results/distill/ds_w0125_window2_controller_refine_span.json",
+    "results/distill/ds_w0125_window2_controller_replay.json",
+    "results/distill/ds_w0125_window2_controller_replay_guard200.json",
+    "results/distill/ds_w0125_window2_pcm_usb_probe.json",
+    "results/distill/ds_w0125_window2_tflite_eval.json",
+    "results/distill/ds_w0125_window2_usb_detect_adaptive.json",
+    "results/distill/ds_w0125_window2_usb_detect_adaptive_1200ms.json",
+    "results/distill/ds_w0125_window2_usb_detect_lookahead1.json",
+    "results/distill/ds_w0125_window2_usb_detect_report.json",
+    "results/distill/ds_w0125_window2_usb_fixture_boundary_scores.json",
+    "results/distill/ds_w025_ema_eval.json",
+    "results/distill/ds_w025_eval.json",
+    "results/distill/ds_w025_fixed_eval.json",
+    "results/distill/ds_w025_refine_curve.png",
+    "results/distill/ds_w025_refine_summary.json",
+    "results/distill/ds_w025_tflite_eval.json",
+    "results/distill/ds_w025_window2_block3_nano_probe.json",
+    "results/distill/ds_w025_window2_block5_nano_probe.json",
+    "results/distill/ds_w025_window2_block5_pcm_probe.json",
+    "results/distill/ds_w025_window2_block5_pcm_profile.json",
+    "results/distill/ds_w025_window2_eval.json",
+    "results/distill/ds_w025_window2_nano_cmsis_nn.json",
+    "results/distill/ds_w025_window2_nano_probe.json",
+    "results/distill/ds_w025_window2_tflite_eval.json",
+    "results/distill/ds_w025_window8_eval.json",
+    "results/distill/ds_w025_window_eval.json",
+    "results/lookahead_validation_summary.json",
+    "results/public_eval_summary.json",
+    "results/test1_boundaries.png",
+    "results/test2_before_after.png",
+    "scripts/README.md",
+    "scripts/audit_controller_deadline_sweep.py",
+    "scripts/audit_controller_v2.py",
+    "scripts/audit_controller_v2_input_ablation.py",
+    "scripts/audit_controller_v3.py",
+    "scripts/audit_controller_v4.py",
+    "scripts/audit_controller_v5.py",
+    "scripts/audit_controller_v6.py",
+    "scripts/controller_sim.py",
+    "scripts/controller_v2_input_ablation.py",
+    "scripts/dcase2019_model.py",
+    "scripts/evaluate_controller_v6_baselines.py",
+    "scripts/evaluate_public.py",
+    "scripts/export_tflite.py",
+    "scripts/fetch_dcase_pilot.py",
+    "scripts/fetch_validation.py",
+    "scripts/prepare_pcm_probe.py",
+    "scripts/refine_sim.py",
+    "scripts/report_controller_deadline_sweep.py",
+    "scripts/report_controller_v2.py",
+    "scripts/report_controller_v3.py",
+    "scripts/report_controller_v4.py",
+    "scripts/report_controller_v5.py",
+    "scripts/report_controller_v6.py",
+    "scripts/validate_controller_v2_matched.py",
+    "scripts/verify_public.py",
+    "streaming_integration/README.md",
+    "streaming_integration/audit_integration.py",
+    "tests/README.md"
+  ]
+}

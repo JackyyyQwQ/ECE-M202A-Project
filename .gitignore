@@ -2,24 +2,32 @@
 AGENTS.md
 __pycache__/
 *.py[cod]
-.venv/
 .conda/
+.venv/
 venv/
 .pytest_cache/
-build/
-output/
-processed_audio/
-Synthetic_dataset/
-data/raw/
-data/processed/
-checkpoints/
-cache/
-*.wav
-*.zip
-
-# Local handoff transfers / private notes (deployment files are explicitly staged).
-*.tar.gz
-*.bundle
 .env
 .env.*
 answers.txt
+*.wav
+*.zip
+*.tar.gz
+*.bundle
+# External dependencies, fixture PCM and generated build/evidence/runtime data.
+models/external/
+firmware/fixtures/
+data/raw/
+data/processed/
+data/metadata/
+results/runtime/
+results/software_checks/
+results/firmware_builds/
+results/physical/raw/
+results/internal/evidence/
+# Historical paths are only supported inside the ignored compatibility layout.
+/output/
+/cache/
+/checkpoints/
+/build/
+/Synthetic_dataset/
+/processed_audio/

@@ -1,7 +1,4 @@
-# Project environment (macOS arm64 tested). Create once from the repository root:
-#   conda env create --prefix ./.conda --file environment.yml
-#   conda activate "$PWD/.conda"
-name: ee202a-audio
+name: p13-frozen
 channels:
   - conda-forge
 dependencies:

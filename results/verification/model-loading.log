@@ -1,0 +1,11 @@
+/Users/weizz/UCLA/2026_Fall/M202/Project/Teamwork_Dec/ECE-M202A-Project/.conda/lib/python3.11/site-packages/tensorflow/lite/python/interpreter.py:451: UserWarning:     Warning: Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+Frozen identity and deterministic inference: V1-2000 2026 bdcbdc934fad1b73dfc0b74d727413009d4d046829cc54ebe4a4396b402aa0a6
+Frozen identity and deterministic inference: V1.3 2026 d8f0624ae62f6079e4a318aae37bbf342844a6dd59ba6d015f18ee4e67c4929f
+Frozen identity and deterministic inference: V1.3 2027 17eb90716e513d6fb75ce2bb308e5aa73ccb4a296c24d7b1ad254d5db7d3993e
+Frozen identity and deterministic inference: V1.3 2028 7176474b986c398bc5ecba006eb07630c6764f7dd78d3dd2afeb87ae6e539b31
+PASS: original sealed inputs; all comparator loaders; compact TFLite, large CNN/BiGRU; 280 action/score checks
+PASS: canonical relocation files: 196

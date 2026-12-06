@@ -1,0 +1,30 @@
+{
+  "stage": "final-directory-reorganization",
+  "base_commit": "4db796562bd3a4f59182f4863d3eacd2ddeefd6d",
+  "relocated_original_files": 196,
+  "byte_identical_original_files": 195,
+  "path_only_test_fixture_adjustment": [
+    "streaming_integration/test_provenance.py"
+  ],
+  "frozen_protocol_sha256": "fafec6d28e11f042554955423df78c255188206686346bae99fdd3677952a227",
+  "frozen_input_checks": 90,
+  "deterministic_masked_score_action_checks": 280,
+  "receiver_provenance_evaluation_adapter_tests": 39,
+  "existing_project_tests": 14,
+  "new_packaging_tests": 5,
+  "total_python_tests": 58,
+  "native_pcm_ring": "pass",
+  "real_model_fixture_runs": 32,
+  "fixture_exact_parity_states": 1000,
+  "maximum_fixture_int8_error": 0,
+  "external_bundle_destinations_checked": 1455,
+  "physical_hardware_used": false,
+  "internal_test_or_public_waveforms_accessed": false,
+  "model_training": false,
+  "algorithms_models_rewards_thresholds_changed": false,
+  "protocols_resealed": false,
+  "firmware_rebuilt": false,
+  "git_commit_or_push": false,
+  "remote_freshness": "cached origin/main matches base commit; fetch failed DNS",
+  "existing_dataset_symlink_support": "Existing annotation files are hash-checked read-only; missing/changed external files are never overwritten"
+}

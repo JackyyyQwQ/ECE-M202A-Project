@@ -1,6 +1,0 @@
-PASS: 272 file/seal checks; original manifests unchanged
-Loaded deterministically: V1-2000 2026 bdcbdc934fad1b73dfc0b74d727413009d4d046829cc54ebe4a4396b402aa0a6
-Loaded deterministically: V1.3 2026 d8f0624ae62f6079e4a318aae37bbf342844a6dd59ba6d015f18ee4e67c4929f
-Loaded deterministically: V1.3 2027 17eb90716e513d6fb75ce2bb308e5aa73ccb4a296c24d7b1ad254d5db7d3993e
-Loaded deterministically: V1.3 2028 7176474b986c398bc5ecba006eb07630c6764f7dd78d3dd2afeb87ae6e539b31
-PASS: all frozen comparator controllers loaded; no evaluation audio accessed

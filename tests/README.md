@@ -1,21 +1,17 @@
-# Focused checks
+# Verification
 
-Run all checks from the repository root with the project conda environment
-active. They use synthetic inputs and need no downloads or checkpoints.
+Run `python scripts/project.py test` after installing the existing deployment bundle.
+The launcher executes 39 receiver/provenance/frozen-evaluation adapter tests, 14
+original project tests, five packaging safety tests and the native C PCM ring test.
+The suites use synthetic state/packet fixtures and existing development headers,
+not internal-test or public evaluation recordings.
 
-```bash
-python -m unittest discover -s tests -p 'test_*.py' -v
-```
+`python scripts/project.py verify` checks all original sealed inputs, model hashes,
+deterministic masked actions and audio-model loading. `python scripts/project.py smoke`
+executes 32 real-model development fixture cases with simulated packet arrivals.
+No new physical measurements or accuracy evaluation are implied.
 
-- `test_scoring.py`: the 191-target 50 ms grid for a 10 s clip, half-open label
-  overlap, and false/missed frame accounting.
-- `test_pretrained_sed.py`: the 2023 model's 64 ms timestamp grid, exclusion of
-  padded audio, overlapping class exports, threshold edges, and features scaled
-  to [0, 1] as in its training code.
-- `test_baseline.py` (earlier custom model): boundary labels, loader agreement on
-  a synthetic PCM16 recording, finite outputs and gradients, no future-window
-  leakage, state reset across recordings, waveform/spectrogram equivalence.
-
-These are correctness checks, not accuracy results. When implementing the device
-path, add checks for ring wraparound, overwritten and not-yet-recorded requests,
-timestamp alignment and request/response parsing, using known sample values.
+The sole adaptation to an existing test is in `streaming/test_provenance.py`: its
+synthetic installed-project entry now uses Git's actual checkout root instead of
+mistaking the generated runtime folder for a checkout. The production exporter,
+all inference code, all 90 sealed inputs and original test assertions remain unchanged.
