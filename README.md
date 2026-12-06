@@ -1,5 +1,7 @@
 # Deadline-Aware Collaborative Audio Inference
 
+[Project website](https://jackyyyqwq.github.io/ECE-M202A-Project/) · [Architecture](docs/architecture.md) · [Proposal](docs/proposal.md) · [Reproduce](docs/REPRODUCE.md) · [References](docs/references.md)
+
 **UCLA ECE M202A / CS M213A · Fall 2026 · Junchi Chen and Wei Zhang**
 
 An Arduino Nano 33 BLE Sense replays prerecorded audio, computes compact INT8 CNN
@@ -75,10 +77,20 @@ execution without tuning. [Status](docs/reports/Controller_V1_3_Public_Evaluatio
 | `scripts/` | Deployment, firmware build, evaluation, training reference and packaging entrypoints |
 | `tests/` | Receiver, model/scoring, native-ring and relocation checks |
 
-Intermediate experiments and redundant reports are archived locally and remain in
-prior Git history. Necessary V2–V6 utilities are isolated under
-`receiver/controllers/_compat/`: the unchanged evaluator imports them and seals
-some of their source files. They are not additional active research projects.
+## Project milestones
+
+| Stage | What was tested | Evidence |
+|---|---|---|
+| Feasibility | Sound-event detection and boundary refinement | [Initial prototype](docs/feasibility.md) |
+| Reference model | Pretrained detector accuracy and bounded lookahead | [Detector comparison](docs/dcase2019_model_comparison.md) · [Lookahead sweep](docs/lookahead_sweep.md) |
+| MCU encoder | Distillation, rolling normalization, quantization and Nano timing | [Encoder study](docs/distillation_refine.md) · [Nano benchmarks](docs/nano_encoder_benchmark.md) |
+| Early controller | REPORT, WAIT and selective PCM retrieval on development recordings | [Controller simulation](docs/controller.md) · [USB-calibrated replay](docs/controller_usb_replay.md) |
+| Final controller | Frozen V1.3, physical runs and internal evaluation | [Physical measurements](docs/reports/PHYSICAL_TEST_RESULTS_FINAL.md) · [Internal comparison](docs/reports/Controller_V1_3_Final_Internal_Evaluation.md) |
+| Additional board pilot | Paired REPORT and V1.3 on longer excerpts after one flash | [Pilot results](docs/reports/Batch_replay_pilot.md) · [Batch firmware and runner](firmware/batch/README.md) |
+
+The final model and protocol identities live in `configs/`. The frozen evaluator
+imports older comparators from `receiver/controllers/_compat/`. Historical student
+weights, benchmarks and scripts retain their checkpoint paths for reproduction.
 
 ## Reproduce
 

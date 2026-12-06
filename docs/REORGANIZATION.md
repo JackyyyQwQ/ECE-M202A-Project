@@ -1,3 +1,5 @@
+> Historical packaging record for the December 5 frozen snapshot. The current submission layout and restored checkpoint materials are indexed in the [project README](../README.md).
+
 # Final repository organization and review
 
 This is a normal cleanup on local `main`, based on `4db796562bd3a4f59182f4863d3eacd2ddeefd6d`.

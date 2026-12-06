@@ -1,0 +1,43 @@
+{
+  "model": "ds_w0125_window2_block5",
+  "source_recording": "YzY_7jujh3t4_300.000_310.000.wav",
+  "with_request": false,
+  "passed": true,
+  "batches": [
+    {
+      "first_sample": 4096,
+      "captured": 18176,
+      "ready_ms": 1140,
+      "board_gap_ms": null,
+      "host_gap_ms": null
+    },
+    {
+      "first_sample": 9216,
+      "captured": 23296,
+      "ready_ms": 1461,
+      "board_gap_ms": 321,
+      "host_gap_ms": 320.304
+    },
+    {
+      "first_sample": 14336,
+      "captured": 28416,
+      "ready_ms": 1781,
+      "board_gap_ms": 320,
+      "host_gap_ms": 320.481
+    },
+    {
+      "first_sample": 19456,
+      "captured": 33536,
+      "ready_ms": 2102,
+      "board_gap_ms": 321,
+      "host_gap_ms": 320.368
+    },
+    {
+      "first_sample": 24576,
+      "captured": 35584,
+      "ready_ms": 2425,
+      "board_gap_ms": 323,
+      "host_gap_ms": 323.338
+    }
+  ]
+}

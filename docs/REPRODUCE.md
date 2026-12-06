@@ -213,3 +213,9 @@ runtime layout; canonical published summaries are not overwritten. The historica
 `seal`, `all-public` and full-workspace `preserve` stages are not exposed: the last
 expects the entire old research archive and file mtimes. This packaging limitation
 does not change scoring. Original final results and conclusions remain unchanged.
+
+## Later batch replay pilot
+
+The [batch firmware guide](../firmware/batch/README.md) describes the separate
+one-flash batch runner. The [physical pilot report](reports/Batch_replay_pilot.md)
+records the accepted pairs and the excluded recording.

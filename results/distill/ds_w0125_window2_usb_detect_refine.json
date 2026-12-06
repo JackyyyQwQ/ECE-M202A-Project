@@ -1,0 +1,106 @@
+{
+  "model": "ds_w0125_window2_block5",
+  "source_recording": "YzY_7jujh3t4_300.000_310.000.wav",
+  "policy": "forced one-frame REFINE on first batch",
+  "pcm_scaling": "chunk-local min-max",
+  "passed": true,
+  "frames": 25,
+  "refine": {
+    "status": "OK",
+    "audio_sample": 4096,
+    "class": "Alarm_bell_ringing",
+    "request_start_sample": 2048,
+    "request_samples": 4096,
+    "wire_bytes": 8536,
+    "rtt_ms": 82.462,
+    "compute_ms": 22.959,
+    "score_before": 0.2671,
+    "score_after": 0.0779
+  },
+  "batch_reports": [
+    {
+      "feature_first": 4096,
+      "board_ready_ms": 1141,
+      "host_receive_ms": 1146.461,
+      "host_report_ms": 1270.588
+    },
+    {
+      "feature_first": 9216,
+      "board_ready_ms": 1524,
+      "host_receive_ms": 1530.258,
+      "host_report_ms": 1535.127
+    },
+    {
+      "feature_first": 14336,
+      "board_ready_ms": 1836,
+      "host_receive_ms": 1842.056,
+      "host_report_ms": 1848.007
+    },
+    {
+      "feature_first": 19456,
+      "board_ready_ms": 2149,
+      "host_receive_ms": 2153.804,
+      "host_report_ms": 2159.041
+    },
+    {
+      "feature_first": 24576,
+      "board_ready_ms": 2465,
+      "host_receive_ms": 2470.201,
+      "host_report_ms": 2481.296
+    }
+  ],
+  "reports": [
+    {
+      "event": "Electric_shaver_toothbrush",
+      "boundary": "onset",
+      "audio_s": 0.256,
+      "score": 0.7565,
+      "host_report_ms": 1270.588
+    },
+    {
+      "event": "Speech",
+      "boundary": "onset",
+      "audio_s": 0.256,
+      "score": 0.7613,
+      "host_report_ms": 1270.588
+    },
+    {
+      "event": "Speech",
+      "boundary": "offset",
+      "audio_s": 0.96,
+      "score": 0.253,
+      "host_report_ms": 1848.007
+    },
+    {
+      "event": "Frying",
+      "boundary": "onset",
+      "audio_s": 1.216,
+      "score": 0.5747,
+      "host_report_ms": 2159.041
+    },
+    {
+      "event": "Speech",
+      "boundary": "onset",
+      "audio_s": 1.536,
+      "score": 0.8482,
+      "host_report_ms": 2481.296
+    }
+  ],
+  "reference_events_s": [
+    [
+      "Frying",
+      0,
+      10
+    ],
+    [
+      "Speech",
+      1.637,
+      4.18
+    ],
+    [
+      "Speech",
+      4.435,
+      6.002
+    ]
+  ]
+}

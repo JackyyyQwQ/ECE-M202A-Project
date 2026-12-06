@@ -19,3 +19,6 @@ flashing or physical session is claimed for this repository cleanup.
 Native PCM ring tests run through `python scripts/project.py test`. Live microphone
 capture, indefinite operation, session/budget reset design and counter rollover are
 future work. Do not modify frozen firmware/controller behavior to conceal these limits.
+
+The [batch build](batch/README.md) loads a different recording over USB before
+each timed session. It was used for the later paired physical pilot.

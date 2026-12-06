@@ -29,3 +29,10 @@ settings or reseal protocols. Do not directly run relocated frozen modules.
 run during setup or verification. Evaluation/download commands only run when
 explicitly invoked. See `docs/REPRODUCE.md` for the exact supported workflows,
 external resources and finite prerecorded Nano operation.
+
+## Checkpoint experiments and batch replay
+
+The historical experiment scripts are available at their original paths. See the
+[encoder study](../docs/distillation_refine.md) for distillation and export,
+the [lookahead sweep](../docs/lookahead_sweep.md) for the detector baseline, and
+the [batch replay guide](../firmware/batch/README.md) for paired Nano runs.

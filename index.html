@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="P13, UCLA ECE M202A: collaborative audio inference under limited bandwidth, finite buffers and reporting deadlines.">
+  <title>Deadline-Aware Collaborative Audio Inference</title>
+  <style>
+    body {
+      max-width: 860px;
+      margin: 36px auto;
+      padding: 0 20px;
+      color: #222;
+      background: #fff;
+      font: 16px/1.6 Arial, sans-serif;
+    }
+    h1 { font-size: 28px; line-height: 1.25; }
+    h2 { margin-top: 32px; font-size: 21px; }
+    a { color: #1455a0; text-underline-offset: 2px; }
+    a:focus-visible { outline: 2px solid #1455a0; outline-offset: 3px; }
+    nav { margin: 20px 0; }
+    nav a { display: inline-block; margin: 0 16px 6px 0; }
+    li { margin-bottom: 7px; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { border: 1px solid #ccc; padding: 8px 12px; }
+    th { background: #f3f3f3; }
+    figure { margin: 24px 0; }
+    img { display: block; max-width: 100%; height: auto; }
+    figcaption, .small { font-size: 14px; color: #555; }
+    footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid #ccc; }
+    @media (max-width: 600px) {
+      body { margin: 20px auto; }
+      h1 { font-size: 24px; }
+      th, td { padding: 6px 8px; }
+    }
+  </style>
+</head>
+<body>
+<header><h1>Deadline-Aware Collaborative Audio Inference</h1>
+<p>Project 13 · UCLA ECE M202A / CS M213A · Fall 2026<br>Junchi Chen and Wei Zhang</p></header>
+<main>
+<h2>Research question</h2>
+<p>When should a receiver report a sound event immediately, wait for more features,
+or retrieve buffered audio before the reporting deadline?</p>
+<h2>System</h2>
+<p>An Arduino Nano 33 BLE Sense running Zephyr encodes 16 kHz audio and sends five
+features every 320 ms over USB. A Mac runs a frozen sound-event detector and a
+learned controller with a two-second reporting deadline. It can request 256 ms of
+PCM while the samples remain in the Nano’s ring buffer.</p>
+<h2>Results</h2>
+<p>On 138 internal recordings in hardware-calibrated desktop replay, timely boundary
+F1 reached 40.287% with V1.3 and 38.404% with immediate reporting. Disabling
+PCM retrieval gave 40.306%. The comparison did not establish an aggregate
+accuracy gain from retrieval.</p>
+<p>Physical runs verified feature streaming, controller decisions and PCM retrieval.
+In an additional three-recording board pilot, two pairs passed verification.
+V1.3 produced three fewer false boundaries on those two recordings.</p>
+<h2>Project materials</h2>
+<ul><li><a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/README.md">Project overview and setup</a></li>
+<li><a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/architecture.md">Architecture</a></li>
+<li><a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/feasibility.md">Feasibility checkpoint</a></li>
+<li><a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/reports/Controller_V1_3_Final_Internal_Evaluation.md">Internal evaluation</a></li>
+<li><a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/reports/PHYSICAL_TEST_RESULTS_FINAL.md">Physical results</a></li>
+<li><a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/reports/Batch_replay_pilot.md">Batch replay pilot</a></li>
+<li><a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/references.md">Related research</a></li>
+</ul></main></body></html>

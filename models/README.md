@@ -15,3 +15,7 @@ All model bytes and embedded configurations are unchanged. See `configs/layout.j
 for canonical-to-historical paths and SHA-256 identities. No training or re-export
 occurred during reorganization. Root `requirements.txt` records the tested Python
 packages. The original experimental conclusions are retained under `docs/reports/`.
+
+The other width variants under `distill/` reproduce earlier encoder comparisons.
+The [distillation report](../docs/distillation_refine.md) identifies the model
+and normalization settings for each experiment.

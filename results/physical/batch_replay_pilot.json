@@ -1,0 +1,231 @@
+{
+  "deadline_ms": 2000,
+  "planned_recordings": [
+    "YzY_7jujh3t4_300.000_310.000.wav",
+    "Y-8ju6V8B5Oc_40.000_50.000.wav",
+    "Y--4gqARaEJE_0.000_10.000.wav"
+  ],
+  "attempted_pairs": 3,
+  "accepted_pairs": [
+    "YzY_7jujh3t4_300.000_310.000.wav",
+    "Y--4gqARaEJE_0.000_10.000.wav"
+  ],
+  "runs": [
+    {
+      "clip": "YzY_7jujh3t4_300.000_310.000.wav",
+      "policy": "REPORT",
+      "wire_audit": {
+        "status": "pass",
+        "feature_payload_bytes": 17920,
+        "maximum_int8_feature_error": 0,
+        "pcm_protocol_bytes": 0,
+        "requests": 0,
+        "pcm_payload_matches_fixture": true
+      },
+      "status": "pass",
+      "error": null,
+      "frames": 140,
+      "batches": 28,
+      "dropped_batches": 0,
+      "queue_high_water": 1,
+      "wait_timeouts": 0,
+      "mean_frame_delay_ms": 716.3364884286054,
+      "p95_frame_delay_ms": 850.3969232454896,
+      "late_frames": 0,
+      "conservative_late_frames": 0,
+      "compact_payload_bytes": 17920,
+      "feature_wire_bytes": 18667,
+      "pcm_wire_bytes": 0,
+      "unclassified_received_bytes": 0,
+      "received_application_bytes": 18899,
+      "stream_protocol_bytes": 18698,
+      "total_application_bytes": 18899,
+      "timely_boundary": {
+        "tp": 4,
+        "fp": 5,
+        "fn": 0,
+        "micro_f1": 0.6153846153846154,
+        "mae_ms": 54.499999999999766
+      }
+    },
+    {
+      "clip": "YzY_7jujh3t4_300.000_310.000.wav",
+      "policy": "V1.3",
+      "wire_audit": {
+        "status": "pass",
+        "feature_payload_bytes": 17920,
+        "maximum_int8_feature_error": 0,
+        "pcm_protocol_bytes": 0,
+        "requests": 0,
+        "pcm_payload_matches_fixture": true
+      },
+      "status": "pass",
+      "error": null,
+      "frames": 140,
+      "batches": 28,
+      "dropped_batches": 0,
+      "queue_high_water": 1,
+      "wait_timeouts": 0,
+      "mean_frame_delay_ms": 850.0748529833343,
+      "p95_frame_delay_ms": 1112.0240850865841,
+      "late_frames": 0,
+      "conservative_late_frames": 0,
+      "compact_payload_bytes": 17920,
+      "feature_wire_bytes": 18667,
+      "pcm_wire_bytes": 0,
+      "unclassified_received_bytes": 0,
+      "received_application_bytes": 18899,
+      "stream_protocol_bytes": 18698,
+      "total_application_bytes": 18899,
+      "timely_boundary": {
+        "tp": 4,
+        "fp": 4,
+        "fn": 0,
+        "micro_f1": 0.6666666666666666,
+        "mae_ms": 54.499999999999766
+      }
+    },
+    {
+      "clip": "Y-8ju6V8B5Oc_40.000_50.000.wav",
+      "policy": "V1.3",
+      "wire_audit": {
+        "status": "failed",
+        "error": "Compact output exceeds existing \u00b11 int8 reference tolerance"
+      },
+      "status": "failed",
+      "error": "ValueError('Nano stream reported failure')",
+      "frames": 132,
+      "batches": 28,
+      "dropped_batches": 0,
+      "queue_high_water": 1,
+      "wait_timeouts": 0,
+      "mean_frame_delay_ms": 947.1372825134207,
+      "p95_frame_delay_ms": 1167.8774936012924,
+      "late_frames": 0,
+      "conservative_late_frames": 0,
+      "compact_payload_bytes": 17920,
+      "feature_wire_bytes": 18667,
+      "pcm_wire_bytes": 8536,
+      "unclassified_received_bytes": 0,
+      "received_application_bytes": 27418,
+      "stream_protocol_bytes": 27234,
+      "total_application_bytes": 27435
+    },
+    {
+      "clip": "Y-8ju6V8B5Oc_40.000_50.000.wav",
+      "policy": "REPORT",
+      "wire_audit": {
+        "status": "failed",
+        "error": "Compact output exceeds existing \u00b11 int8 reference tolerance"
+      },
+      "status": "failed",
+      "error": "ValueError('Nano stream reported failure')",
+      "frames": 135,
+      "batches": 28,
+      "dropped_batches": 0,
+      "queue_high_water": 1,
+      "wait_timeouts": 0,
+      "mean_frame_delay_ms": 716.8172299289041,
+      "p95_frame_delay_ms": 846.2502830997109,
+      "late_frames": 0,
+      "conservative_late_frames": 0,
+      "compact_payload_bytes": 17920,
+      "feature_wire_bytes": 18667,
+      "pcm_wire_bytes": 0,
+      "unclassified_received_bytes": 0,
+      "received_application_bytes": 18899,
+      "stream_protocol_bytes": 18698,
+      "total_application_bytes": 18899
+    },
+    {
+      "clip": "Y--4gqARaEJE_0.000_10.000.wav",
+      "policy": "REPORT",
+      "wire_audit": {
+        "status": "pass",
+        "feature_payload_bytes": 17920,
+        "maximum_int8_feature_error": 0,
+        "pcm_protocol_bytes": 0,
+        "requests": 0,
+        "pcm_payload_matches_fixture": true
+      },
+      "status": "pass",
+      "error": null,
+      "frames": 140,
+      "batches": 28,
+      "dropped_batches": 0,
+      "queue_high_water": 2,
+      "wait_timeouts": 0,
+      "mean_frame_delay_ms": 717.1108017829912,
+      "p95_frame_delay_ms": 852.4580225847661,
+      "late_frames": 0,
+      "conservative_late_frames": 0,
+      "compact_payload_bytes": 17920,
+      "feature_wire_bytes": 18667,
+      "pcm_wire_bytes": 0,
+      "unclassified_received_bytes": 0,
+      "received_application_bytes": 18899,
+      "stream_protocol_bytes": 18698,
+      "total_application_bytes": 18899,
+      "timely_boundary": {
+        "tp": 0,
+        "fp": 13,
+        "fn": 8,
+        "micro_f1": 0.0,
+        "mae_ms": null
+      }
+    },
+    {
+      "clip": "Y--4gqARaEJE_0.000_10.000.wav",
+      "policy": "V1.3",
+      "wire_audit": {
+        "status": "pass",
+        "feature_payload_bytes": 17920,
+        "maximum_int8_feature_error": 0,
+        "pcm_protocol_bytes": 8555,
+        "requests": 1,
+        "pcm_payload_matches_fixture": true
+      },
+      "status": "pass",
+      "error": null,
+      "frames": 140,
+      "batches": 28,
+      "dropped_batches": 0,
+      "queue_high_water": 5,
+      "wait_timeouts": 0,
+      "mean_frame_delay_ms": 769.9558071650565,
+      "p95_frame_delay_ms": 964.557527411729,
+      "late_frames": 0,
+      "conservative_late_frames": 0,
+      "compact_payload_bytes": 17920,
+      "feature_wire_bytes": 18667,
+      "pcm_wire_bytes": 8555,
+      "unclassified_received_bytes": 0,
+      "received_application_bytes": 27435,
+      "stream_protocol_bytes": 27253,
+      "total_application_bytes": 27454,
+      "timely_boundary": {
+        "tp": 0,
+        "fp": 11,
+        "fn": 8,
+        "micro_f1": 0.0,
+        "mae_ms": null
+      }
+    }
+  ],
+  "pooled_timely_boundary": {
+    "REPORT": {
+      "tp": 4,
+      "fp": 18,
+      "fn": 8,
+      "micro_f1": 0.23529411764705882,
+      "mae_ms": 54.499999999999766
+    },
+    "V1.3": {
+      "tp": 4,
+      "fp": 15,
+      "fn": 8,
+      "micro_f1": 0.25806451612903225,
+      "mae_ms": 54.499999999999766
+    }
+  }
+}

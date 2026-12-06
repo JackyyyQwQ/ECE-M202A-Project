@@ -1,0 +1,58 @@
+{
+  "model": "ds_w025_window2_block5",
+  "kernels": "cmsis-nn",
+  "source_recording": "YzY_7jujh3t4_300.000_310.000.wav",
+  "sample_rate_hz": 16000,
+  "block_interval_us": 320000,
+  "probe_flash_bytes": 300640,
+  "probe_ram_bytes": 129720,
+  "arena_used_bytes": 63556,
+  "arena_reserved_bytes": 81920,
+  "blocks": [
+    {
+      "block": 0,
+      "first_feature_sample": 4096,
+      "frontend_us": 287689,
+      "cnn_us": 216003,
+      "total_us": 503692,
+      "input_max_lsb": 0,
+      "output_max_lsb": 0
+    },
+    {
+      "block": 1,
+      "first_feature_sample": 9216,
+      "frontend_us": 104736,
+      "cnn_us": 215972,
+      "total_us": 320708,
+      "input_max_lsb": 0,
+      "output_max_lsb": 0
+    },
+    {
+      "block": 2,
+      "first_feature_sample": 14336,
+      "frontend_us": 104858,
+      "cnn_us": 215972,
+      "total_us": 320830,
+      "input_max_lsb": 0,
+      "output_max_lsb": 0
+    },
+    {
+      "block": 3,
+      "first_feature_sample": 19456,
+      "frontend_us": 105072,
+      "cnn_us": 216003,
+      "total_us": 321075,
+      "input_max_lsb": 0,
+      "output_max_lsb": 0
+    },
+    {
+      "block": 4,
+      "first_feature_sample": 24576,
+      "frontend_us": 105194,
+      "cnn_us": 215820,
+      "total_us": 321014,
+      "input_max_lsb": 0,
+      "output_max_lsb": 0
+    }
+  ]
+}
