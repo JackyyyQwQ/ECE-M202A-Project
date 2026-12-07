@@ -9,7 +9,8 @@ import tensorflow as tf
 import torch
 import torchaudio
 
-from distill_cnn import OUT, RELEASED, ROOT, db_mel, load_teacher, normalise
+from distill_cnn import OUT, RELEASED, ROOT, db_mel, normalise
+from scripts.pretrained_sed import CHECKPOINT, load_detector
 
 
 def c_array(name, c_type, values):
@@ -29,6 +30,8 @@ def main():
     parser.add_argument("--blocks", type=int, default=5,
                         help="number of five-feature batches (5–28, each extra batch adds 320 ms)")
     parser.add_argument("--output", type=Path, help="write a fixture to a separate file")
+    parser.add_argument("--upstream", type=Path, default=ROOT / "cache/DESED_task")
+    parser.add_argument("--checkpoint", type=Path, default=CHECKPOINT)
     args = parser.parse_args()
     if not 5 <= args.blocks <= 28:
         parser.error("--blocks must be between 5 and 28")
@@ -44,7 +47,7 @@ def main():
         parser.error(f"need {samples} samples at 16 kHz")
     pcm = np.clip(np.rint(audio[:samples].numpy() * 32768), -32768, 32767).astype(np.int16)
 
-    _, mel = load_teacher()
+    _, mel, _ = load_detector(args.upstream, args.checkpoint)
     if (mel.n_fft, mel.hop_length, mel.n_mels) != (2048, 256, 128):
         raise ValueError("The fixture requires the 2048-point, 128-band frontend")
     db = db_mel(torch.from_numpy(pcm.astype(np.float32) / 32768)[None], mel)[0].numpy()

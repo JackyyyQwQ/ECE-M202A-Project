@@ -118,32 +118,46 @@ and start at `conda activate`. Run all commands below from the repository root.
 
 ### 2. Install the frozen model and fixture assets
 
-Get `p13-deployment-2026-12-05.tar.gz` from the project team. Replace the path
-below with the downloaded file. Leave it compressed for the installer.
+Git already contains our compact CNN and V1/V1.3 controller weights. Set up
+the official DCASE 2023 checkpoint and DESED source once on a fresh checkout:
 
 ```bash
-python scripts/setup_assets.py --bundle /path/to/p13-deployment-2026-12-05.tar.gz
+mkdir -p models/external/dcase2023
+git clone https://github.com/DCASE-REPO/DESED_task.git models/external/DESED_task
+git -C models/external/DESED_task checkout c6bcb45b8b986ccde5c56bb86eefaf9d19b2320c
+curl --fail --location \
+  https://zenodo.org/records/7759146/files/dcase2023_task4_baseline.zip \
+  --output models/external/dcase2023/baseline.zip
+unzip -j models/external/dcase2023/baseline.zip \
+  'ckpt/legacy_epoch=176-step=20886.ckpt' -d models/external/dcase2023
+printf '%s  %s\n' \
+  '16a7f4cef26265ce68623bc275a0dac0cdac1d0aa72c1ace4d89ff6c4d5fc4ce' \
+  'models/external/dcase2023/legacy_epoch=176-step=20886.ckpt' | shasum -a 256 -c -
 python scripts/project.py verify
 ```
 
-The bundle supplies the pinned DCASE 2023 checkpoint and DESED source, short,
-long and adaptive fixture headers under `firmware/fixtures/`, and prebuilt
-USB binaries under `results/firmware_builds/`. The compact CNN and controller
-weights are already in Git. `verify` checks frozen input hashes and prints
-`PASS` with 280 action and score checks. See the
-[asset manifests](configs/artifacts/) for exact file identities.
+The checksum command should print `OK`. The model check should print `PASS`
+with 280 action and score checks. The model archive is the
+[official DCASE release](https://zenodo.org/records/7759146).
 
-If you only need the external model files, the
-[official checkpoint](https://zenodo.org/records/7759146) and
-[upstream source](https://github.com/DCASE-REPO/DESED_task) can be obtained
-separately. Place the checkpoint at
-`models/external/dcase2023/legacy_epoch=176-step=20886.ckpt` and the clean
-checkout at `models/external/DESED_task`, pinned to
-`c6bcb45b8b986ccde5c56bb86eefaf9d19b2320c`. For fixture-dependent commands,
-obtain the exact fixture files from the deployment bundle. The bundle is
-distributed separately through the team.
+**Optional original test assets.** The separate `p13-deployment-2026-12-05.tar.gz`
+is a team archive with the same model files, the exact short/long/adaptive test
+fixtures, and their prebuilt USB firmware. Use it to repeat the original
+fixture-based experiments. If you have the archive, the installer verifies and
+restores it to the expected paths:
+
+```bash
+python scripts/setup_assets.py --bundle /path/to/p13-deployment-2026-12-05.tar.gz
+```
+
+The bundle's [manifest](configs/artifacts/deployment.json) records its contents
+and hashes. For a new batch demo, Step 4 shows how to generate the build
+input from a public WAV.
 
 ### 3. Run a desktop smoke test
+
+Install the original short and long fixtures from the optional team archive
+in Step 2 for this exact smoke test.
 
 ```bash
 python scripts/project.py smoke
@@ -171,11 +185,22 @@ Skip the build and flash if your Nano already has the dual-link batch firmware.
    docker image inspect p13-firmware >/dev/null 2>&1 || bash firmware/run setup
    ```
 
-2. Build one image that supports both USB and BLE:
+2. Generate the frontend table input using a public recording, then build the
+   USB/BLE image. The build extracts only the Hamming window and mel filters
+   from this header. Audio is uploaded at runtime.
 
    ```bash
-   python scripts/project.py build-batch firmware/fixtures/short/pcm_fixture.h ble
+   python scripts/project.py fetch-public
+   python scripts/prepare_pcm_probe.py --run ds_w0125_window2 \
+     --upstream models/external/DESED_task \
+     --checkpoint models/external/dcase2023/legacy_epoch=176-step=20886.ckpt \
+     --output output/nano-probe/public-setup/pcm_fixture.h \
+     data/raw/dcase2019_public_eval/wav/-0H7vrzA80U_4_14.wav
+   python scripts/project.py build-batch output/nano-probe/public-setup/pcm_fixture.h ble
    ```
+
+   With the optional team archive, you can instead pass
+   `firmware/fixtures/short/pcm_fixture.h` directly to `build-batch`.
 
    The output is `output/batch-ble/zephyr.bin`. A clean build may take several minutes.
 
