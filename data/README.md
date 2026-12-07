@@ -16,7 +16,7 @@ python scripts/project.py fetch-public
 The downloader checks the archive MD5 and extracts 692 WAV files. Look for
 `data/raw/dcase2019_public_eval/wav/`, `public.tsv`, and `manifest.json`.
 The TSV records event classes and onset and offset times in seconds. Use the
-[detector reproduction steps](../docs/dcase2019_model_comparison.md#evidence-and-reproduction)
+[detector reproduction steps](../docs/dcase2019_model_comparison.md#evidence-and-reproduction),
 [run one recording on the Nano](../README.md#5-run-one-recording-from-terminal), or
 [run the frozen controller replay](../README.md#run-the-frozen-controller-on-the-official-public-recordings).
 
@@ -61,11 +61,36 @@ git -C cache/DCASE2019_task4 checkout 90d35b6191a5d8de05bca816ebc1a836e4a83a00
 python scripts/fetch_validation.py
 ```
 
-The downloader writes `data/raw/dcase2019_validation_youtube/wav/` and
-`validation.tsv`. These recordings support the lookahead sweep and controller
-experiments. To reproduce the frozen controller table, use the original WAVs
-and annotations matching the [split manifest](../configs/frozen/controller_v1/splits.json).
-It specifies 639 training, 137 validation and 138 internal-test recordings.
-YouTube availability and audio encodes can change. Obtain the original files
-from the team if your download differs from the manifest.
-[Exact inputs and internal evaluation commands](../README.md#frozen-controller-evaluation-on-138-internal-recordings)
+The downloader writes the WAVs to `data/raw/dcase2019_validation_youtube/wav/`
+and the event labels to `data/raw/dcase2019_validation_youtube/validation.tsv`.
+
+### Controller data split
+
+We started with 915 development recordings recovered from YouTube. We excluded
+one clip whose source also appears in the official public evaluation set and
+grouped the remaining clips by original YouTube video ID. We sorted the source
+IDs, shuffled them with NumPy's `default_rng(2026)`, and took the first 70% of
+groups for training, the next 15% for validation and the rest for internal
+testing. The training and validation group counts were rounded down.
+
+| Partition | Recordings |
+| --- | ---: |
+| Training | 639 |
+| Validation | 137 |
+| Internal test | 138 |
+
+After downloading the development recordings, run from the repository root:
+
+```bash
+python scripts/verify_controller_split.py
+```
+
+This rebuilds the assignments from the recovered inventory in the checked-in
+[split manifest](../configs/frozen/controller_v1/splits.json), checks the public
+source exclusion, and verifies the SHA-256 of the 138 test WAVs and their labels.
+On success it prints the three partition counts and `PASS`. If it reports a
+missing file or a hash mismatch, get the original WAV or annotation file before
+running the historical evaluation. A newly downloaded clip can have the same
+filename and different audio bytes.
+
+[Reproduce the internal test table](../results/README.md#reproduce-the-internal-test-table).

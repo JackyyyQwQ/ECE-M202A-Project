@@ -7,7 +7,7 @@ batching and the PCM retrieval protocol are unchanged. The final model header is
 archived locally and in earlier Git history.
 
 The [build and flash guide](../README.md#4-build-and-flash-the-nano) uses a public WAV
-to prepare frontend constants. The [historical adaptive run](../README.md#original-adaptive-usb-run)
+to prepare frontend constants. The [historical adaptive run](../docs/reports/PHYSICAL_TEST_RESULTS_FINAL.md)
 uses its exact fixture header and firmware.
 Use `python scripts/project.py build short|long|adaptive` for a fresh build workspace.
 The original build/export scripts are in `scripts/firmware/` and are executed at their

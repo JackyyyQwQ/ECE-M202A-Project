@@ -49,8 +49,10 @@ delay was **861.06/1,080.73 ms**, with no 2,000 ms deadline misses. Its mean exc
 the proposed 850 ms reference limit. This demonstrates adaptive execution, not an
 accuracy gain. [Physical results](docs/reports/PHYSICAL_TEST_RESULTS_FINAL.md).
 
-**Frozen internal evaluation:** hardware-calibrated desktop replay on 138 recordings;
-these are not direct hardware measurements.
+**Internal test split:** hardware-calibrated desktop replay on 138 recordings
+from the DESED development corpus. The controller split uses 639 recordings for
+training and 137 for validation. [Data split](data/README.md#controller-data-split) ·
+[Internal replay instructions](results/README.md#reproduce-the-internal-test-table).
 
 | Policy | Timely boundary F1 | Mean / p95 delay | PCM requests |
 |---|---:|---:|---:|
@@ -104,7 +106,7 @@ weights, benchmarks and scripts retain their checkpoint paths for reproduction.
 | Verify the shipped models and simulate a USB session | [Steps 1–3](#1-set-up-the-mac) |
 | Run a recording on a Nano over USB or BLE | [Steps 1–2](#1-set-up-the-mac), then [Steps 4–5](#4-build-and-flash-the-nano) |
 | Inspect results without a Nano | [Saved results](results/README.md) |
-| Reproduce an evaluation table | [Step 7](#7-reproduce-the-reported-results) |
+| Evaluate the released controller on public recordings | [Step 7](#7-reproduce-the-reported-results) |
 
 ### 1. Set up the Mac
 
@@ -251,65 +253,15 @@ timeline, V1.3 decisions and paired scores, and writes traces to
 
 ### 7. Reproduce the reported results
 
-Start with [Mac setup](#1-set-up-the-mac) and [model verification](#2-install-the-frozen-model-and-fixture-assets).
-Use the public recordings to run the system from a fresh clone. The
-[results index](results/README.md) maps the reported findings to their saved
-measurements and original experiment settings.
-
-#### Run a paired hardware comparison
-
-[Build and flash the Nano](#4-build-and-flash-the-nano), then follow
-[Step 5](#5-run-one-recording-from-terminal) to run REPORT and V1.3 on the same
-public WAV. Start with USB. To compare transports, repeat with BLE using the same
-recording and a separate output directory. Open `paired.json` in each directory
-for the boundary scores, reporting delay, PCM bytes and controller actions.
-For the recordings and trial order used in the transport pilot, see the
-[BLE/USB report](docs/reports/BLE_USB_pilot.md).
-
-#### Original adaptive USB run
-
-The [hardware report](docs/reports/PHYSICAL_TEST_RESULTS_FINAL.md) and
-[run audit](results/physical/final_audit.json) record the original adaptive
-USB trial. Repeating that exact trial requires the original firmware image or a rebuild
-using the matching prerecorded fixture header. These files are unavailable in the
-public checkout. The paired hardware comparison above exercises the released
-controller and PCM request path on public audio. The chosen actions and scores
-depend on the recording.
-
-#### Frozen controller evaluation on 138 internal recordings
-
-The [published table](results/internal/comparison.csv) and
-[evaluation report](docs/reports/Controller_V1_3_Final_Internal_Evaluation.md)
-record this Mac replay with hardware-calibrated timing. To regenerate the table,
-the evaluator requires the original development WAVs and annotations matching
-the [split manifest](configs/frozen/controller_v1/splits.json), plus the original
-comparator outputs under `results/internal/evidence/legacy/`. The checkout
-includes the table and analysis. The comparator outputs and original audio
-are additional inputs. [Development audio sources](data/README.md#real-development-recordings).
-
-If the exact inputs are available, run:
-
-```bash
-python scripts/project.py evaluate --stage internal
-python scripts/project.py evaluate --stage analyze --population internal
-python scripts/project.py evaluate --stage audit --population internal
-python scripts/project.py evaluate --stage report --population internal
-```
-
-The regenerated table is saved under
-`results/runtime/frozen/ECE-M202A-Project/output/final_frozen_v13_evaluation/internal/`.
-
-#### Pretrained detector comparison on official public recordings
-
-Follow the [download instructions](data/README.md#official-desed-public-evaluation-recordings)
-to obtain the 692 recordings. The [detector comparison](docs/dcase2019_model_comparison.md#evidence-and-reproduction)
-lists the 2019 and 2023 checkpoints, the exact scoring commands and where the
-generated metrics are saved. Compare them with the
-[saved detector metrics](results/public_eval_summary.json).
+Start with [Mac setup](#1-set-up-the-mac) and
+[model verification](#2-install-the-frozen-model-and-fixture-assets).
+The examples below use the **692 official DESED public evaluation recordings**.
+For the original hardware trial and the 138-recording internal test table, see
+the [saved results](results/README.md).
 
 #### Run the frozen controller on the official public recordings
 
-Use the model files from Step 2. Complete the
+Complete the
 [public data and annotation setup](data/README.md#official-desed-public-evaluation-recordings)
 to download the recordings and install the pinned annotations. Then verify the inputs:
 
@@ -329,5 +281,21 @@ python scripts/project.py evaluate --stage report --population public
 This runs the released checkpoints on the Mac with hardware-calibrated timing.
 It uses the 2 s deadline and 9,000-byte PCM budget. Results and traces go under
 `results/runtime/frozen/ECE-M202A-Project/output/final_frozen_v13_evaluation/public/`.
-For physical Nano tests on selected public WAVs, use
-[Step 5](#5-run-one-recording-from-terminal).
+
+#### Run a paired hardware comparison
+
+[Build and flash the Nano](#4-build-and-flash-the-nano), then follow
+[Step 5](#5-run-one-recording-from-terminal) to run REPORT and V1.3 on the same
+public WAV. Start with USB. To compare transports, repeat with BLE using the same
+recording and a separate output directory. Open `paired.json` in each directory
+for the boundary scores, reporting delay, PCM bytes and controller actions.
+For the recordings and trial order used in the transport pilot, see the
+[BLE/USB report](docs/reports/BLE_USB_pilot.md).
+
+#### Pretrained detector comparison on official public recordings
+
+Follow the [download instructions](data/README.md#official-desed-public-evaluation-recordings)
+to obtain the 692 recordings. The [detector comparison](docs/dcase2019_model_comparison.md#evidence-and-reproduction)
+lists the 2019 and 2023 checkpoints, the exact scoring commands and where the
+generated metrics are saved. Compare them with the
+[saved detector metrics](results/public_eval_summary.json).
