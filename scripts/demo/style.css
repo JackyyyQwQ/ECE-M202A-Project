@@ -1,0 +1,18 @@
+:root{font:16px/1.5 system-ui,sans-serif;color:#172838;background:#eff3f2;--green:#086653;--border:#cad7d2}
+*{box-sizing:border-box}body{margin:0}main{width:min(960px,calc(100% - 32px));margin:32px auto 64px}
+header{border-top:5px solid var(--green);padding:22px 0 16px}h1{font-size:clamp(1.9rem,5vw,2.7rem);margin:.2rem 0}
+.eyebrow{font-size:.77rem;color:var(--green);font-weight:700;letter-spacing:.1em}
+section{background:white;border:1px solid var(--border);border-radius:8px;padding:24px;margin:16px 0}
+h2{margin:0 0 14px;font-size:1.25rem}p{margin:.6rem 0}.setup{display:grid;grid-template-columns:1.6fr 1fr;gap:28px}
+label{display:block;font-weight:650;margin:10px 0 4px}input,select,button{font:inherit;padding:9px 12px;border-radius:5px;border:1px solid var(--border)}
+input,select,audio{width:100%;min-width:0}audio{margin-top:12px}button{background:var(--green);color:#fff;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}summary{cursor:pointer;color:var(--green);margin-top:12px}
+.small{font-size:.86rem;color:#425866}#status{min-height:1.5em;margin-top:18px;font-weight:650}
+table{border-collapse:collapse;width:100%;margin:10px 0 20px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--border)}
+th{background:#eaf2ee}td{font-variant-numeric:tabular-nums}td button{padding:2px 6px;color:var(--green);background:transparent}
+.scroll{overflow:auto}.decision-scroll{max-height:28em;overflow:auto}.delta{font-weight:700;color:var(--green);margin-bottom:16px}
+@media(max-width:650px){.setup{grid-template-columns:1fr;gap:6px}section{padding:16px}}
+.event-tracks{margin:16px 0 24px;padding-right:10px}.event-track{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:12px;margin:8px 0}
+.event-rail{position:relative;height:24px;background:#eff3f2;border-radius:3px}.scored-span{position:absolute;inset-block:0;background:#d3e9df}
+.event-marker{position:absolute;top:6px;transform:translateX(-50%);width:12px;height:12px;border-radius:50%;padding:0;border:2px solid var(--green);z-index:1}
+.event-marker.offset{background:#fff}.event-marker:focus-visible{outline:2px solid #172838;z-index:2}

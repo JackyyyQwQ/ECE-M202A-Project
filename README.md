@@ -1,8 +1,8 @@
 # Deadline-Aware Collaborative Audio Inference
 
-[Project website](https://jackyyyqwq.github.io/ECE-M202A-Project/) · [Architecture](docs/architecture.md) · [Proposal](docs/proposal.md) · [Reproduce](docs/REPRODUCE.md) · [References](docs/references.md)
+[Project website](https://jackyyyqwq.github.io/ECE-M202A-Project/) · [Architecture](docs/architecture.md) · [Proposal](docs/proposal.md) · [Reproduce](docs/REPRODUCE.md) · [References](docs/references.md) · [Midterm slides](docs/slides/midterm-checkpoint.pdf) · [Team contributions](CONTRIBUTIONS.md)
 
-**UCLA ECE M202A / CS M213A · Fall 2026 · Junchi Chen and Wei Zhang**
+**P13 · UCLA ECE M202A / CS M213A · Fall 2026 · Junchi Chen and Wei Zhang**
 
 An Arduino Nano 33 BLE Sense replays prerecorded audio, computes compact INT8 CNN
 features and sends them over USB to a Mac. The Mac runs a frozen BiGRU detector and
@@ -92,33 +92,33 @@ The final model and protocol identities live in `configs/`. The frozen evaluator
 imports older comparators from `receiver/controllers/_compat/`. Historical student
 weights, benchmarks and scripts retain their checkpoint paths for reproduction.
 
-## Reproduce
+### Optional BLE transport
 
-Use the existing compatible Python 3.11 environment. For a new environment only:
+The dual-link Nano firmware supports USB or Nordic UART Service for the timed
+feature stream and PCM requests. The Mac uploads the fixture over USB before
+timing starts. The original frozen results above use USB. The
+[paired BLE/USB pilot](docs/reports/BLE_USB_pilot.md) records separate physical
+measurements. [Build and select a link](firmware/batch/README.md#select-usb-or-ble-for-inference).
 
-```bash
-conda env create --prefix ./.conda --file environment.yml
-conda activate "$PWD/.conda"
-```
+### Local hardware demo
 
-Install the separately supplied, hash-verified deployment bundle; it contains the
-external DCASE checkpoint/source and exact PCM fixtures/firmware exports:
+The [web demo](scripts/demo/README.md) plays local DESED public evaluation
+recordings and runs a paired REPORT and V1.3 board test over USB or BLE.
+It shows event boundaries, policy choices and paired results.
 
-```bash
-python scripts/setup_assets.py --bundle /absolute/path/p13-deployment-2026-12-05.tar.gz
-python scripts/project.py verify
-python scripts/project.py test
-python scripts/project.py smoke
-python scripts/project.py receive --help
-```
+## Install and run
 
-The launcher assembles original frozen paths **only inside ignored
-`results/runtime/`**. Source, model and protocol bytes are unchanged. Use the launcher
-rather than directly executing relocated modules. No raw dataset, training buffer,
-inference cache, Conda environment or Docker image is committed.
+The tested host is an Apple Silicon Mac with Python 3.11. Set up the project
+environment and external model assets using the [reproduction guide](docs/REPRODUCE.md).
+From the repository root, these commands work from Terminal:
 
-See [reproduction and Nano operation](docs/REPRODUCE.md),
-[layout exceptions and retained dependencies](docs/REORGANIZATION.md), and
-[verification results](results/verification/summary.json). Microphone capture,
-full-prefix BiGRU growth, indefinite session boundaries, budget resets and counter
-rollover remain future work.
+| Task | Command or instructions |
+|---|---|
+| Quick local checks | `python scripts/project.py check` |
+| Frozen model verification and smoke replay | `python scripts/project.py verify`, then `python scripts/project.py smoke` |
+| Build and flash a Nano | [Build and flash commands](docs/CLI.md#build-and-flash) |
+| Run REPORT and V1.3 on the board | `python scripts/project.py run-batch --help` or [complete example](docs/CLI.md#run-the-nano-from-terminal) |
+| Reproduce evaluation tables | [Data, commands and outputs](docs/REPRODUCE.md#saved-evidence-and-frozen-evaluation) |
+| Optional local browser demo | `python scripts/project.py demo --help` |
+
+[Terminal command reference](docs/CLI.md) · [Saved outputs](results/README.md)

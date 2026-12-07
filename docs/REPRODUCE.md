@@ -1,5 +1,7 @@
 # Reproducing the final prerecorded system
 
+See the [Terminal command reference](CLI.md) for the current one-clip hardware workflow and the optional browser demo.
+
 Run commands from the repository root using the compatible Python 3.11 environment.
 The tested platform is macOS ARM64. `requirements.txt` retains the 83 previously
 installed exact package pins; no environment was reinstalled for this cleanup.

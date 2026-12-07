@@ -40,28 +40,63 @@
 <header><h1>Deadline-Aware Collaborative Audio Inference</h1>
 <p>Project 13 · UCLA ECE M202A / CS M213A · Fall 2026<br>Junchi Chen and Wei Zhang</p></header>
 <main>
-<h2>Research question</h2>
-<p>When should a receiver report a sound event immediately, wait for more features,
-or retrieve buffered audio before the reporting deadline?</p>
+<h2>Problem and contribution</h2>
+<p>Streaming raw audio gives a detector more evidence, but takes time and
+bandwidth. We built and measured a system that can send compact features by
+default, wait briefly for more features, or request one segment of raw audio
+before it expires. We build on the DCASE sound-event detection baseline and
+study the cost and benefit of each choice at the edge.
+<a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/references.md">Related work and credits</a></p>
 <h2>System</h2>
-<p>An Arduino Nano 33 BLE Sense running Zephyr encodes 16 kHz audio and sends five
-features every 320 ms over USB. A Mac runs a frozen sound-event detector and a
-learned controller with a two-second reporting deadline. It can request 256 ms of
-PCM while the samples remain in the Nano’s ring buffer.</p>
-<h2>Results</h2>
-<p>On 138 internal recordings in hardware-calibrated desktop replay, timely boundary
-F1 reached 40.287% with V1.3 and 38.404% with immediate reporting. Disabling
-PCM retrieval gave 40.306%. The comparison did not establish an aggregate
-accuracy gain from retrieval.</p>
-<p>Physical runs verified feature streaming, controller decisions and PCM retrieval.
-In an additional three-recording board pilot, two pairs passed verification.
-V1.3 produced three fewer false boundaries on those two recordings.</p>
+<p>A Nano 33 BLE Sense running Zephyr processes 16 kHz prerecorded audio at its
+recording rate. A distilled int8 CNN emits five feature frames every 320 ms.
+The Nano keeps the latest two seconds of PCM. The Mac runs a frozen BiGRU and
+uses the V1.3 controller to REPORT, WAIT for more features, or REFINE with a
+256 ms PCM request. The deadline is two seconds per frame and the extra PCM
+budget is 9,000 protocol bytes per recording.
+<a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/architecture.md">Architecture</a></p>
+<h2>Evaluation</h2>
+<p>The frozen internal evaluation uses 138 labeled recordings with
+hardware-calibrated desktop timing. Timely boundary F1 counts a boundary
+match only if the host also reports it within the deadline. The physical
+USB/BLE pilot measures actual device execution and communication.</p>
+<div class="table-scroll"><table>
+<caption>Internal desktop replay on 138 recordings</caption>
+<thead><tr><th scope="col">Policy</th><th scope="col">Timely boundary F1</th><th scope="col">Mean delay</th></tr></thead>
+<tbody>
+<tr><td>REPORT</td><td>38.404%</td><td>700 ms</td></tr>
+<tr><td>Original V1</td><td>39.839%</td><td>790 ms</td></tr>
+<tr><td>V1.3, REFINE enabled</td><td>40.287%</td><td>822 ms</td></tr>
+<tr><td>V1.3, REFINE disabled</td><td>40.306%</td><td>803 ms</td></tr>
+</tbody></table></div>
+<p>V1.3 was 0.448 percentage points above V1, with a paired 95% interval of
+−0.245 to +1.179 points. The extra PCM requests did not produce a measurable
+aggregate accuracy improvement. <a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/reports/Controller_V1_3_Final_Internal_Evaluation.md">Internal evaluation</a></p>
+<div class="table-scroll"><table>
+<caption>Physical pilot with the same two recordings and dual-link firmware</caption>
+<thead><tr><th scope="col">V1.3 metric</th><th scope="col">USB</th><th scope="col">BLE</th></tr></thead>
+<tbody><tr><td>Mean report delay</td><td>809 ms</td><td>852 ms</td></tr>
+<tr><td>PCM round-trip time, one request per link</td><td>86 ms</td><td>737 ms</td></tr>
+<tr><td>Late frames</td><td>0 of 280</td><td>0 of 280</td></tr>
+</tbody></table></div>
+<p>The Nano delivered complete features and identical requested PCM in the
+pilot. V1.3 removed three false boundaries against REPORT on both links.
+This two-recording pilot cannot estimate a population-level gain. The project
+validated finite prerecorded replay. Live microphone capture and sustained
+streaming remain future work. The official public corpus was used to evaluate
+the pretrained detector. The full public V1.3 evaluation remains outstanding.
+<a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/reports/BLE_USB_pilot.md">Physical pilot</a></p>
+<h2>Team contributions</h2>
+<ul>
+<li>Junchi Chen: Nano firmware and replay, USB/BLE integration, board experiments, and hardware demo.</li>
+<li>Wei Zhang: learned controller experiments, frozen evaluation, provenance, and deployment packaging.</li>
+<li>Both: system design, interfaces, evaluation and interpretation.</li>
+</ul>
 <h2>Project materials</h2>
-<ul><li><a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/README.md">Project overview and setup</a></li>
-<li><a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/architecture.md">Architecture</a></li>
-<li><a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/feasibility.md">Feasibility checkpoint</a></li>
-<li><a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/reports/Controller_V1_3_Final_Internal_Evaluation.md">Internal evaluation</a></li>
-<li><a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/reports/PHYSICAL_TEST_RESULTS_FINAL.md">Physical results</a></li>
-<li><a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/reports/Batch_replay_pilot.md">Batch replay pilot</a></li>
-<li><a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/references.md">Related research</a></li>
-</ul></main></body></html>
+<ul>
+<li><a href="https://github.com/JackyyyQwQ/ECE-M202A-Project">GitHub repository</a></li>
+<li><a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/REPRODUCE.md">Reproduction guide</a> and
+<a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/CLI.md">Terminal commands</a></li>
+<li><a href="docs/slides/midterm-checkpoint.pdf">Midterm checkpoint slides (PDF, November 12, 2026)</a></li>
+</ul>
+</main></body></html>

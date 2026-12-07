@@ -1,6 +1,7 @@
 """Paired physical REPORT and V1.3 replay on consecutive labeled WAVs."""
 import argparse
 import array
+from contextlib import nullcontext
 import csv
 import fcntl
 import hashlib
@@ -14,11 +15,6 @@ import time
 import zlib
 from collections import Counter, defaultdict
 
-import numpy as np
-import soundfile as sf
-import torch
-import torchaudio
-
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 from _layout import prepare
@@ -29,6 +25,11 @@ SAMPLES = (FRAMES - 1) * 256 + 1024
 
 
 def fixture(path, mel, interpreter):
+    import numpy as np
+    import soundfile as sf
+    import torch
+    import torchaudio
+
     from distill_cnn import db_mel, normalise
     audio, rate = sf.read(path, dtype="float32", always_2d=True)
     wave = torch.from_numpy(audio.mean(axis=1))
@@ -66,7 +67,7 @@ def write_all(fd, data):
         view = view[sent:]
 
 
-def upload(reader, blob):
+def upload(reader, blob, link="usb"):
     deadline = time.monotonic() + 15
     while True:
         line = reader.line(deadline).strip()
@@ -74,7 +75,8 @@ def upload(reader, blob):
             break
         if line.startswith((b"P13 BATCH", b"P13 TFLM")):
             raise ValueError("Wrong batch firmware or fixture size")
-    write_all(reader.fd, f"LOAD {len(blob)} {zlib.crc32(blob):08x}\n".encode())
+    prefix = "BLE " if link == "ble" else ""
+    write_all(reader.fd, f"{prefix}LOAD {len(blob)} {zlib.crc32(blob):08x}\n".encode())
     offset = 0
     while True:
         line = reader.line(time.monotonic() + 30).strip()
@@ -90,6 +92,7 @@ def upload(reader, blob):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", required=True)
+    parser.add_argument("--link", choices=("usb", "ble"), default="usb")
     parser.add_argument("--annotations", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("wav", nargs="+", type=Path)
@@ -103,6 +106,8 @@ def main():
     names = [p.name for p in args.wav]
     if len(set(names)) != len(names) or any(n not in labels for n in names):
         parser.error("Use distinct WAV filenames present in the annotation table")
+
+    import torch
 
     runtime = prepare()
     sys.path.insert(0, str(runtime))
@@ -139,19 +144,25 @@ def main():
                 time.sleep(.1)
             with open_usb(args.port) as reader, wire.open("x") as log:
                 try:
-                    setup_bytes = upload(reader, blob)
-                    transport = SerialTransport(reader, 10, log)
-                    engine = Engine(transport, audio, config, policy, 2026)
-                    try:
-                        engine.run()
-                    except ValueError as error:
-                        if str(error) != "Nano stream reported failure":
-                            raise
-                    finally:
-                        trace = engine.trace()
-                        trace.update(clip=path.name, upload_payload_bytes=setup_bytes,
-                                     pcm_sha256=hashlib.sha256(pcm.tobytes()).hexdigest())
-                        Path(str(prefix) + ".json").write_text(json.dumps(trace))
+                    setup_bytes = upload(reader, blob, args.link)
+                    link_context = nullcontext((reader, {}))
+                    if args.link == "ble":
+                        from ble_link import open_ble
+                        link_context = open_ble()
+                    with link_context as (stream_reader, ble_counts):
+                        transport = SerialTransport(stream_reader, 10, log)
+                        engine = Engine(transport, audio, config, policy, 2026)
+                        try:
+                            engine.run()
+                        except ValueError as error:
+                            if str(error) != "Nano stream reported failure":
+                                raise
+                        finally:
+                            trace = engine.trace()
+                            trace.update(clip=path.name, transport_kind=args.link, ble_counts=dict(ble_counts),
+                                         upload_payload_bytes=setup_bytes,
+                                         pcm_sha256=hashlib.sha256(pcm.tobytes()).hexdigest())
+                            Path(str(prefix) + ".json").write_text(json.dumps(trace))
                 finally:
                     fcntl.ioctl(reader.fd, termios.TIOCMBIC, array.array("i", [termios.TIOCM_DTR]))
                     time.sleep(.15)
@@ -159,9 +170,10 @@ def main():
             try:
                 audit = verify(rows, expected, pcm)
             except AssertionError as error:
-                audit = {"status": "failed", "error": str(error) or "USB audit mismatch"}
+                audit = {"status": "failed", "error": str(error) or "Packet audit mismatch"}
             row = {"clip": path.name, "policy": policy, "wire_audit": audit,
-                   "status": trace["status"], "error": trace["error"], **trace["summary"]}
+                   "status": trace["status"], "error": trace["error"], "link": args.link,
+                   "actions": trace["actions"], "refinements": trace["refinements"], **trace["summary"]}
             if trace["status"] == "pass" and audit["status"] == "pass" and len(trace["frames"]) == BLOCKS * 5:
                 counts, errors = score(trace, labels[path.name], 2000)["timely_boundary"]
                 row["timely_boundary"] = summarize(counts, errors)
@@ -174,9 +186,14 @@ def main():
             for policy, (counts, errors) in pair.items():
                 totals[policy].update(counts)
                 errors_by_policy[policy].extend(errors)
-        result = {"deadline_ms": 2000, "planned_recordings": names, "attempted_pairs": i + 1,
+        result = {"transport": args.link, "deadline_ms": 2000, "planned_recordings": names, "attempted_pairs": i + 1,
                   "accepted_pairs": accepted, "runs": per_clip,
                   "pooled_timely_boundary": {p: summarize(c, errors_by_policy[p]) for p, c in totals.items()}}
+        if accepted:
+            scores = result["pooled_timely_boundary"]
+            if all(scores[p]["micro_f1"] is not None for p in ("REPORT", "V1.3")):
+                result["v13_minus_report_f1_percentage_points"] = 100 * (
+                    scores["V1.3"]["micro_f1"] - scores["REPORT"]["micro_f1"])
         (args.out / "paired.json").write_text(json.dumps(result, indent=2))
     print(result["pooled_timely_boundary"])
 

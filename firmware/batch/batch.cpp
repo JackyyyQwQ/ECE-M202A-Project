@@ -7,6 +7,10 @@
 #include <zephyr/sys/reboot.h>
 
 int p13_probe_main();
+#ifdef P13_BLE
+extern bool p13_wireless;
+bool p13_ble_ready();
+#endif
 namespace {
 constexpr size_t page = 4096;
 constexpr size_t reserved = (sizeof(BatchFixture) + page - 1) / page * page;
@@ -48,7 +52,12 @@ bool receive_fixture() {
     } while (line[n++] != '\n');
     unsigned long length, crc;
     char extra;
-    if (sscanf(line, "LOAD %lu %lx %c", &length, &crc, &extra) != 2 || length != sizeof(BatchFixture)) return false;
+    const char *command = line;
+#ifdef P13_BLE
+    p13_wireless = strncmp(line, "BLE ", 4) == 0;
+    if (p13_wireless) command += 4;
+#endif
+    if (sscanf(command, "LOAD %lu %lx %c", &length, &crc, &extra) != 2 || length != sizeof(BatchFixture)) return false;
     const off_t offset = reinterpret_cast<uintptr_t>(slot) - flash_base;
     if (offset % page || !device_is_ready(flash)) return false;
     if (fixture_crc() != crc) {
@@ -74,7 +83,11 @@ int main() {
     uint32_t dtr = 0;
     while (!dtr) { uart_line_ctrl_get(usb, UART_LINE_CTRL_DTR, &dtr); k_msleep(20); }
     printk("P13 BATCH 1 %u\n", unsigned(sizeof(BatchFixture)));
-    if (receive_fixture()) p13_probe_main();
+    bool ready = receive_fixture();
+#ifdef P13_BLE
+    if (ready) ready = p13_ble_ready();
+#endif
+    if (ready) p13_probe_main();
     else printk("BATCH ERROR\n");
     // Keep serving in-flight PCM requests until the host finishes and drops DTR.
     do { k_msleep(20); uart_line_ctrl_get(usb, UART_LINE_CTRL_DTR, &dtr); } while (dtr);

@@ -35,12 +35,27 @@ def absolute_paths(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command', choices=['verify', 'test', 'smoke', 'receive', 'verify-wire',
-        'build', 'evaluate', 'fetch-public', 'training-help'])
+        'build', 'evaluate', 'fetch-public', 'training-help', 'run-batch', 'build-batch', 'demo', 'check'])
     parser.add_argument('arguments', nargs=argparse.REMAINDER)
     args = parser.parse_args()
     extra = args.arguments
     if extra[:1] == ['--']:
         extra = extra[1:]
+    py = sys.executable
+    local_entries = {
+        'run-batch': [py, 'scripts/batch/run.py'],
+        'build-batch': ['bash', 'firmware/batch/build.sh'],
+        'demo': [py, 'scripts/demo/server.py'],
+    }
+    if args.command in local_entries:
+        execute([*local_entries[args.command][:-1], str(ROOT / local_entries[args.command][-1]), *extra], Path.cwd())
+        return
+    if args.command == 'check':
+        if extra:
+            parser.error('check takes no arguments')
+        execute([py, '-m', 'unittest', 'discover', '-s', 'tests', '-v'], ROOT)
+        execute([py, 'scripts/batch/test_upload.py'], ROOT)
+        return
     stamp = datetime.datetime.now().strftime('%Y%m%d-%H%M%S-%f')
     if args.command == 'build':
         if extra not in (['short'], ['long'], ['adaptive']):

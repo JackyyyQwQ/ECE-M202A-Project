@@ -15,4 +15,4 @@ Run `python scripts/project.py receive ...`, not a relocated module directly.
 The launcher materializes byte-identical source files at their historical paths
 under ignored `results/runtime/`, preserving imports, `__file__` roots and frozen
 hash checks. The receiver still uses real elapsed time/arrivals and immutable reports.
-See `docs/REORGANIZATION.md` for the explicit compatibility exception.
+The launcher materializes frozen paths under ignored `results/runtime/`. See the [reproduction guide](../docs/REPRODUCE.md).

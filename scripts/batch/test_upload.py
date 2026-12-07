@@ -12,7 +12,7 @@ from pcm_usb_probe import UsbReader
 
 
 class UploadTest(unittest.TestCase):
-    def compare(self, cached):
+    def compare(self, cached, link="usb"):
         blob = bytes(range(252)) * 5
         host, device = socket.socketpair()
         self.addCleanup(host.close)
@@ -33,12 +33,16 @@ class UploadTest(unittest.TestCase):
 
         worker = threading.Thread(target=board)
         worker.start()
-        count = upload(UsbReader(host.fileno()), blob)
+        count = upload(UsbReader(host.fileno()), blob, link)
         worker.join(3)
         self.assertFalse(worker.is_alive())
-        self.assertEqual(commands, [f"LOAD {len(blob)} {zlib.crc32(blob):08x}\n".encode()])
+        prefix = "BLE " if link == "ble" else ""
+        self.assertEqual(commands, [f"{prefix}LOAD {len(blob)} {zlib.crc32(blob):08x}\n".encode()])
         self.assertEqual(received, b"" if cached else blob)
         self.assertEqual(count, len(received))
+
+    def test_ble_selection(self):
+        self.compare(True, "ble")
 
     def test_new_recording(self):
         self.compare(False)

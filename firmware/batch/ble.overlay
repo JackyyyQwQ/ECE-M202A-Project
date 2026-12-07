@@ -1,0 +1,7 @@
+/ {
+  p13_nus: p13-nus {
+    compatible = "zephyr,nus-uart";
+    rx-fifo-size = <256>;
+    tx-fifo-size = <2048>;
+  };
+};

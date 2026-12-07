@@ -1,0 +1,447 @@
+{
+  "deadline_ms": 2000,
+  "fixture_setup_transport": "usb",
+  "firmware_sha256": "7777eaaa386bfa44691bb616ddc837d72dbcbca0e6ade904b9fab3fd3df2a37e",
+  "firmware_bytes": 697900,
+  "recordings_per_link": 2,
+  "runs": [
+    {
+      "clip": "Y--4gqARaEJE_0.000_10.000.wav",
+      "policy": "REPORT",
+      "wire_audit": {
+        "status": "pass",
+        "feature_payload_bytes": 17920,
+        "maximum_int8_feature_error": 0,
+        "pcm_protocol_bytes": 0,
+        "requests": 0,
+        "pcm_payload_matches_fixture": true
+      },
+      "status": "pass",
+      "error": null,
+      "link": "ble",
+      "actions": {
+        "REPORT": 140
+      },
+      "refinements": [],
+      "frames": 140,
+      "batches": 28,
+      "dropped_batches": 0,
+      "queue_high_water": 2,
+      "wait_timeouts": 0,
+      "mean_frame_delay_ms": 750.274095553692,
+      "p95_frame_delay_ms": 916.0381774023175,
+      "late_frames": 0,
+      "conservative_late_frames": 0,
+      "compact_payload_bytes": 17920,
+      "feature_wire_bytes": 18667,
+      "pcm_wire_bytes": 0,
+      "unclassified_received_bytes": 0,
+      "received_application_bytes": 18754,
+      "stream_protocol_bytes": 18698,
+      "total_application_bytes": 18754,
+      "timely_boundary": {
+        "tp": 0,
+        "fp": 13,
+        "fn": 8,
+        "micro_f1": 0.0,
+        "mae_ms": null
+      },
+      "pcm_sha256": "b4c39d4e259c409f3de50d3bcba575abd6d848a99c8d89d3a22cdaefb80270ee",
+      "ble_counts": {
+        "notifications": 100,
+        "notification_bytes": 18754,
+        "request_command_bytes": 0
+      }
+    },
+    {
+      "clip": "Y--4gqARaEJE_0.000_10.000.wav",
+      "policy": "V1.3",
+      "wire_audit": {
+        "status": "pass",
+        "feature_payload_bytes": 17920,
+        "maximum_int8_feature_error": 0,
+        "pcm_protocol_bytes": 8555,
+        "requests": 1,
+        "pcm_payload_matches_fixture": true
+      },
+      "status": "pass",
+      "error": null,
+      "link": "ble",
+      "actions": {
+        "REPORT": 133,
+        "LOOKAHEAD": 6,
+        "REFINE": 1
+      },
+      "refinements": [
+        {
+          "id": 73,
+          "frame": 72,
+          "first": 75776,
+          "start_host_ms": 5680.701500013471,
+          "status": "OK",
+          "wire_bytes": 8555,
+          "rtt_ms": 736.6151250004768,
+          "host_recompute_ms": 44.82887500524521
+        }
+      ],
+      "frames": 140,
+      "batches": 28,
+      "dropped_batches": 0,
+      "queue_high_water": 2,
+      "wait_timeouts": 0,
+      "mean_frame_delay_ms": 819.0377987910595,
+      "p95_frame_delay_ms": 1098.0725431062272,
+      "late_frames": 0,
+      "conservative_late_frames": 0,
+      "compact_payload_bytes": 17920,
+      "feature_wire_bytes": 18667,
+      "pcm_wire_bytes": 8555,
+      "unclassified_received_bytes": 0,
+      "received_application_bytes": 27290,
+      "stream_protocol_bytes": 27253,
+      "total_application_bytes": 27309,
+      "timely_boundary": {
+        "tp": 0,
+        "fp": 11,
+        "fn": 8,
+        "micro_f1": 0.0,
+        "mae_ms": null
+      },
+      "pcm_sha256": "b4c39d4e259c409f3de50d3bcba575abd6d848a99c8d89d3a22cdaefb80270ee",
+      "ble_counts": {
+        "notifications": 136,
+        "notification_bytes": 27290,
+        "request_command_bytes": 19
+      }
+    },
+    {
+      "clip": "Y--4gqARaEJE_0.000_10.000.wav",
+      "policy": "REPORT",
+      "wire_audit": {
+        "status": "pass",
+        "feature_payload_bytes": 17920,
+        "maximum_int8_feature_error": 0,
+        "pcm_protocol_bytes": 0,
+        "requests": 0,
+        "pcm_payload_matches_fixture": true
+      },
+      "status": "pass",
+      "error": null,
+      "link": "usb",
+      "actions": {
+        "REPORT": 140
+      },
+      "refinements": [],
+      "frames": 140,
+      "batches": 28,
+      "dropped_batches": 0,
+      "queue_high_water": 1,
+      "wait_timeouts": 0,
+      "mean_frame_delay_ms": 715.6631836119507,
+      "p95_frame_delay_ms": 851.2963788576424,
+      "late_frames": 0,
+      "conservative_late_frames": 0,
+      "compact_payload_bytes": 17920,
+      "feature_wire_bytes": 18667,
+      "pcm_wire_bytes": 0,
+      "unclassified_received_bytes": 0,
+      "received_application_bytes": 18899,
+      "stream_protocol_bytes": 18698,
+      "total_application_bytes": 18899,
+      "timely_boundary": {
+        "tp": 0,
+        "fp": 13,
+        "fn": 8,
+        "micro_f1": 0.0,
+        "mae_ms": null
+      },
+      "pcm_sha256": "b4c39d4e259c409f3de50d3bcba575abd6d848a99c8d89d3a22cdaefb80270ee",
+      "ble_counts": {}
+    },
+    {
+      "clip": "Y--4gqARaEJE_0.000_10.000.wav",
+      "policy": "V1.3",
+      "wire_audit": {
+        "status": "pass",
+        "feature_payload_bytes": 17920,
+        "maximum_int8_feature_error": 0,
+        "pcm_protocol_bytes": 8555,
+        "requests": 1,
+        "pcm_payload_matches_fixture": true
+      },
+      "status": "pass",
+      "error": null,
+      "link": "usb",
+      "actions": {
+        "REPORT": 130,
+        "LOOKAHEAD": 9,
+        "REFINE": 1
+      },
+      "refinements": [
+        {
+          "id": 73,
+          "frame": 72,
+          "first": 75776,
+          "start_host_ms": 5645.707083016634,
+          "status": "OK",
+          "wire_bytes": 8555,
+          "rtt_ms": 86.11683398485184,
+          "host_recompute_ms": 24.45404201745987
+        }
+      ],
+      "frames": 140,
+      "batches": 28,
+      "dropped_batches": 0,
+      "queue_high_water": 2,
+      "wait_timeouts": 0,
+      "mean_frame_delay_ms": 769.4591622006681,
+      "p95_frame_delay_ms": 966.9335309565066,
+      "late_frames": 0,
+      "conservative_late_frames": 0,
+      "compact_payload_bytes": 17920,
+      "feature_wire_bytes": 18667,
+      "pcm_wire_bytes": 8555,
+      "unclassified_received_bytes": 0,
+      "received_application_bytes": 27435,
+      "stream_protocol_bytes": 27253,
+      "total_application_bytes": 27454,
+      "timely_boundary": {
+        "tp": 0,
+        "fp": 11,
+        "fn": 8,
+        "micro_f1": 0.0,
+        "mae_ms": null
+      },
+      "pcm_sha256": "b4c39d4e259c409f3de50d3bcba575abd6d848a99c8d89d3a22cdaefb80270ee",
+      "ble_counts": {}
+    },
+    {
+      "clip": "YzY_7jujh3t4_300.000_310.000.wav",
+      "policy": "REPORT",
+      "wire_audit": {
+        "status": "pass",
+        "feature_payload_bytes": 17920,
+        "maximum_int8_feature_error": 0,
+        "pcm_protocol_bytes": 0,
+        "requests": 0,
+        "pcm_payload_matches_fixture": true
+      },
+      "status": "pass",
+      "error": null,
+      "link": "usb",
+      "actions": {
+        "REPORT": 140
+      },
+      "refinements": [],
+      "frames": 140,
+      "batches": 28,
+      "dropped_batches": 0,
+      "queue_high_water": 1,
+      "wait_timeouts": 0,
+      "mean_frame_delay_ms": 717.987486071246,
+      "p95_frame_delay_ms": 850.6637068837881,
+      "late_frames": 0,
+      "conservative_late_frames": 0,
+      "compact_payload_bytes": 17920,
+      "feature_wire_bytes": 18667,
+      "pcm_wire_bytes": 0,
+      "unclassified_received_bytes": 0,
+      "received_application_bytes": 18899,
+      "stream_protocol_bytes": 18698,
+      "total_application_bytes": 18899,
+      "timely_boundary": {
+        "tp": 4,
+        "fp": 5,
+        "fn": 0,
+        "micro_f1": 0.6153846153846154,
+        "mae_ms": 54.499999999999766
+      },
+      "pcm_sha256": "8bbc7dbee4005c7d06706efd70463b0173790f098697707fef9589c0107425cd",
+      "ble_counts": {}
+    },
+    {
+      "clip": "YzY_7jujh3t4_300.000_310.000.wav",
+      "policy": "V1.3",
+      "wire_audit": {
+        "status": "pass",
+        "feature_payload_bytes": 17920,
+        "maximum_int8_feature_error": 0,
+        "pcm_protocol_bytes": 0,
+        "requests": 0,
+        "pcm_payload_matches_fixture": true
+      },
+      "status": "pass",
+      "error": null,
+      "link": "usb",
+      "actions": {
+        "LOOKAHEAD": 21,
+        "REPORT": 119
+      },
+      "refinements": [],
+      "frames": 140,
+      "batches": 28,
+      "dropped_batches": 0,
+      "queue_high_water": 1,
+      "wait_timeouts": 0,
+      "mean_frame_delay_ms": 848.691497080986,
+      "p95_frame_delay_ms": 1101.8994544953107,
+      "late_frames": 0,
+      "conservative_late_frames": 0,
+      "compact_payload_bytes": 17920,
+      "feature_wire_bytes": 18667,
+      "pcm_wire_bytes": 0,
+      "unclassified_received_bytes": 0,
+      "received_application_bytes": 18899,
+      "stream_protocol_bytes": 18698,
+      "total_application_bytes": 18899,
+      "timely_boundary": {
+        "tp": 4,
+        "fp": 4,
+        "fn": 0,
+        "micro_f1": 0.6666666666666666,
+        "mae_ms": 54.499999999999766
+      },
+      "pcm_sha256": "8bbc7dbee4005c7d06706efd70463b0173790f098697707fef9589c0107425cd",
+      "ble_counts": {}
+    },
+    {
+      "clip": "YzY_7jujh3t4_300.000_310.000.wav",
+      "policy": "REPORT",
+      "wire_audit": {
+        "status": "pass",
+        "feature_payload_bytes": 17920,
+        "maximum_int8_feature_error": 0,
+        "pcm_protocol_bytes": 0,
+        "requests": 0,
+        "pcm_payload_matches_fixture": true
+      },
+      "status": "pass",
+      "error": null,
+      "link": "ble",
+      "actions": {
+        "REPORT": 140
+      },
+      "refinements": [],
+      "frames": 140,
+      "batches": 28,
+      "dropped_batches": 0,
+      "queue_high_water": 1,
+      "wait_timeouts": 0,
+      "mean_frame_delay_ms": 748.3345571994781,
+      "p95_frame_delay_ms": 907.11809374094,
+      "late_frames": 0,
+      "conservative_late_frames": 0,
+      "compact_payload_bytes": 17920,
+      "feature_wire_bytes": 18667,
+      "pcm_wire_bytes": 0,
+      "unclassified_received_bytes": 0,
+      "received_application_bytes": 18754,
+      "stream_protocol_bytes": 18698,
+      "total_application_bytes": 18754,
+      "timely_boundary": {
+        "tp": 4,
+        "fp": 5,
+        "fn": 0,
+        "micro_f1": 0.6153846153846154,
+        "mae_ms": 54.499999999999766
+      },
+      "pcm_sha256": "8bbc7dbee4005c7d06706efd70463b0173790f098697707fef9589c0107425cd",
+      "ble_counts": {
+        "notifications": 99,
+        "notification_bytes": 18754,
+        "request_command_bytes": 0
+      }
+    },
+    {
+      "clip": "YzY_7jujh3t4_300.000_310.000.wav",
+      "policy": "V1.3",
+      "wire_audit": {
+        "status": "pass",
+        "feature_payload_bytes": 17920,
+        "maximum_int8_feature_error": 0,
+        "pcm_protocol_bytes": 0,
+        "requests": 0,
+        "pcm_payload_matches_fixture": true
+      },
+      "status": "pass",
+      "error": null,
+      "link": "ble",
+      "actions": {
+        "LOOKAHEAD": 21,
+        "REPORT": 119
+      },
+      "refinements": [],
+      "frames": 140,
+      "batches": 28,
+      "dropped_batches": 0,
+      "queue_high_water": 1,
+      "wait_timeouts": 0,
+      "mean_frame_delay_ms": 884.0439554182547,
+      "p95_frame_delay_ms": 1134.417188160121,
+      "late_frames": 0,
+      "conservative_late_frames": 0,
+      "compact_payload_bytes": 17920,
+      "feature_wire_bytes": 18667,
+      "pcm_wire_bytes": 0,
+      "unclassified_received_bytes": 0,
+      "received_application_bytes": 18754,
+      "stream_protocol_bytes": 18698,
+      "total_application_bytes": 18754,
+      "timely_boundary": {
+        "tp": 4,
+        "fp": 4,
+        "fn": 0,
+        "micro_f1": 0.6666666666666666,
+        "mae_ms": 54.499999999999766
+      },
+      "pcm_sha256": "8bbc7dbee4005c7d06706efd70463b0173790f098697707fef9589c0107425cd",
+      "ble_counts": {
+        "notifications": 100,
+        "notification_bytes": 18754,
+        "request_command_bytes": 0
+      }
+    }
+  ],
+  "pooled": {
+    "usb": {
+      "REPORT": {
+        "tp": 4,
+        "fp": 18,
+        "fn": 8,
+        "timely_boundary_f1": 0.23529411764705882,
+        "mean_frame_delay_ms": 716.8253348415983,
+        "refine_rtt_ms": []
+      },
+      "V1.3": {
+        "tp": 4,
+        "fp": 15,
+        "fn": 8,
+        "timely_boundary_f1": 0.25806451612903225,
+        "mean_frame_delay_ms": 809.075329640827,
+        "refine_rtt_ms": [
+          86.11683398485184
+        ]
+      }
+    },
+    "ble": {
+      "REPORT": {
+        "tp": 4,
+        "fp": 18,
+        "fn": 8,
+        "timely_boundary_f1": 0.23529411764705882,
+        "mean_frame_delay_ms": 749.3043263765851,
+        "refine_rtt_ms": []
+      },
+      "V1.3": {
+        "tp": 4,
+        "fp": 15,
+        "fn": 8,
+        "timely_boundary_f1": 0.25806451612903225,
+        "mean_frame_delay_ms": 851.540877104657,
+        "refine_rtt_ms": [
+          736.6151250004768
+        ]
+      }
+    }
+  }
+}

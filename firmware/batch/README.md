@@ -49,3 +49,22 @@ subset for initial hardware checks and keep these traces separate from the froze
 
 To restore the original demonstration, double-tap RESET, confirm the Arduino
 bootloader port, then flash the saved original stream binary with BOSSA.
+
+## Select USB or BLE for inference
+
+The optional dual-link build keeps USB for fixture upload, power and reset. After
+the CRC check, features, PCM commands and PCM replies use the selected link for
+the entire measured session. On macOS install the optional host dependency in
+the project environment with `python -m pip install bleak==3.1.0` and enable
+Bluetooth. Build with the same reference header and the extra `ble` argument:
+
+```bash
+bash firmware/batch/build.sh /path/to/pcm_fixture.h ble
+```
+
+Flash `output/batch-ble/zephyr.bin` once. The runner defaults to `--link usb`.
+Use `--link ble` with the same WAVs and annotations for the radio test. The Mac
+subscribes to Nordic UART Service notifications from P13-Nano before starting
+replay. Choose separate output directories for each link. Trace timestamps use
+host arrivals. Wire bytes describe the application protocol; BLE radio overhead
+is additional. The policy retains the frozen controller and its timing inputs.
