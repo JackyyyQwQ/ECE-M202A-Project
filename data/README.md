@@ -68,4 +68,4 @@ and annotations matching the [split manifest](../configs/frozen/controller_v1/sp
 It specifies 639 training, 137 validation and 138 internal-test recordings.
 YouTube availability and audio encodes can change. Obtain the original files
 from the team if your download differs from the manifest.
-[Run the internal evaluation](../README.md#frozen-controller-evaluation-on-138-internal-recordings)
+[Exact inputs and internal evaluation commands](../README.md#frozen-controller-evaluation-on-138-internal-recordings)

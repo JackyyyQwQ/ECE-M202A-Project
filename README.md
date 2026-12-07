@@ -4,16 +4,21 @@
 
 **P13 · UCLA ECE M202A / CS M213A · Fall 2026 · Junchi Chen and Wei Zhang**
 
-An Arduino Nano 33 BLE Sense replays prerecorded audio, computes compact INT8 CNN
-features and sends them over USB to a Mac. The Mac runs a frozen BiGRU detector and
-chooses **REPORT**, **WAIT** or **REFINE**. REFINE retrieves buffered PCM and replaces
-one compact feature with a large-CNN feature before recomputing the detector.
-The project studies the accuracy, reporting-delay and communication trade-off.
+Low-power environmental sound monitoring needs to identify when sounds start
+and stop while limiting how much audio the sensor transmits. Our prototype uses
+an Arduino Nano 33 BLE Sense to replay prerecorded audio and send compact INT8
+CNN features to a Mac. The Mac runs a frozen BiGRU detector and chooses
+**REPORT**, **WAIT**, or **REFINE**. REFINE retrieves a short buffered audio
+segment for re-encoding on the Mac. On 138 internal recordings replayed on the
+Mac, the controller improved timely boundary F1 over immediate reporting.
+Enabling PCM retrieval provided no aggregate F1 gain over the same controller
+with retrieval disabled.
 
-**Final scope: finite prerecorded audio replay on physical hardware.** The selected
-controller is **V1.3 Round 1, seed 2026, full-training epoch 1**. Original V1-2000 is
-the learned no-retrieval comparator. Controller development is closed; live
-microphone acquisition and indefinite continuous operation are future work.
+**Prototype limits.** The smaller CNN fits the Nano's compute budget but reduces
+detection accuracy. In the encoder validation, the deployed width-0.125 model
+scored 0.317 micro event F1 versus 0.361 for the width-0.25 model. The board runs
+paced prerecorded replay. Live microphone acquisition and continuous sensing
+remain unimplemented. [Encoder benchmark](docs/nano_encoder_benchmark.md).
 
 ## Architecture
 
@@ -25,10 +30,11 @@ Mac:                         frozen BiGRU → event detector → V1.3 controller
       large CNN → replace one feature → recompute └─ WAIT: await received context
 ```
 
-The controller is a **61→128→128→3 MLP**, using frozen scaling and legal masked
-argmax. The per-frame deadline is **2,000 ms**. One optional **4,096-sample / 256 ms**
+The deployed controller is **V1.3 Round 1, seed 2026**.
+It uses a **61→128→128→3 MLP** with frozen scaling and masks unavailable actions.
+The per-frame deadline is **2,000 ms**. One optional **4,096-sample / 256 ms**
 PCM request must fit the **9,000-byte session cap**. The receiver uses actual packet
-arrival and elapsed time; committed reports are chronological and immutable.
+arrival and elapsed time. It commits reports in order and keeps them unchanged.
 [Final design and identities](docs/reports/FINAL_DESIGN_FREEZE.md).
 
 ## Final results
@@ -245,47 +251,43 @@ timeline, V1.3 decisions and paired scores, and writes traces to
 
 ### 7. Reproduce the reported results
 
-The saved tables and their evidence are in the [results index](results/README.md).
-Each path below starts with the installation in Steps 1–2.
+Start with [Mac setup](#1-set-up-the-mac) and [model verification](#2-install-the-frozen-model-and-fixture-assets).
+Use the public recordings to run the system from a fresh clone. The
+[results index](results/README.md) maps the reported findings to their saved
+measurements and original experiment settings.
+
+#### Run a paired hardware comparison
+
+[Build and flash the Nano](#4-build-and-flash-the-nano), then follow
+[Step 5](#5-run-one-recording-from-terminal) to run REPORT and V1.3 on the same
+public WAV. Start with USB. To compare transports, repeat with BLE using the same
+recording and a separate output directory. Open `paired.json` in each directory
+for the boundary scores, reporting delay, PCM bytes and controller actions.
+For the recordings and trial order used in the transport pilot, see the
+[BLE/USB report](docs/reports/BLE_USB_pilot.md).
 
 #### Original adaptive USB run
 
-The original hardware report uses the adaptive fixture. Verify the binary first:
-
-```bash
-(cd results/firmware_builds/adaptive && shasum -a 256 -c SHA256SUMS)
-```
-
-Follow the flash procedure in Step 4 with
-`results/firmware_builds/adaptive/zephyr.bin`. To rebuild that fixture instead, use
-`python scripts/project.py build adaptive` and run BOSSA with the exported path.
-
-Set `nano_port` to the application port and single-tap RESET before each
-capture. The commands create a fresh output directory:
-
-```bash
-mkdir -p output
-run_dir=$(mktemp -d "$PWD/output/adaptive-v13.XXXXXX")
-python scripts/project.py receive --port "$nano_port" --policy V1.3 --seed 2026 \
-  --expected-batches 5 --trace "$run_dir/trace.json" --wire-log "$run_dir/wire.jsonl"
-python scripts/project.py verify-wire "$run_dir/wire.jsonl" \
-  --fixture firmware/fixtures/adaptive/pcm_fixture.h
-```
-
-Repeat with a fresh directory and add `--disable-refine` to `receive`.
-Compare the traces with the [original hardware report](docs/reports/PHYSICAL_TEST_RESULTS_FINAL.md).
-To reproduce the later link pilot, use the two recordings and run order listed
-in the [BLE/USB report](docs/reports/BLE_USB_pilot.md) with Step 5.
+The [hardware report](docs/reports/PHYSICAL_TEST_RESULTS_FINAL.md) and
+[run audit](results/physical/final_audit.json) record the original adaptive
+USB trial. Repeating that exact trial requires the original firmware image or a rebuild
+using the matching prerecorded fixture header. These files are unavailable in the
+public checkout. The paired hardware comparison above exercises the released
+controller and PCM request path on public audio. The chosen actions and scores
+depend on the recording.
 
 #### Frozen controller evaluation on 138 internal recordings
 
-Use the exact development WAVs and annotations under
-`data/raw/dcase2019_validation_youtube/`, as identified by the
-[split manifest](configs/frozen/controller_v1/splits.json). The evaluator
-also reads the original comparator results under
-`results/internal/evidence/legacy/`. These are required inputs to regenerating
-the frozen table. The split contains 639 training, 137 validation and 138
-internal test recordings.
+The [published table](results/internal/comparison.csv) and
+[evaluation report](docs/reports/Controller_V1_3_Final_Internal_Evaluation.md)
+record this Mac replay with hardware-calibrated timing. To regenerate the table,
+the evaluator requires the original development WAVs and annotations matching
+the [split manifest](configs/frozen/controller_v1/splits.json), plus the original
+comparator outputs under `results/internal/evidence/legacy/`. The checkout
+includes the table and analysis. The comparator outputs and original audio
+are additional inputs. [Development audio sources](data/README.md#real-development-recordings).
+
+If the exact inputs are available, run:
 
 ```bash
 python scripts/project.py evaluate --stage internal
@@ -294,10 +296,8 @@ python scripts/project.py evaluate --stage audit --population internal
 python scripts/project.py evaluate --stage report --population internal
 ```
 
-These are Mac replays with calibrated hardware timing. The regenerated output
-goes under `results/runtime/frozen/ECE-M202A-Project/output/final_frozen_v13_evaluation/`.
-Compare against the [published table](results/internal/comparison.csv) and
-[analysis](docs/reports/Controller_V1_3_Final_Internal_Evaluation.md).
+The regenerated table is saved under
+`results/runtime/frozen/ECE-M202A-Project/output/final_frozen_v13_evaluation/internal/`.
 
 #### Pretrained detector comparison on official public recordings
 
@@ -309,13 +309,11 @@ generated metrics are saved. Compare them with the
 
 #### Run the frozen controller on the official public recordings
 
-Use the model files from Step 2. Follow the
+Use the model files from Step 2. Complete the
 [public data and annotation setup](data/README.md#official-desed-public-evaluation-recordings)
-to obtain the recordings and place the pinned metadata where the verifier
-expects it.
+to download the recordings and install the pinned annotations. Then verify the inputs:
 
 ```bash
-python scripts/project.py fetch-public
 python scripts/project.py evaluate --stage verify-public
 ```
 

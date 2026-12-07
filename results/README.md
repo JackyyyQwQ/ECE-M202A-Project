@@ -2,7 +2,7 @@
 
 Start with [environment and model setup](../README.md#run-and-reproduce) and
 [dataset downloads](../data/README.md). Each row identifies the measured
-experiment, the saved evidence, and the instructions that produce it.
+experiment, the saved evidence, and the available reproduction instructions.
 
 ## Main results
 
@@ -10,8 +10,8 @@ experiment, the saved evidence, and the instructions that produce it.
 
 | Experiment | Saved measurements, tables and figures | Reproduce |
 | --- | --- | --- |
-| Frozen controller on 138 internal recordings. Desktop replay with hardware-calibrated timing. | [Comparison CSV](internal/comparison.csv), [trade-offs plot](internal/tradeoffs.png), [REFINE effects](internal/refine_effects.png), [acceptance audit](internal/acceptance_audit.json) | [Install the exact input files and run the frozen evaluation](../README.md#frozen-controller-evaluation-on-138-internal-recordings) |
-| Frozen V1.3 Nano and Mac verification over USB | [Run audit](physical/final_audit.json), [physical delay figure](physical/figures/physical_delays.png), [hardware report](../docs/reports/PHYSICAL_TEST_RESULTS_FINAL.md) | [Flash and run the original adaptive fixture](../README.md#original-adaptive-usb-run) |
+| Frozen controller on 138 internal recordings. Desktop replay with hardware-calibrated timing. | [Comparison CSV](internal/comparison.csv), [trade-offs plot](internal/tradeoffs.png), [REFINE effects](internal/refine_effects.png), [acceptance audit](internal/acceptance_audit.json) | [Exact inputs and evaluation commands](../README.md#frozen-controller-evaluation-on-138-internal-recordings) |
+| Frozen V1.3 Nano and Mac verification over USB | [Run audit](physical/final_audit.json), [physical delay figure](physical/figures/physical_delays.png), [hardware report](../docs/reports/PHYSICAL_TEST_RESULTS_FINAL.md) | [Original fixture requirements](../README.md#original-adaptive-usb-run) and [public hardware example](../README.md#run-a-paired-hardware-comparison) |
 | Paired REPORT and V1.3 on the Nano over USB | [Board runs, including failed attempts](physical/batch_replay_pilot.json) | [Pilot inputs and results](../docs/reports/Batch_replay_pilot.md), [terminal board runner](../README.md#5-run-one-recording-from-terminal) |
 | Paired Nano pilot over USB and BLE | [Per-run and aggregate metrics](physical/ble_usb_pilot.json) | [Recording selection and trial order](../docs/reports/BLE_USB_pilot.md), [terminal board runner](../README.md#5-run-one-recording-from-terminal) |
 | Pretrained DCASE 2019 and 2023 detectors on 692 official recordings | [Public detector metrics](public_eval_summary.json) | [Checkpoints, scoring and independent recount](../docs/dcase2019_model_comparison.md#evidence-and-reproduction) |
