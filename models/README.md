@@ -9,7 +9,7 @@
   shared evaluator and its frozen protocol. They are preserved comparisons, not
   active development variants.
 - `external/` (ignored): exact official DCASE checkpoint and clean pinned upstream
-  source, installed from the existing separate deployment bundle.
+  source. Follow the [official model setup](../README.md#2-install-the-frozen-model-and-fixture-assets).
 
 All model bytes and embedded configurations are unchanged. See `configs/layout.json`
 for canonical-to-historical paths and SHA-256 identities. No training or re-export

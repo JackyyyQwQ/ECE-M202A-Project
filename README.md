@@ -140,34 +140,22 @@ The checksum command should print `OK`. The model check should print `PASS`
 with 280 action and score checks. The model archive is the
 [official DCASE release](https://zenodo.org/records/7759146).
 
-**Optional original test assets.** The separate `p13-deployment-2026-12-05.tar.gz`
-is a team archive with the same model files, the exact short/long/adaptive test
-fixtures, and their prebuilt USB firmware. Use it to repeat the original
-fixture-based experiments. If you have the archive, the installer verifies and
-restores it to the expected paths:
-
-```bash
-python scripts/setup_assets.py --bundle /path/to/p13-deployment-2026-12-05.tar.gz
-```
-
-The bundle's [manifest](configs/artifacts/deployment.json) records its contents
-and hashes. For a new batch demo, Step 4 shows how to generate the build
-input from a public WAV.
-
 ### 3. Run a desktop smoke test
 
-Install the original short and long fixtures from the optional team archive
-in Step 2 for this exact smoke test.
+Download the official public recordings once, then replay one WAV on the Mac
+with the released V1.3 controller:
 
 ```bash
-python scripts/project.py smoke
+python scripts/project.py fetch-public
+smoke_dir=$(mktemp -d "${TMPDIR:-/tmp}/p13-desktop-smoke.XXXXXX")
+python scripts/project.py receive --wav data/raw/dcase2019_public_eval/wav/-0H7vrzA80U_4_14.wav \
+  --policy V1.3 --seed 2026 --trace "$smoke_dir/trace.json"
+printf 'Trace: %s\n' "$smoke_dir/trace.json"
 ```
 
-This runs 32 cases using real models and simulated packet arrival. It writes
-a new directory under `results/software_checks/`. This test uses only bundled
-development fixtures and does not require a board. Run
-`python scripts/project.py test` for the full receiver and native C ring
-regression suite with the deployment assets installed.
+The receiver should print a summary with `"status": "pass"`. The JSON contains
+event boundaries, controller decisions and simulated packet timing. This step
+needs no Nano. Run `python scripts/project.py check` for the host unit tests.
 
 ### 4. Build and flash the Nano
 
@@ -198,9 +186,6 @@ Skip the build and flash if your Nano already has the dual-link batch firmware.
      data/raw/dcase2019_public_eval/wav/-0H7vrzA80U_4_14.wav
    python scripts/project.py build-batch output/nano-probe/public-setup/pcm_fixture.h ble
    ```
-
-   With the optional team archive, you can instead pass
-   `firmware/fixtures/short/pcm_fixture.h` directly to `build-batch`.
 
    The output is `output/batch-ble/zephyr.bin`. A clean build may take several minutes.
 
@@ -263,7 +248,7 @@ Each path below starts with the installation in Steps 1–2.
 
 #### Original adaptive USB run
 
-The original final hardware report uses the bundled adaptive fixture. Verify the binary first:
+The original hardware report uses the adaptive fixture. Verify the binary first:
 
 ```bash
 (cd results/firmware_builds/adaptive && shasum -a 256 -c SHA256SUMS)
@@ -292,15 +277,15 @@ in the [BLE/USB report](docs/reports/BLE_USB_pilot.md) with Step 5.
 
 #### Frozen controller evaluation on 138 internal recordings
 
-Obtain the exact archived development WAVs and labels under
-`data/raw/dcase2019_validation_youtube/`, plus the separately distributed
-evidence and evaluation-support bundles. The original source-group split is
-639 train, 137 validation and 138 internal test. Use the original files and
-split to reproduce the frozen table.
+Use the exact development WAVs and annotations under
+`data/raw/dcase2019_validation_youtube/`, as identified by the
+[split manifest](configs/frozen/controller_v1/splits.json). The evaluator
+also reads the original comparator results under
+`results/internal/evidence/legacy/`. These are required inputs to regenerating
+the frozen table. The split contains 639 training, 137 validation and 138
+internal test recordings.
 
 ```bash
-python scripts/setup_assets.py --bundle /path/to/p13-evidence-2026-12-05.tar.gz
-python scripts/setup_assets.py --bundle /path/to/p13-evaluation-support-2026-12-05.tar.gz
 python scripts/project.py evaluate --stage internal
 python scripts/project.py evaluate --stage analyze --population internal
 python scripts/project.py evaluate --stage audit --population internal
@@ -322,11 +307,10 @@ generated metrics are saved. Compare them with the
 
 #### Run the frozen controller on the official public recordings
 
-Use the model files from Step 2. Install the evaluation-support bundle from
-the [internal evaluation setup](#frozen-controller-evaluation-on-138-internal-recordings)
-to supply the expected annotation metadata. Use the
-[data download guide](data/README.md#official-desed-public-evaluation-recordings)
-for the official DESED recordings.
+Use the model files from Step 2. Follow the
+[public data and annotation setup](data/README.md#official-desed-public-evaluation-recordings)
+to obtain the recordings and place the pinned metadata where the verifier
+expects it.
 
 ```bash
 python scripts/project.py fetch-public

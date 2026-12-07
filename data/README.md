@@ -20,6 +20,22 @@ The TSV records event classes and onset and offset times in seconds. Use the
 [run one recording on the Nano](../README.md#5-run-one-recording-from-terminal), or
 [run the frozen controller replay](../README.md#run-the-frozen-controller-on-the-official-public-recordings).
 
+For the frozen controller evaluator, also obtain the pinned official
+`public.tsv`. If you already have the pinned checkout from the development
+data section below, start at the `public_metadata=` line.
+
+```bash
+mkdir -p cache
+git clone https://github.com/turpaultn/DCASE2019_task4.git cache/DCASE2019_task4
+git -C cache/DCASE2019_task4 checkout 90d35b6191a5d8de05bca816ebc1a836e4a83a00
+public_metadata=data/metadata/DCASE2019_task4/dataset/metadata/eval
+mkdir -p "$public_metadata"
+cp cache/DCASE2019_task4/dataset/metadata/eval/public.tsv "$public_metadata/public.tsv"
+printf '%s  %s\n' \
+  'da3f978674311b6a7a86224a58ebab9e45d66c1d0b32ad3bd6c126cb4af76f5d' \
+  "$public_metadata/public.tsv" | shasum -a 256 -c -
+```
+
 ## DESED synthetic recordings
 
 Download the [DCASE 2019 synthetic archive](https://zenodo.org/records/2583796)

@@ -6,8 +6,9 @@ batching and the PCM retrieval protocol are unchanged. The final model header is
 `tflm_probe/src/model_ds_w0125_window2_block5.h`; historical alternate exports are
 archived locally and in earlier Git history.
 
-Install the existing external deployment bundle for exact short/long/adaptive PCM
-headers and prebuilt binaries, then follow [the operation guide](../README.md#original-adaptive-usb-run).
+The [build and flash guide](../README.md#4-build-and-flash-the-nano) uses a public WAV
+to prepare frontend constants. The [historical adaptive run](../README.md#original-adaptive-usb-run)
+uses its exact fixture header and firmware.
 Use `python scripts/project.py build short|long|adaptive` for a fresh build workspace.
 The original build/export scripts are in `scripts/firmware/` and are executed at their
 original paths inside the ignored runtime. Do not invoke relocated scripts directly.

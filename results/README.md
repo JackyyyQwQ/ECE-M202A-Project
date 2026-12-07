@@ -22,7 +22,7 @@ experiment, the saved evidence, and the instructions that produce it.
 | Compact CNN distillation, normalization, int8 conversion and REFINE | [Encoder metrics](distill/), [refinement curve](distill/ds_w025_refine_curve.png) | [Training, export and evaluation commands](../docs/distillation_refine.md#reproduce) |
 | Early controller policy comparisons | [Policy summaries](controller/), [USB-calibrated replay](distill/ds_w0125_window2_controller_replay.json) | [Controller simulation commands](../docs/controller.md#reproduce), [calibrated replay protocol](../docs/controller_usb_replay.md) |
 | Nano encoder and PCM profiling | [Board timing and memory evidence](../docs/nano_encoder_benchmark.md) | [Firmware probe commands](../firmware/README.md) |
-| Host and model verification | [Testing summary](verification/summary.json), [saved smoke results](verification/fixture-summary.json) | [Verify models](../README.md#2-install-the-frozen-model-and-fixture-assets), [run smoke replay](../README.md#3-run-a-desktop-smoke-test) |
+| Host and model verification | [Testing summary](verification/summary.json), [saved smoke results](verification/fixture-summary.json) | [Verify models](../README.md#2-install-the-frozen-model-and-fixture-assets), [run a desktop replay check](../README.md#3-run-a-desktop-smoke-test) |
 
 The repository contains the saved summaries above. Regenerated evaluation
 files use the output paths documented in the README. Raw recordings,

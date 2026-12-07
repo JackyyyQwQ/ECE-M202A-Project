@@ -1,6 +1,8 @@
 # Verification
 
-Run `python scripts/project.py test` after installing the existing deployment bundle.
+Run `python scripts/project.py check` for the host tests. The full
+`python scripts/project.py test` suite also uses the original firmware fixtures
+and build metadata.
 The launcher executes 39 receiver/provenance/frozen-evaluation adapter tests, 14
 original project tests, five packaging safety tests and the native C PCM ring test.
 The suites use synthetic state/packet fixtures and existing development headers,

@@ -3,10 +3,8 @@
 Run from the repository root in the compatible Python environment:
 
 ```bash
-python scripts/setup_assets.py --bundle /absolute/path/p13-deployment-2026-12-05.tar.gz
+python scripts/project.py check
 python scripts/project.py verify
-python scripts/project.py test
-python scripts/project.py smoke
 python scripts/project.py receive --help
 ```
 
