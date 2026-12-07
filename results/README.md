@@ -6,6 +6,8 @@ experiment, the saved evidence, and the instructions that produce it.
 
 ## Main results
 
+[Recorded Nano hardware demo (MP4)](artifacts/p13-hardware-demo.mp4)
+
 | Experiment | Saved measurements, tables and figures | Reproduce |
 | --- | --- | --- |
 | Frozen controller on 138 internal recordings. Desktop replay with hardware-calibrated timing. | [Comparison CSV](internal/comparison.csv), [trade-offs plot](internal/tradeoffs.png), [REFINE effects](internal/refine_effects.png), [acceptance audit](internal/acceptance_audit.json) | [Install the exact input files and run the frozen evaluation](../README.md#frozen-controller-evaluation-on-138-internal-recordings) |

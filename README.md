@@ -33,6 +33,8 @@ arrival and elapsed time; committed reports are chronological and immutable.
 
 ## Final results
 
+[Watch the recorded Nano hardware demo on the project website](https://jackyyyqwq.github.io/ECE-M202A-Project/#recorded-demo) or [open the MP4](results/artifacts/p13-hardware-demo.mp4).
+
 **Physical Nano–Mac replay:** 15 completed runs and one preserved no-data failure.
 On the adaptive development fixture, V1.3 autonomously selected one REFINE request
 (**8,536 protocol bytes**); its disabled comparison selected none. Both wire audits
