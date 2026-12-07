@@ -1,0 +1,427 @@
+{
+  "recordings": 692,
+  "source_groups": 677,
+  "results": [
+    {
+      "policy": "REPORT",
+      "refine_enabled": false,
+      "metrics": {
+        "recordings": 692,
+        "deadline_ms": 2000,
+        "boundary": {
+          "tp": 2109,
+          "fp": 3966,
+          "fn": 2310,
+          "micro_f1": 0.40194396798170384,
+          "mae_ms": null
+        },
+        "timely_boundary": {
+          "tp": 2108,
+          "fp": 3967,
+          "fn": 2311,
+          "micro_f1": 0.40175338288545837,
+          "mae_ms": null
+        },
+        "mean_frame_delay_ms": 700.4179374905632,
+        "p95_frame_delay_ms": 828.0,
+        "late_frames": 0,
+        "late_frame_rate": 0.0,
+        "frames": 99345,
+        "pcm_bytes": 0,
+        "pcm_wire_bytes": 0,
+        "invalid_requests": 0,
+        "actions": {
+          "REPORT": 99345
+        },
+        "boundary_matches_lost_to_deadline": 1,
+        "controller_mean_ms": 0.004099562353414868,
+        "controller_p95_ms": 0.006,
+        "event": {
+          "tp": 925,
+          "fp": 2351,
+          "fn": 1766,
+          "micro_f1": 0.310038545332663,
+          "macro_f1": 0.2026713010835274,
+          "per_class": {
+            "Alarm_bell_ringing": {
+              "tp": 86,
+              "fp": 377,
+              "fn": 104
+            },
+            "Blender": {
+              "tp": 19,
+              "fp": 309,
+              "fn": 65
+            },
+            "Cat": {
+              "tp": 100,
+              "fp": 103,
+              "fn": 134
+            },
+            "Dishes": {
+              "tp": 53,
+              "fp": 193,
+              "fn": 421
+            },
+            "Dog": {
+              "tp": 181,
+              "fp": 307,
+              "fn": 246
+            },
+            "Electric_shaver_toothbrush": {
+              "tp": 14,
+              "fp": 156,
+              "fn": 93
+            },
+            "Frying": {
+              "tp": 4,
+              "fp": 152,
+              "fn": 86
+            },
+            "Running_water": {
+              "tp": 0,
+              "fp": 24,
+              "fn": 109
+            },
+            "Speech": {
+              "tp": 461,
+              "fp": 632,
+              "fn": 419
+            },
+            "Vacuum_cleaner": {
+              "tp": 7,
+              "fp": 98,
+              "fn": 89
+            }
+          }
+        },
+        "compact_payload_bytes": 12716160,
+        "compact_header_bytes_estimate": 531482,
+        "stream_control_bytes": 21452,
+        "compact_stream_wire_bytes_estimate": 13269094,
+        "pcm_payload_bytes": 0,
+        "total_wire_bytes_estimate": 13269094,
+        "requests": 0,
+        "request_fraction": 0.0,
+        "latency_feasible": true
+      }
+    },
+    {
+      "policy": "V1-2000",
+      "refine_enabled": false,
+      "metrics": {
+        "recordings": 692,
+        "deadline_ms": 2000,
+        "boundary": {
+          "tp": 2084,
+          "fp": 3316,
+          "fn": 2335,
+          "micro_f1": 0.42448314492310824,
+          "mae_ms": null
+        },
+        "timely_boundary": {
+          "tp": 2083,
+          "fp": 3317,
+          "fn": 2336,
+          "micro_f1": 0.4242794581932987,
+          "mae_ms": null
+        },
+        "mean_frame_delay_ms": 782.0112939755397,
+        "p95_frame_delay_ms": 1020.0,
+        "late_frames": 0,
+        "late_frame_rate": 0.0,
+        "frames": 99345,
+        "pcm_bytes": 0,
+        "pcm_wire_bytes": 0,
+        "invalid_requests": 0,
+        "actions": {
+          "REPORT": 89951,
+          "LOOKAHEAD": 9394
+        },
+        "boundary_matches_lost_to_deadline": 1,
+        "controller_mean_ms": 0.05302197729125773,
+        "controller_p95_ms": 0.058167,
+        "event": {
+          "tp": 936,
+          "fp": 2002,
+          "fn": 1755,
+          "micro_f1": 0.3325635103926097,
+          "macro_f1": 0.2204159037802317,
+          "per_class": {
+            "Alarm_bell_ringing": {
+              "tp": 84,
+              "fp": 265,
+              "fn": 106
+            },
+            "Blender": {
+              "tp": 24,
+              "fp": 293,
+              "fn": 60
+            },
+            "Cat": {
+              "tp": 100,
+              "fp": 103,
+              "fn": 134
+            },
+            "Dishes": {
+              "tp": 41,
+              "fp": 128,
+              "fn": 433
+            },
+            "Dog": {
+              "tp": 185,
+              "fp": 270,
+              "fn": 242
+            },
+            "Electric_shaver_toothbrush": {
+              "tp": 19,
+              "fp": 139,
+              "fn": 88
+            },
+            "Frying": {
+              "tp": 7,
+              "fp": 136,
+              "fn": 83
+            },
+            "Running_water": {
+              "tp": 0,
+              "fp": 22,
+              "fn": 109
+            },
+            "Speech": {
+              "tp": 469,
+              "fp": 553,
+              "fn": 411
+            },
+            "Vacuum_cleaner": {
+              "tp": 7,
+              "fp": 93,
+              "fn": 89
+            }
+          }
+        },
+        "compact_payload_bytes": 12716160,
+        "compact_header_bytes_estimate": 531482,
+        "stream_control_bytes": 21452,
+        "compact_stream_wire_bytes_estimate": 13269094,
+        "pcm_payload_bytes": 0,
+        "total_wire_bytes_estimate": 13269094,
+        "requests": 0,
+        "request_fraction": 0.0,
+        "latency_feasible": true
+      }
+    },
+    {
+      "policy": "V1.3-R1-2026",
+      "refine_enabled": true,
+      "metrics": {
+        "recordings": 692,
+        "deadline_ms": 2000,
+        "boundary": {
+          "tp": 2080,
+          "fp": 3289,
+          "fn": 2339,
+          "micro_f1": 0.425010216591745,
+          "mae_ms": null
+        },
+        "timely_boundary": {
+          "tp": 2080,
+          "fp": 3289,
+          "fn": 2339,
+          "micro_f1": 0.425010216591745,
+          "mae_ms": null
+        },
+        "mean_frame_delay_ms": 811.268314590568,
+        "p95_frame_delay_ms": 1081.7039999999997,
+        "late_frames": 0,
+        "late_frame_rate": 0.0,
+        "frames": 99345,
+        "pcm_bytes": 2701127,
+        "pcm_wire_bytes": 2701127,
+        "invalid_requests": 0,
+        "actions": {
+          "REPORT": 89528,
+          "LOOKAHEAD": 9501,
+          "REFINE": 316,
+          "REPLACED_FEATURES": 316
+        },
+        "boundary_matches_lost_to_deadline": 0,
+        "controller_mean_ms": 0.059523192561276354,
+        "controller_p95_ms": 0.069,
+        "event": {
+          "tp": 932,
+          "fp": 1989,
+          "fn": 1759,
+          "micro_f1": 0.3321454027084818,
+          "macro_f1": 0.22224024635609535,
+          "per_class": {
+            "Alarm_bell_ringing": {
+              "tp": 84,
+              "fp": 274,
+              "fn": 106
+            },
+            "Blender": {
+              "tp": 24,
+              "fp": 301,
+              "fn": 60
+            },
+            "Cat": {
+              "tp": 101,
+              "fp": 100,
+              "fn": 133
+            },
+            "Dishes": {
+              "tp": 43,
+              "fp": 121,
+              "fn": 431
+            },
+            "Dog": {
+              "tp": 182,
+              "fp": 273,
+              "fn": 245
+            },
+            "Electric_shaver_toothbrush": {
+              "tp": 21,
+              "fp": 131,
+              "fn": 86
+            },
+            "Frying": {
+              "tp": 7,
+              "fp": 128,
+              "fn": 83
+            },
+            "Running_water": {
+              "tp": 0,
+              "fp": 23,
+              "fn": 109
+            },
+            "Speech": {
+              "tp": 463,
+              "fp": 548,
+              "fn": 417
+            },
+            "Vacuum_cleaner": {
+              "tp": 7,
+              "fp": 90,
+              "fn": 89
+            }
+          }
+        },
+        "compact_payload_bytes": 12716160,
+        "compact_header_bytes_estimate": 531482,
+        "stream_control_bytes": 21452,
+        "compact_stream_wire_bytes_estimate": 13269094,
+        "pcm_payload_bytes": 2588672,
+        "total_wire_bytes_estimate": 15970221,
+        "requests": 316,
+        "request_fraction": 0.45664739884393063,
+        "latency_feasible": true
+      }
+    },
+    {
+      "policy": "V1.3-R1-2026",
+      "refine_enabled": false,
+      "metrics": {
+        "recordings": 692,
+        "deadline_ms": 2000,
+        "boundary": {
+          "tp": 2078,
+          "fp": 3196,
+          "fn": 2341,
+          "micro_f1": 0.4287630248633034,
+          "mae_ms": null
+        },
+        "timely_boundary": {
+          "tp": 2077,
+          "fp": 3197,
+          "fn": 2342,
+          "micro_f1": 0.4285566903951305,
+          "mae_ms": null
+        },
+        "mean_frame_delay_ms": 794.9223413357491,
+        "p95_frame_delay_ms": 1020.0,
+        "late_frames": 0,
+        "late_frame_rate": 0.0,
+        "frames": 99345,
+        "pcm_bytes": 0,
+        "pcm_wire_bytes": 0,
+        "invalid_requests": 0,
+        "actions": {
+          "REPORT": 89802,
+          "LOOKAHEAD": 9543
+        },
+        "boundary_matches_lost_to_deadline": 1,
+        "controller_mean_ms": 0.053724761588404044,
+        "controller_p95_ms": 0.058375,
+        "event": {
+          "tp": 932,
+          "fp": 1943,
+          "fn": 1759,
+          "micro_f1": 0.3348904060366511,
+          "macro_f1": 0.22298927782778274,
+          "per_class": {
+            "Alarm_bell_ringing": {
+              "tp": 86,
+              "fp": 260,
+              "fn": 104
+            },
+            "Blender": {
+              "tp": 24,
+              "fp": 285,
+              "fn": 60
+            },
+            "Cat": {
+              "tp": 99,
+              "fp": 99,
+              "fn": 135
+            },
+            "Dishes": {
+              "tp": 41,
+              "fp": 118,
+              "fn": 433
+            },
+            "Dog": {
+              "tp": 183,
+              "fp": 273,
+              "fn": 244
+            },
+            "Electric_shaver_toothbrush": {
+              "tp": 20,
+              "fp": 131,
+              "fn": 87
+            },
+            "Frying": {
+              "tp": 7,
+              "fp": 126,
+              "fn": 83
+            },
+            "Running_water": {
+              "tp": 0,
+              "fp": 21,
+              "fn": 109
+            },
+            "Speech": {
+              "tp": 465,
+              "fp": 546,
+              "fn": 415
+            },
+            "Vacuum_cleaner": {
+              "tp": 7,
+              "fp": 84,
+              "fn": 89
+            }
+          }
+        },
+        "compact_payload_bytes": 12716160,
+        "compact_header_bytes_estimate": 531482,
+        "stream_control_bytes": 21452,
+        "compact_stream_wire_bytes_estimate": 13269094,
+        "pcm_payload_bytes": 0,
+        "total_wire_bytes_estimate": 13269094,
+        "requests": 0,
+        "request_fraction": 0.0,
+        "latency_feasible": true
+      }
+    }
+  ]
+}

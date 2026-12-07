@@ -32,6 +32,7 @@
     thead {background:var(--tint)}
     caption {text-align:left;font-weight:650;padding-bottom:8px}
     figure {margin:20px 0}
+    .result-plot {display:block;width:100%;height:auto}
     video {display:block;width:100%;height:auto;background:#172c2b;border:1px solid var(--line)}
     .bars {display:grid;gap:9px;margin:10px 0}
     .bar-row {display:grid;grid-template-columns:46px minmax(80px,1fr) 84px;gap:10px;align-items:center}
@@ -46,7 +47,7 @@
   <p class="meta">Final project report · P13 · UCLA ECE M202A / CS M213A · Fall 2026</p>
   <h1>Deadline-Aware Collaborative Audio Inference</h1>
   <p><strong>Junchi Chen and Wei Zhang</strong></p>
-  <p class="lead">A prototype environmental sound detector for low-power sensing. A small device listens for changes, and a receiver estimates what sound occurred and when it started and ended. The device usually sends compact features and keeps recent audio available for selective retrieval.</p>
+  <p class="lead">A prototype for low-power environmental sound monitoring. An Arduino Nano replays recordings at their original pace and sends compact features to a Mac. The Mac estimates which sounds occurred and when they started and ended. It can wait for more features or request a short stretch of buffered audio.</p>
   <nav aria-label="Report sections">
     <a href="#problem">Problem</a><a href="#system">System</a><a href="#evaluation">Evaluation</a>
     <a href="#results">Results</a><a href="#conclusions">Conclusions</a><a href="#artifacts">Team and artifacts</a>
@@ -63,7 +64,7 @@
   <section id="system">
     <h2>How the detector works</h2>
     <ol class="flow">
-      <li><strong>Nano 33 BLE Sense</strong>16 kHz mono PCM → log-mel → rolling normalization → distilled int8 CNN. A separate ring buffer retains the last two seconds of raw audio.</li>
+      <li><strong>Nano 33 BLE Sense</strong>Paced replay of prerecorded 16 kHz mono PCM → log-mel → rolling normalization → distilled int8 CNN. A separate ring buffer retains the last two seconds of raw audio.</li>
       <li><strong>USB or BLE</strong>Five timestamped 128-dimensional features every 320 ms. A receiver request specifies a start sample and a sample count.</li>
       <li><strong>Mac receiver</strong>Frozen DCASE 2023 BiGRU → event scores → controller → timestamped onset and offset reports.</li>
     </ol>
@@ -81,10 +82,12 @@
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Experiment</th><th scope="col">Audio and conditions</th><th scope="col">Question</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Frozen policy comparison</th><td>138 internal DESED recordings, desktop replay calibrated with physical USB timing. Controller training used a separate 639/137 train/validation split.</td><td>Does V1.3 improve timely boundaries, and does PCM retrieval contribute?</td></tr>
+        <tr><th scope="row">Frozen policy comparison</th><td>138 recordings in the internal test split from the DESED development corpus. The Mac replay uses timing calibrated on physical USB. The same source-group split assigns 639 recordings to training and 137 to validation. <a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/data/README.md#controller-data-split">Data split and verification</a></td><td>Does V1.3 improve timely boundaries, and does PCM retrieval contribute?</td></tr>
         <tr><th scope="row">Physical link pilot</th><td>Two labeled development recordings, 9.584 s each, on the same Nano and Mac with the same firmware. REPORT and V1.3 each ran over both USB and BLE.</td><td>Can the board sustain the feature stream and return exact PCM? How much time does retrieval cost?</td></tr>
       </tbody>
     </table></div>
+    <h3 id="public-evaluation">Evaluate on the official public recordings</h3>
+    <p>We replayed the same four policies on 692 official DESED public evaluation recordings from 677 source videos. The Mac replay used the same hardware-calibrated USB timing and fixed checkpoints. Source-video IDs are disjoint from the controller training, validation and internal test splits. The pretrained reference detectors were previously evaluated on this corpus. <a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/README.md#run-the-frozen-controller-on-the-official-public-recordings">Download the data and run the public evaluation</a></p>
     <p>Our main accuracy metric is <strong>timely boundary F1</strong>. A match must have the correct class and boundary type, fall within the timing tolerance, and be reported by the deadline. The onset tolerance is 200 ms. The offset tolerance is 200 ms or 20% of the event duration, whichever is larger. We also track mean and p95 reporting delay, missed frame deadlines, dropped batches and PCM application bytes. <a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/reports/Controller_V1_3_Final_Internal_Evaluation.md">Evaluation protocol and matching details</a></p>
   </section>
   <section id="results">
@@ -100,6 +103,23 @@
       </tbody>
     </table></div>
     <p>V1.3 with REFINE enabled scored 1.883 percentage points higher than immediate REPORT and reported 122 ms later on average. Its gain over original V1 was smaller (+0.448 points, paired 95% interval −0.245 to +1.179). Disabling REFINE retained the improvement over immediate reporting, with slightly higher F1 and lower delay in this comparison. <a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/results/internal/comparison.csv">Complete comparison CSV</a></p>
+    <figure>
+      <a href="results/internal/tradeoffs.png"><img class="result-plot" src="results/internal/tradeoffs.png" width="2380" height="1700" loading="lazy" alt="Four scatter plots compare timely boundary F1 with mean and p95 reporting delay, additional PCM and total bytes. Disabling V1.3 refinement reduces extra PCM with little change in F1."></a>
+      <figcaption>Accuracy, delay and communication cost on the 138-recording internal test split. Crosses mark V1.3 with REFINE disabled. Select the figure to open it at full size.</figcaption>
+    </figure>
+    <h3>Public evaluation</h3>
+    <div class="table-wrap"><table>
+      <caption>Desktop replay on 692 official DESED public evaluation recordings</caption>
+      <thead><tr><th scope="col">Policy</th><th scope="col">Timely boundary F1</th><th scope="col">Mean delay</th><th scope="col">PCM requests</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">REPORT</th><td>40.175%</td><td>700 ms</td><td>0</td></tr>
+        <tr><th scope="row">Original V1</th><td>42.428%</td><td>782 ms</td><td>0</td></tr>
+        <tr><th scope="row">V1.3, REFINE enabled</th><td>42.501%</td><td>811 ms</td><td>316</td></tr>
+        <tr><th scope="row">V1.3, REFINE disabled</th><td>42.856%</td><td>795 ms</td><td>0</td></tr>
+      </tbody>
+    </table></div>
+    <p>V1.3 with REFINE enabled gained 2.326 percentage points over immediate REPORT, with 111 ms more mean reporting delay. It gained 0.073 points over original V1. V1.3 with REFINE disabled scored 0.355 points higher and reported 16 ms sooner on average than with REFINE enabled. All four policies had zero missed frame deadlines in this replay. <a href="results/public_controller_summary.json">Download the public controller results (JSON)</a></p>
+    <h3>Physical USB and BLE pilot</h3>
     <figure aria-labelledby="link-chart">
       <figcaption id="link-chart"><strong>Physical Nano–Mac round trip for one 256 ms PCM retrieval per link</strong></figcaption>
       <div class="bars">
@@ -113,7 +133,7 @@
   <section id="conclusions">
     <h2>What worked and what remains</h2>
     <p>The prototype detects and timestamps events while the Nano streams compact features. Real-board tests verified waiting, autonomous PCM requests and byte-exact retrieval. On the internal replay, choosing when to report gave the clearest accuracy benefit. Adding PCM retrieval did not show an aggregate benefit, and the slower BLE retrieval in our pilot consumed a larger share of the deadline.</p>
-    <p>The current sensor uses finite prerecorded replay. A later board trial with broader audio input encountered an int8 reference mismatch beyond the declared tolerance and was excluded from paired scoring. Continuous live microphone operation remains open. We also have limited physical repetition and retain the existing controller timing settings when testing BLE. <a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/reports/Batch_replay_pilot.md">Board trial and excluded attempt</a></p>
+    <p>The current sensor uses finite prerecorded replay. A later board trial with broader audio input encountered an int8 reference mismatch beyond the declared tolerance and was excluded from paired scoring. The prototype does not yet acquire audio from a live microphone. The smaller width-0.125 encoder reduced compute time, and its validation micro event F1 was 0.317 versus 0.361 for the width-0.25 model. <a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/nano_encoder_benchmark.md">Encoder comparison</a> We also have limited physical repetition and retain the existing controller timing settings when testing BLE. <a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/reports/Batch_replay_pilot.md">Board trial and excluded attempt</a></p>
   </section>
   <section id="artifacts">
     <h2>Team and artifacts</h2>

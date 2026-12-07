@@ -14,6 +14,7 @@ experiment, the saved evidence, and the available reproduction instructions.
 | Frozen V1.3 Nano and Mac verification over USB | [Run audit](physical/final_audit.json), [physical delay figure](physical/figures/physical_delays.png), [hardware report](../docs/reports/PHYSICAL_TEST_RESULTS_FINAL.md) | [Public hardware example](../README.md#run-a-paired-hardware-comparison) |
 | Paired REPORT and V1.3 on the Nano over USB | [Board runs, including failed attempts](physical/batch_replay_pilot.json) | [Pilot inputs and results](../docs/reports/Batch_replay_pilot.md), [terminal board runner](../README.md#5-run-one-recording-from-terminal) |
 | Paired Nano pilot over USB and BLE | [Per-run and aggregate metrics](physical/ble_usb_pilot.json) | [Recording selection and trial order](../docs/reports/BLE_USB_pilot.md), [terminal board runner](../README.md#5-run-one-recording-from-terminal) |
+| Four released controller policies on 692 official public recordings. Desktop replay with hardware-calibrated USB timing. | [Public controller metrics](public_controller_summary.json) | [Run the public controller comparison](../README.md#run-the-frozen-controller-on-the-official-public-recordings) |
 | Pretrained DCASE 2019 and 2023 detectors on 692 official recordings | [Public detector metrics](public_eval_summary.json) | [Checkpoints, scoring and independent recount](../docs/dcase2019_model_comparison.md#evidence-and-reproduction) |
 
 The original adaptive USB trial used a fixture-specific firmware build.

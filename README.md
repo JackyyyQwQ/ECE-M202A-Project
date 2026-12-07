@@ -269,7 +269,19 @@ to download the recordings and install the pinned annotations. Then verify the i
 python scripts/project.py evaluate --stage verify-public
 ```
 
-If the verification passes, run the frozen replay and generate its tables:
+To run the four policies shown in the web report, use a new output path:
+
+```bash
+python scripts/evaluate_public_controller.py --output output/public-controller-headline/summary.json
+```
+
+This runs immediate REPORT, original V1, and V1.3 with REFINE on and off.
+The controller checkpoints are fixed for this run. The public source videos
+are disjoint from the controller's development and internal test splits.
+The reference detectors were previously evaluated on this corpus.
+Compare the generated JSON with the [saved public controller summary](results/public_controller_summary.json).
+
+To run the full frozen policy suite and its analyses:
 
 ```bash
 python scripts/project.py evaluate --stage public
