@@ -14,6 +14,6 @@ need only the separate development fixture headers, not a dataset.
 The public controller evaluation is incomplete. `scripts/project.py fetch-public`
 invokes the unchanged official downloader only on explicit execution. Its archive
 and extracted recordings remain in ignored `data/raw/dcase2019_public_eval/`.
-See `docs/REPRODUCE.md` and the preserved final evaluation plan for integrity and
+See [evaluation setup](../README.md#7-reproduce-the-reported-results) and the preserved final evaluation plan for integrity and
 source-overlap requirements. Previous exposure of pretrained audio models and prior
 internal evaluations prevents claims of globally unseen project data.

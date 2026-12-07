@@ -1,6 +1,6 @@
 # Deadline-Aware Collaborative Audio Inference
 
-[Project website](https://jackyyyqwq.github.io/ECE-M202A-Project/) · [Architecture](docs/architecture.md) · [Proposal](docs/proposal.md) · [Reproduce](docs/REPRODUCE.md) · [References](docs/references.md) · [Midterm slides](docs/slides/midterm-checkpoint.pdf) · [Team contributions](CONTRIBUTIONS.md)
+[Project website](https://jackyyyqwq.github.io/ECE-M202A-Project/) · [Architecture](docs/architecture.md) · [Proposal](docs/proposal.md) · [Run and reproduce](#run-and-reproduce) · [References](docs/references.md) · [Midterm slides](docs/slides/midterm-checkpoint.pdf) · [Team contributions](CONTRIBUTIONS.md)
 
 **P13 · UCLA ECE M202A / CS M213A · Fall 2026 · Junchi Chen and Wei Zhang**
 
@@ -92,33 +92,222 @@ The final model and protocol identities live in `configs/`. The frozen evaluator
 imports older comparators from `receiver/controllers/_compat/`. Historical student
 weights, benchmarks and scripts retain their checkpoint paths for reproduction.
 
-### Optional BLE transport
+## Run and reproduce
 
-The dual-link Nano firmware supports USB or Nordic UART Service for the timed
-feature stream and PCM requests. The Mac uploads the fixture over USB before
-timing starts. The original frozen results above use USB. The
-[paired BLE/USB pilot](docs/reports/BLE_USB_pilot.md) records separate physical
-measurements. [Build and select a link](firmware/batch/README.md#select-usb-or-ble-for-inference).
-
-### Local hardware demo
-
-The [web demo](scripts/demo/README.md) plays local DESED public evaluation
-recordings and runs a paired REPORT and V1.3 board test over USB or BLE.
-It shows event boundaries, policy choices and paired results.
-
-## Install and run
-
-The tested host is an Apple Silicon Mac with Python 3.11. Set up the project
-environment and external model assets using the [reproduction guide](docs/REPRODUCE.md).
-From the repository root, these commands work from Terminal:
-
-| Task | Command or instructions |
+| What you want to do | Read in this order |
 |---|---|
-| Quick local checks | `python scripts/project.py check` |
-| Frozen model verification and smoke replay | `python scripts/project.py verify`, then `python scripts/project.py smoke` |
-| Build and flash a Nano | [Build and flash commands](docs/CLI.md#build-and-flash) |
-| Run REPORT and V1.3 on the board | `python scripts/project.py run-batch --help` or [complete example](docs/CLI.md#run-the-nano-from-terminal) |
-| Reproduce evaluation tables | [Data, commands and outputs](docs/REPRODUCE.md#saved-evidence-and-frozen-evaluation) |
-| Optional local browser demo | `python scripts/project.py demo --help` |
+| Check the code on a Mac | [Step 1](#1-set-up-the-mac) |
+| Verify the shipped models and simulate a USB session | [Steps 1–3](#1-set-up-the-mac) |
+| Run a recording on a Nano over USB or BLE | [Steps 1–2](#1-set-up-the-mac), then [Steps 4–5](#4-build-and-flash-the-nano) |
+| Inspect results without a Nano | [Saved results](results/README.md) |
+| Reproduce an evaluation table | [Step 7](#7-reproduce-the-reported-results) |
 
-[Terminal command reference](docs/CLI.md) · [Saved outputs](results/README.md)
+### 1. Set up the Mac
+
+The tested host is an Apple Silicon Mac with Python 3.11 and Conda. Open a
+terminal and run:
+
+```bash
+git clone https://github.com/JackyyyQwQ/ECE-M202A-Project.git
+cd ECE-M202A-Project
+conda env create --prefix ./.conda --file environment.yml
+conda activate "$PWD/.conda"
+python -m pip check
+python scripts/project.py check
+```
+
+If you already have the checkout and environment, change into the repository
+and start at `conda activate`. Run all commands below from the repository root.
+`check` runs 22 host tests. It needs no board, audio collection or external models.
+
+### 2. Install the frozen model and fixture assets
+
+Get `p13-deployment-2026-12-05.tar.gz` from the project team. Replace the path
+below with the downloaded file. Leave it compressed for the installer.
+
+```bash
+python scripts/setup_assets.py --bundle /path/to/p13-deployment-2026-12-05.tar.gz
+python scripts/project.py verify
+```
+
+The bundle supplies the pinned DCASE 2023 checkpoint and DESED source, short,
+long and adaptive fixture headers under `firmware/fixtures/`, and prebuilt
+USB binaries under `results/firmware_builds/`. The compact CNN and controller
+weights are already in Git. `verify` checks frozen input hashes and prints
+`PASS` with 280 action and score checks. See the
+[asset manifests](configs/artifacts/) for exact file identities.
+
+If you only need the external model files, the
+[official checkpoint](https://zenodo.org/records/7759146) and
+[upstream source](https://github.com/DCASE-REPO/DESED_task) can be obtained
+separately. Place the checkpoint at
+`models/external/dcase2023/legacy_epoch=176-step=20886.ckpt` and the clean
+checkout at `models/external/DESED_task`, pinned to
+`c6bcb45b8b986ccde5c56bb86eefaf9d19b2320c`. For fixture-dependent commands,
+obtain the exact fixture files from the deployment bundle. The bundle is
+distributed separately through the team.
+
+### 3. Run a desktop smoke test
+
+```bash
+python scripts/project.py smoke
+```
+
+This runs 32 cases using real models and simulated packet arrival. It writes
+a new directory under `results/software_checks/`. This test uses only bundled
+development fixtures and does not require a board. Run
+`python scripts/project.py test` for the full receiver and native C ring
+regression suite with the deployment assets installed.
+
+### 4. Build and flash the Nano
+
+Use an Arduino Nano 33 BLE Sense (nRF52840) and a data-capable USB cable.
+Install the course Zephyr 4.4.2 Docker environment and macOS BOSSA tool first.
+Set `COURSE_ZEPHYR_DIR` to the course `software/zephyr` directory at revision
+`83a3ac6ccf585b2b647d3d6c654b616de8c29cb8`. Start Docker or OrbStack.
+Skip the build and flash if your Nano already has the dual-link batch firmware.
+
+1. Verify the course image is present. If the project image is absent, build it:
+
+   ```bash
+   export COURSE_ZEPHYR_DIR=/path/to/course/software/zephyr
+   docker image inspect m202a-zephyr:4.4.2
+   docker image inspect p13-firmware >/dev/null 2>&1 || bash firmware/run setup
+   ```
+
+2. Build one image that supports both USB and BLE:
+
+   ```bash
+   python scripts/project.py build-batch firmware/fixtures/short/pcm_fixture.h ble
+   ```
+
+   The output is `output/batch-ble/zephyr.bin`. A clean build may take several minutes.
+
+3. Close serial monitors and double-tap RESET. Run `ls /dev/cu.usbmodem*` to
+   identify the bootloader port. Replace the example value with that port:
+
+   ```bash
+   boot_port=/dev/cu.usbmodemBOOT
+   "$COURSE_ZEPHYR_DIR/bin/bossac" -p "$boot_port" -R -w -v -b output/batch-ble/zephyr.bin
+   ls /dev/cu.usbmodem*
+   ```
+
+   After BOSSA reports `Verify successful`, note the re-enumerated application
+   port for the next step. One flash is enough to switch recordings or links.
+   The [batch firmware notes](firmware/batch/README.md) cover the USB-only build
+   and the upload protocol.
+
+### 5. Run one recording from Terminal
+
+Fetch the official public recordings once. In the example below, replace
+`/dev/cu.usbmodem101` if your application port differs:
+
+```bash
+python scripts/project.py fetch-public
+public=data/raw/dcase2019_public_eval
+nano_port=/dev/cu.usbmodem101
+
+python scripts/project.py run-batch --port "$nano_port" --link usb \
+  --annotations "$public/public.tsv" --out output/cli-usb-01 \
+  "$public/wav/-0H7vrzA80U_4_14.wav"
+```
+
+The Nano replays the first **9.584 s** twice, once with REPORT and once with
+V1.3. Allow about 20 seconds for timed playback, plus model loading, audio
+upload and connection setup. A cold start can take several minutes.
+Open `output/cli-usb-01/paired.json` for scores, delay, PCM bytes and action
+counts. The per-policy traces include event onset and offset timestamps.
+Both runs must pass the packet audit to enter the paired score.
+
+For BLE, install `bleak==3.1.0` in the project environment, allow macOS Bluetooth
+access, and rerun the same command with `--link ble --out output/cli-ble-01`.
+Keep the USB cable connected for power, fixture upload and reset. The measured
+feature packets, PCM requests and PCM responses then travel over BLE.
+
+### 6. Open the optional browser demo
+
+```bash
+python scripts/project.py demo --serial-port /dev/cu.usbmodem101
+```
+
+Open [localhost:8765](http://127.0.0.1:8765/), select a recording, listen, then
+run both policies. The demo uses the same board runner. It shows the event
+timeline, V1.3 decisions and paired scores, and writes traces to
+`output/web-demo/`. Close other serial tools and run one job at a time.
+
+### 7. Reproduce the reported results
+
+The saved tables and their evidence are in the [results index](results/README.md).
+Each path below starts with the installation in Steps 1–2.
+
+#### Original adaptive USB run
+
+The original final hardware report uses the bundled adaptive fixture. Verify the binary first:
+
+```bash
+(cd results/firmware_builds/adaptive && shasum -a 256 -c SHA256SUMS)
+```
+
+Follow the flash procedure in Step 4 with
+`results/firmware_builds/adaptive/zephyr.bin`. To rebuild that fixture instead, use
+`python scripts/project.py build adaptive` and run BOSSA with the exported path.
+
+Set `nano_port` to the application port and single-tap RESET before each
+capture. The commands create a fresh output directory:
+
+```bash
+mkdir -p output
+run_dir=$(mktemp -d "$PWD/output/adaptive-v13.XXXXXX")
+python scripts/project.py receive --port "$nano_port" --policy V1.3 --seed 2026 \
+  --expected-batches 5 --trace "$run_dir/trace.json" --wire-log "$run_dir/wire.jsonl"
+python scripts/project.py verify-wire "$run_dir/wire.jsonl" \
+  --fixture firmware/fixtures/adaptive/pcm_fixture.h
+```
+
+Repeat with a fresh directory and add `--disable-refine` to `receive`.
+Compare the traces with the [original hardware report](docs/reports/PHYSICAL_TEST_RESULTS_FINAL.md).
+To reproduce the later link pilot, use the two recordings and run order listed
+in the [BLE/USB report](docs/reports/BLE_USB_pilot.md) with Step 5.
+
+#### Frozen controller evaluation on 138 internal recordings
+
+Obtain the exact archived development WAVs and labels under
+`data/raw/dcase2019_validation_youtube/`, plus the separately distributed
+evidence and evaluation-support bundles. The original source-group split is
+639 train, 137 validation and 138 internal test. Use the original files and
+split to reproduce the frozen table.
+
+```bash
+python scripts/setup_assets.py --bundle /path/to/p13-evidence-2026-12-05.tar.gz
+python scripts/setup_assets.py --bundle /path/to/p13-evaluation-support-2026-12-05.tar.gz
+python scripts/project.py evaluate --stage internal
+python scripts/project.py evaluate --stage analyze --population internal
+python scripts/project.py evaluate --stage audit --population internal
+python scripts/project.py evaluate --stage report --population internal
+```
+
+These are Mac replays with calibrated hardware timing. The regenerated output
+goes under `results/runtime/frozen/ECE-M202A-Project/output/final_frozen_v13_evaluation/`.
+Compare against the [published table](results/internal/comparison.csv) and
+[analysis](docs/reports/Controller_V1_3_Final_Internal_Evaluation.md).
+
+#### Official public evaluation
+
+The completed **pretrained detector** experiment is documented in the
+[detector comparison](docs/dcase2019_model_comparison.md#evidence-and-reproduction).
+The frozen **controller** public run is a separate experiment. If running it,
+install the Step 2 assets and the evaluation-support bundle above, then run:
+
+```bash
+python scripts/project.py fetch-public
+python scripts/project.py evaluate --stage verify-public
+python scripts/project.py evaluate --stage public
+python scripts/project.py evaluate --stage analyze --population public
+python scripts/project.py evaluate --stage audit --population public
+python scripts/project.py evaluate --stage report --population public
+```
+
+The verifier checks the official archive, annotation identities and source
+overlap. The frozen analysis reports the 692-recording primary population
+and a predeclared 688-recording sensitivity population.
+[Public controller status](docs/reports/Controller_V1_3_Public_Evaluation_Status.md)

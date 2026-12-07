@@ -7,7 +7,7 @@ batching and the PCM retrieval protocol are unchanged. The final model header is
 archived locally and in earlier Git history.
 
 Install the existing external deployment bundle for exact short/long/adaptive PCM
-headers and prebuilt binaries, then follow [the operation guide](../docs/REPRODUCE.md).
+headers and prebuilt binaries, then follow [the operation guide](../README.md#original-adaptive-usb-run).
 Use `python scripts/project.py build short|long|adaptive` for a fresh build workspace.
 The original build/export scripts are in `scripts/firmware/` and are executed at their
 original paths inside the ignored runtime. Do not invoke relocated scripts directly.

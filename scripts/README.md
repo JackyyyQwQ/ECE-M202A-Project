@@ -27,7 +27,7 @@ settings or reseal protocols. Do not directly run relocated frozen modules.
 
 `training-help` only inspects original function signatures. No training command is
 run during setup or verification. Evaluation/download commands only run when
-explicitly invoked. See `docs/REPRODUCE.md` for the exact supported workflows,
+explicitly invoked. See [README workflows](../README.md#run-and-reproduce) for the exact supported workflows,
 external resources and finite prerecorded Nano operation.
 
 ## Checkpoint experiments and batch replay

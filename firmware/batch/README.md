@@ -18,7 +18,7 @@ fresh host engine. Upload bytes and startup time are outside the inference
 session. Flash writes are for test setup, so reuse the paired order per file.
 
 From the repository root, use the existing project Conda environment, a prepared
-2023 checkpoint and DESED checkout as in docs/REPRODUCE.md. Build with the
+2023 checkpoint and DESED checkout as in the [asset setup](../../README.md#2-install-the-frozen-model-and-fixture-assets). Build with the
 existing p13-firmware Docker image and the original width-0.125 short fixture
 header (only its filter and window coefficients enter the batch build).
 

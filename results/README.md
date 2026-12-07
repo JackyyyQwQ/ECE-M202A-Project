@@ -8,6 +8,6 @@
 | Paired Nano pilot over both USB and BLE | [Board runs and aggregate metrics](physical/ble_usb_pilot.json) |
 | Earlier reference detector, distillation and timing experiments | [Reference detector](public_eval_summary.json), [distillation results](distill/) and [controller replay](controller/) |
 
-See the [reproduction guide](../docs/REPRODUCE.md) for the inputs and commands.
+See the [reproduction guide](../README.md#7-reproduce-the-reported-results) for the inputs and commands.
 New demo traces are local to `output/web-demo/`. Generated build and runtime
 files, full audio and external model assets are ignored by Git.
