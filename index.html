@@ -1,102 +1,136 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="P13, UCLA ECE M202A: collaborative audio inference under limited bandwidth, finite buffers and reporting deadlines.">
-  <title>Deadline-Aware Collaborative Audio Inference</title>
+  <meta name="description" content="P13 final report: an environmental sound detector that estimates when events start and end using a Nano and a Mac.">
+  <title>Deadline-Aware Collaborative Audio Inference · P13</title>
   <style>
-    body {
-      max-width: 860px;
-      margin: 36px auto;
-      padding: 0 20px;
-      color: #222;
-      background: #fff;
-      font: 16px/1.6 Arial, sans-serif;
-    }
-    h1 { font-size: 28px; line-height: 1.25; }
-    h2 { margin-top: 32px; font-size: 21px; }
-    a { color: #1455a0; text-underline-offset: 2px; }
-    a:focus-visible { outline: 2px solid #1455a0; outline-offset: 3px; }
-    nav { margin: 20px 0; }
-    nav a { display: inline-block; margin: 0 16px 6px 0; }
-    li { margin-bottom: 7px; }
-    .table-scroll { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; text-align: left; }
-    th, td { border: 1px solid #ccc; padding: 8px 12px; }
-    th { background: #f3f3f3; }
-    figure { margin: 24px 0; }
-    img { display: block; max-width: 100%; height: auto; }
-    figcaption, .small { font-size: 14px; color: #555; }
-    footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid #ccc; }
-    @media (max-width: 600px) {
-      body { margin: 20px auto; }
-      h1 { font-size: 24px; }
-      th, td { padding: 6px 8px; }
-    }
+    :root {color-scheme:light;--ink:#172c2b;--muted:#4c6260;--accent:#17624f;--line:#d5e1dc;--tint:#edf5f1}
+    * {box-sizing:border-box}
+    body {margin:0;color:var(--ink);background:#fbfdfb;font:16px/1.65 system-ui,sans-serif}
+    header,main,footer {max-width:1000px;margin:auto;padding-inline:clamp(18px,4vw,44px)}
+    header {padding-top:46px;padding-bottom:30px;border-bottom:1px solid var(--line)}
+    h1 {font-size:clamp(2rem,5.1vw,3.65rem);line-height:1.08;letter-spacing:-.045em;max-width:800px;margin:8px 0 16px}
+    h2 {font-size:clamp(1.45rem,3.2vw,2.1rem);line-height:1.2;letter-spacing:-.025em;margin:0 0 16px}
+    h3 {font-size:1.13rem;margin:24px 0 8px}
+    p {margin:0 0 14px}
+    a {color:var(--accent);text-underline-offset:.18em}
+    a:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+    .meta,.note,figcaption {color:var(--muted);font-size:.9rem}
+    .lead {max-width:690px;font-size:1.13rem}
+    nav {display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:22px;font-size:.92rem}
+    section {padding:34px 0;border-bottom:1px solid var(--line)}
+    ul,ol {padding-left:22px;margin:8px 0 14px}
+    li {margin-bottom:7px}
+    .flow {list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .flow li {padding:14px;background:var(--tint);border-top:3px solid var(--accent);margin:0}
+    .flow strong {display:block;margin-bottom:4px}
+    .table-wrap {overflow-x:auto;margin:14px 0}
+    table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+    th,td {text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+    thead {background:var(--tint)}
+    caption {text-align:left;font-weight:650;padding-bottom:8px}
+    figure {margin:20px 0}
+    .bars {display:grid;gap:9px;margin:10px 0}
+    .bar-row {display:grid;grid-template-columns:46px minmax(80px,1fr) 84px;gap:10px;align-items:center}
+    .bar-track {height:13px;background:var(--tint)}
+    .bar-track span {display:block;width:var(--width);height:100%;background:var(--accent)}
+    footer {padding-top:24px;padding-bottom:44px}
+    @media(max-width:650px) {.flow{grid-template-columns:1fr}th,td{padding:7px 8px}}
   </style>
 </head>
 <body>
-<header><h1>Deadline-Aware Collaborative Audio Inference</h1>
-<p>Project 13 · UCLA ECE M202A / CS M213A · Fall 2026<br>Junchi Chen and Wei Zhang</p></header>
+<header>
+  <p class="meta">Final project report · P13 · UCLA ECE M202A / CS M213A · Fall 2026</p>
+  <h1>Deadline-Aware Collaborative Audio Inference</h1>
+  <p><strong>Junchi Chen and Wei Zhang</strong></p>
+  <p class="lead">A prototype environmental sound detector for low-power sensing. A small device listens for changes, and a receiver estimates what sound occurred and when it started and ended. The device usually sends compact features and keeps recent audio available for selective retrieval.</p>
+  <nav aria-label="Report sections">
+    <a href="#problem">Problem</a><a href="#system">System</a><a href="#evaluation">Evaluation</a>
+    <a href="#results">Results</a><a href="#conclusions">Conclusions</a><a href="#artifacts">Team and artifacts</a>
+  </nav>
+</header>
 <main>
-<h2>Problem and contribution</h2>
-<p>Streaming raw audio gives a detector more evidence, but takes time and
-bandwidth. We built and measured a system that can send compact features by
-default, wait briefly for more features, or request one segment of raw audio
-before it expires. We build on the DCASE sound-event detection baseline and
-study the cost and benefit of each choice at the edge.
-<a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/references.md">Related work and credits</a></p>
-<h2>System</h2>
-<p>A Nano 33 BLE Sense running Zephyr processes 16 kHz prerecorded audio at its
-recording rate. A distilled int8 CNN emits five feature frames every 320 ms.
-The Nano keeps the latest two seconds of PCM. The Mac runs a frozen BiGRU and
-uses the V1.3 controller to REPORT, WAIT for more features, or REFINE with a
-256 ms PCM request. The deadline is two seconds per frame and the extra PCM
-budget is 9,000 protocol bytes per recording.
-<a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/architecture.md">Architecture</a></p>
-<h2>Evaluation</h2>
-<p>The frozen internal evaluation uses 138 labeled recordings with
-hardware-calibrated desktop timing. Timely boundary F1 counts a boundary
-match only if the host also reports it within the deadline. The physical
-USB/BLE pilot measures actual device execution and communication.</p>
-<div class="table-scroll"><table>
-<caption>Internal desktop replay on 138 recordings</caption>
-<thead><tr><th scope="col">Policy</th><th scope="col">Timely boundary F1</th><th scope="col">Mean delay</th></tr></thead>
-<tbody>
-<tr><td>REPORT</td><td>38.404%</td><td>700 ms</td></tr>
-<tr><td>Original V1</td><td>39.839%</td><td>790 ms</td></tr>
-<tr><td>V1.3, REFINE enabled</td><td>40.287%</td><td>822 ms</td></tr>
-<tr><td>V1.3, REFINE disabled</td><td>40.306%</td><td>803 ms</td></tr>
-</tbody></table></div>
-<p>V1.3 was 0.448 percentage points above V1, with a paired 95% interval of
-−0.245 to +1.179 points. The extra PCM requests did not produce a measurable
-aggregate accuracy improvement. <a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/reports/Controller_V1_3_Final_Internal_Evaluation.md">Internal evaluation</a></p>
-<div class="table-scroll"><table>
-<caption>Physical pilot with the same two recordings and dual-link firmware</caption>
-<thead><tr><th scope="col">V1.3 metric</th><th scope="col">USB</th><th scope="col">BLE</th></tr></thead>
-<tbody><tr><td>Mean report delay</td><td>809 ms</td><td>852 ms</td></tr>
-<tr><td>PCM round-trip time, one request per link</td><td>86 ms</td><td>737 ms</td></tr>
-<tr><td>Late frames</td><td>0 of 280</td><td>0 of 280</td></tr>
-</tbody></table></div>
-<p>The Nano delivered complete features and identical requested PCM in the
-pilot. V1.3 removed three false boundaries against REPORT on both links.
-This two-recording pilot cannot estimate a population-level gain. The project
-validated finite prerecorded replay. Live microphone capture and sustained
-streaming remain future work. The official public corpus was used to evaluate
-the pretrained detector. The full public V1.3 evaluation remains outstanding.
-<a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/reports/BLE_USB_pilot.md">Physical pilot</a></p>
-<h2>Team contributions</h2>
-<ul>
-<li>Junchi Chen: Nano firmware and replay, USB/BLE integration, board experiments, and hardware demo.</li>
-<li>Wei Zhang: learned controller experiments, frozen evaluation, provenance, and deployment packaging.</li>
-<li>Both: system design, interfaces, evaluation and interpretation.</li>
-</ul>
-<h2>Project materials</h2>
-<ul>
-<li><a href="https://github.com/JackyyyQwQ/ECE-M202A-Project">GitHub repository</a></li>
-<li><a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/README.md#run-and-reproduce">Reproduction guide</a> and
-<a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/README.md#5-run-one-recording-from-terminal">Terminal commands</a></li>
-<li><a href="docs/slides/midterm-checkpoint.pdf">Midterm checkpoint slides (PDF, November 12, 2026)</a></li>
-</ul>
-</main></body></html>
+  <section id="problem">
+    <h2>Why detect the start and end of a sound?</h2>
+    <p>An environmental sensor can answer questions such as when an alarm began, how long it lasted, and whether it overlapped another sound. A label for an entire recording loses that timing. Sending continuous audio preserves detail but consumes bandwidth, and waiting for a clearer prediction delays an alert.</p>
+    <p>Our question is how a receiver should spend its remaining time and bandwidth when an event boundary is uncertain. It can report now, wait for new compact features, or request a short stretch of audio that is still in the sensor's buffer. We built and measured all three paths on a Nano–Mac system. Low-power operation is the motivation for compact sensing and communication. We measured compute time and traffic, and did not measure energy or battery life.</p>
+    <h3>What we built on</h3>
+    <p>CRNN sound-event detection provides a proven way to combine local audio features and temporal context. We reuse the pretrained DCASE 2023 detector and distill its CNN features for the microcontroller. Server-driven video streaming motivates sending cheap evidence first and retrieving detail selectively. Our contribution is a measured audio system that compares future context with retrieval of <em>expiring past audio</em> for on-time sound boundaries. <a href="https://arxiv.org/abs/1702.06286">CRNN paper</a> · <a href="https://zenodo.org/records/7759146">DCASE 2023 baseline</a> · <a href="https://kuntaidu.github.io/assets/doc/DDS.pdf">Server-driven streaming</a></p>
+  </section>
+  <section id="system">
+    <h2>How the detector works</h2>
+    <ol class="flow">
+      <li><strong>Nano 33 BLE Sense</strong>16 kHz mono PCM → log-mel → rolling normalization → distilled int8 CNN. A separate ring buffer retains the last two seconds of raw audio.</li>
+      <li><strong>USB or BLE</strong>Five timestamped 128-dimensional features every 320 ms. A receiver request specifies a start sample and a sample count.</li>
+      <li><strong>Mac receiver</strong>Frozen DCASE 2023 BiGRU → event scores → controller → timestamped onset and offset reports.</li>
+    </ol>
+    <p>The Nano runs Zephyr, TensorFlow Lite Micro and CMSIS-NN. Its compact feature payload is <strong>2 KB/s</strong>, compared with <strong>32 KB/s</strong> for continuous mono PCM16 at the same sample rate. These are payload rates before headers and optional retrieval. The narrow encoder and log-mel frontend took up to 280.6 ms per 320 ms block in the steady-state fixed-PCM benchmark. <a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/nano_encoder_benchmark.md">Nano benchmark</a></p>
+    <h3>Three decisions at each step</h3>
+    <ul>
+      <li><strong>REPORT</strong> commits the current prediction.</li>
+      <li><strong>WAIT</strong> lets another feature batch arrive before the current frame is reported.</li>
+      <li><strong>REFINE</strong> retrieves 4,096 buffered samples (256 ms). The Mac runs the full CNN on that segment, replaces one compact feature and recomputes the prediction.</li>
+    </ul>
+    <p>The V1.3 MLP scores the three actions from information already available to the receiver. The receiver masks unavailable actions, respects buffer expiry and commits predictions in order. We use a 2,000 ms reporting deadline and a 9,000-byte extra PCM budget per recording. The deployed controller starts from V1 and is fine-tuned on training-set replay outcomes that reward timely boundaries and penalize extra delay and bytes. <a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/architecture.md">Architecture</a> · <a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/reports/Controller_V1_3_Results.md">Controller training</a></p>
+  </section>
+  <section id="evaluation">
+    <h2>What we tested</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Experiment</th><th scope="col">Audio and conditions</th><th scope="col">Question</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Frozen policy comparison</th><td>138 internal DESED recordings, desktop replay calibrated with physical USB timing. Controller training used a separate 639/137 train/validation split.</td><td>Does V1.3 improve timely boundaries, and does PCM retrieval contribute?</td></tr>
+        <tr><th scope="row">Physical link pilot</th><td>Two labeled development recordings, 9.584 s each, on the same Nano and Mac with the same firmware. REPORT and V1.3 each ran over both USB and BLE.</td><td>Can the board sustain the feature stream and return exact PCM? How much time does retrieval cost?</td></tr>
+      </tbody>
+    </table></div>
+    <p>Our main accuracy metric is <strong>timely boundary F1</strong>. A match must have the correct class and boundary type, fall within the timing tolerance, and be reported by the deadline. The onset tolerance is 200 ms. The offset tolerance is 200 ms or 20% of the event duration, whichever is larger. We also track mean and p95 reporting delay, missed frame deadlines, dropped batches and PCM application bytes. <a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/reports/Controller_V1_3_Final_Internal_Evaluation.md">Evaluation protocol and matching details</a></p>
+  </section>
+  <section id="results">
+    <h2>Results</h2>
+    <div class="table-wrap"><table>
+      <caption>Internal desktop replay on 138 recordings</caption>
+      <thead><tr><th scope="col">Policy</th><th scope="col">Timely boundary F1</th><th scope="col">Mean delay</th><th scope="col">PCM requests</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">REPORT</th><td>38.404%</td><td>700 ms</td><td>0</td></tr>
+        <tr><th scope="row">Original V1</th><td>39.839%</td><td>790 ms</td><td>0</td></tr>
+        <tr><th scope="row">V1.3, REFINE enabled</th><td>40.287%</td><td>822 ms</td><td>65</td></tr>
+        <tr><th scope="row">V1.3, REFINE disabled</th><td>40.306%</td><td>803 ms</td><td>0</td></tr>
+      </tbody>
+    </table></div>
+    <p>V1.3 with REFINE enabled scored 1.883 percentage points higher than immediate REPORT and reported 122 ms later on average. Its gain over original V1 was smaller (+0.448 points, paired 95% interval −0.245 to +1.179). Disabling REFINE retained the improvement over immediate reporting, with slightly higher F1 and lower delay in this comparison. <a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/results/internal/comparison.csv">Complete comparison CSV</a></p>
+    <figure aria-labelledby="link-chart">
+      <figcaption id="link-chart"><strong>Physical Nano–Mac round trip for one 256 ms PCM retrieval per link</strong></figcaption>
+      <div class="bars">
+        <div class="bar-row"><strong>USB</strong><div aria-hidden="true" class="bar-track"><span style="--width:10.76%"></span></div><span>86.1 ms</span></div>
+        <div class="bar-row"><strong>BLE</strong><div aria-hidden="true" class="bar-track"><span style="--width:92.08%"></span></div><span>736.6 ms</span></div>
+      </div>
+      <figcaption>Common scale from 0 to 800 ms. The sample interval and board firmware were identical. Host CNN recomputation is outside the round-trip measurement.</figcaption>
+    </figure>
+    <p>All eight physical pilot runs passed the feature audit with zero dropped batches and zero missed frame deadlines. Each retrieved PCM value matched the original. Mean V1.3 report delay was 809 ms over USB and 852 ms over BLE. On these two clips, V1.3 reduced false boundaries from 18 to 15 on both links, with four timely matches under each policy. This pilot establishes device and transport behavior on the tested recordings. <a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/reports/BLE_USB_pilot.md">Physical pilot and trial conditions</a> · <a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/results/physical/ble_usb_pilot.json">Per-run measurements</a></p>
+  </section>
+  <section id="conclusions">
+    <h2>What worked and what remains</h2>
+    <p>The prototype detects and timestamps events while the Nano streams compact features. Real-board tests verified waiting, autonomous PCM requests and byte-exact retrieval. On the internal replay, choosing when to report gave the clearest accuracy benefit. Adding PCM retrieval did not show an aggregate benefit, and the slower BLE retrieval in our pilot consumed a larger share of the deadline.</p>
+    <p>The current sensor uses finite prerecorded replay. A later board trial with broader audio input encountered an int8 reference mismatch beyond the declared tolerance and was excluded from paired scoring. Continuous live microphone operation and battery or energy measurement remain open. We also have limited physical repetition and retain the existing controller timing settings when testing BLE. <a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/reports/Batch_replay_pilot.md">Board trial and excluded attempt</a></p>
+  </section>
+  <section id="artifacts">
+    <h2>Team and artifacts</h2>
+    <ul>
+      <li><strong>Junchi Chen:</strong> Zephyr PCM buffering and replay, USB/BLE integration, physical measurements, paired board tests, and the local hardware demo.</li>
+      <li><strong>Wei Zhang:</strong> learned controller experiments, frozen V1/V1.3 evaluation, provenance, and deployment packaging.</li>
+      <li><strong>Both:</strong> system design, evaluation criteria, and interpretation of the accuracy, latency, and bandwidth trade-off.</li>
+    </ul>
+    <h3>Run and inspect</h3>
+    <ul>
+      <li><a href="https://github.com/JackyyyQwQ/ECE-M202A-Project">Repository</a> · <a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/README.md#run-and-reproduce">Step-by-step reproduction</a> · <a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/results/README.md">Saved results</a></li>
+      <li><a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/data/README.md">Download the audio datasets</a></li>
+      <li><a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/README.md#6-open-the-optional-browser-demo">Local hardware demo</a> to listen to audio, compare event timelines, and inspect V1.3 decisions.</li>
+      <li><a href="docs/slides/midterm-checkpoint.pdf">Midterm checkpoint slides (PDF, November 12, 2026)</a>. These slides record the earlier project stage.</li>
+      <li><a href="https://github.com/JackyyyQwQ/ECE-M202A-Project/blob/main/docs/references.md">References and upstream credits</a></li>
+    </ul>
+  </section>
+</main>
+<footer><p class="meta">P13 · Deadline-Aware Collaborative Audio Inference</p></footer>
+</body>
+</html>

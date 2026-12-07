@@ -59,10 +59,6 @@ frozen fine-tuning seeds and comparators are retained in the
 [comparison CSV](results/internal/comparison.csv). The original recommendation to
 retain V1 remains in the [V1.3 research report](docs/reports/Controller_V1_3_Results.md).
 
-**Public controller evaluation was not completed** because of download/DNS access.
-No public controller scores are claimed. The frozen protocol is retained for later
-execution without tuning. [Status](docs/reports/Controller_V1_3_Public_Evaluation_Status.md).
-
 ## Repository structure
 
 | Directory | Contents |
@@ -291,23 +287,38 @@ goes under `results/runtime/frozen/ECE-M202A-Project/output/final_frozen_v13_eva
 Compare against the [published table](results/internal/comparison.csv) and
 [analysis](docs/reports/Controller_V1_3_Final_Internal_Evaluation.md).
 
-#### Official public evaluation
+#### Pretrained detector comparison on official public recordings
 
-The completed **pretrained detector** experiment is documented in the
-[detector comparison](docs/dcase2019_model_comparison.md#evidence-and-reproduction).
-The frozen **controller** public run is a separate experiment. If running it,
-install the Step 2 assets and the evaluation-support bundle above, then run:
+Follow the [download instructions](data/README.md#official-desed-public-evaluation-recordings)
+to obtain the 692 recordings. The [detector comparison](docs/dcase2019_model_comparison.md#evidence-and-reproduction)
+lists the 2019 and 2023 checkpoints, the exact scoring commands and where the
+generated metrics are saved. Compare them with the
+[saved detector metrics](results/public_eval_summary.json).
+
+#### Run the frozen controller on the official public recordings
+
+Use the model files from Step 2. Install the evaluation-support bundle from
+the [internal evaluation setup](#frozen-controller-evaluation-on-138-internal-recordings)
+to supply the expected annotation metadata. Use the
+[data download guide](data/README.md#official-desed-public-evaluation-recordings)
+for the official DESED recordings.
 
 ```bash
 python scripts/project.py fetch-public
 python scripts/project.py evaluate --stage verify-public
+```
+
+If the verification passes, run the frozen replay and generate its tables:
+
+```bash
 python scripts/project.py evaluate --stage public
 python scripts/project.py evaluate --stage analyze --population public
 python scripts/project.py evaluate --stage audit --population public
 python scripts/project.py evaluate --stage report --population public
 ```
 
-The verifier checks the official archive, annotation identities and source
-overlap. The frozen analysis reports the 692-recording primary population
-and a predeclared 688-recording sensitivity population.
-[Public controller status](docs/reports/Controller_V1_3_Public_Evaluation_Status.md)
+This runs the released checkpoints on the Mac with hardware-calibrated timing.
+It uses the 2 s deadline and 9,000-byte PCM budget. Results and traces go under
+`results/runtime/frozen/ECE-M202A-Project/output/final_frozen_v13_evaluation/public/`.
+For physical Nano tests on selected public WAVs, use
+[Step 5](#5-run-one-recording-from-terminal).
