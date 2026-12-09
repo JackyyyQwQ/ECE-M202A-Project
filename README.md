@@ -1,6 +1,6 @@
 # Deadline-Aware Collaborative Audio Inference
 
-[Project website](https://jackyyyqwq.github.io/ECE-M202A-Project/) · [Architecture](docs/architecture.md) · [Proposal](docs/proposal.md) · [Run and reproduce](#run-and-reproduce) · [References](docs/references.md) · [Midterm slides](docs/slides/midterm-checkpoint.pdf) · [Team contributions](CONTRIBUTIONS.md)
+[Project website](https://jackyyyqwq.github.io/ECE-M202A-Project/) · [Architecture](docs/architecture.md) · [Proposal](docs/proposal.md) · [Run and reproduce](#run-and-reproduce) · [References](docs/references.md) · [Midterm slides](docs/slides/midterm.pdf) · [Final slides](docs/slides/final.pdf) · [Team contributions](CONTRIBUTIONS.md)
 
 **P13 · UCLA ECE M202A / CS M213A · Fall 2026 · Junchi Chen and Wei Zhang**
 
@@ -24,7 +24,7 @@ remain unimplemented. [Encoder benchmark](docs/nano_encoder_benchmark.md).
 
 ```text
 Nano: prerecorded 16 kHz PCM → log-mel + causal normalization → compact INT8 CNN
-      ↘ 32,000-sample PCM ring         ↓ five 128D features / 320 ms over USB
+      ↘ 32,000-sample PCM ring         ↓ five 128D features / 320 ms over USB or BLE
 Mac:                         frozen BiGRU → event detector → V1.3 controller
       PCM request ← REFINE ←──────────┘           ├─ REPORT: commit in order
       large CNN → replace one feature → recompute └─ WAIT: await received context
@@ -74,7 +74,7 @@ retain V1 remains in the [V1.3 research report](docs/reports/Controller_V1_3_Res
 | Directory | Contents |
 |---|---|
 | `configs/` | Frozen protocols, splits, calibration, environment and relocation/artifact manifests |
-| `data/` | Data helpers and acquisition/provenance instructions; no raw recordings |
+| [`data/`](data/README.md) | Dataset sources, access to original experiment files, credits and data helpers |
 | `docs/` | Original proposal, final design, reproduction guide and essential reports |
 | `firmware/` | Final Nano Zephyr/DSP/TFLM/PCM source |
 | `models/` | Final compact CNN and exact frozen controller checkpoints |
@@ -100,6 +100,9 @@ weights, benchmarks and scripts retain their checkpoint paths for reproduction.
 
 ## Run and reproduce
 
+For expected runtimes, disk use and verification without a board, see the
+[reproduction notes](docs/REPRODUCE.md). The desktop controller runs on CPU.
+
 | What you want to do | Read in this order |
 |---|---|
 | Check the code on a Mac | [Step 1](#1-set-up-the-mac) |
@@ -110,14 +113,17 @@ weights, benchmarks and scripts retain their checkpoint paths for reproduction.
 
 ### 1. Set up the Mac
 
-The tested host is an Apple Silicon Mac with Python 3.11 and Conda. Open a
-terminal and run:
+The tested host is an Apple Silicon Mac running macOS 27.2.1 and Python 3.11.18.
+Install Git and Apple Command Line Tools (`xcode-select --install` if needed),
+then install and initialize [Conda for macOS arm64](https://docs.conda.io/projects/conda/en/latest/user-guide/install/macos.html).
+From a new Terminal window, install the recorded Conda and Python packages:
 
 ```bash
 git clone https://github.com/JackyyyQwQ/ECE-M202A-Project.git
 cd ECE-M202A-Project
-conda env create --prefix ./.conda --file environment.yml
+conda create --yes --prefix ./.conda --file configs/environment/conda-explicit-macos-arm64.txt
 conda activate "$PWD/.conda"
+python -m pip install -r requirements.txt "setuptools==81.0.0"
 python -m pip check
 python scripts/project.py check
 ```
@@ -125,6 +131,10 @@ python scripts/project.py check
 If you already have the checkout and environment, change into the repository
 and start at `conda activate`. Run all commands below from the repository root.
 `check` runs 22 host tests. It needs no board, audio collection or external models.
+`environment.yml` also describes the environment using a Python 3.11 solver
+constraint. The explicit package list above is specific to macOS arm64.
+The pip step installs the tested setuptools version used by the legacy scoring
+dependency (`dcase_util` imports `pkg_resources`).
 
 ### 2. Install the frozen model and fixture assets
 
@@ -152,36 +162,57 @@ with 280 action and score checks. The model archive is the
 
 ### 3. Run a desktop smoke test
 
-Download the official public recordings once, then replay one WAV on the Mac
-with the released V1.3 controller:
+After model verification, generate three seconds of silent PCM and run the
+actual encoder, BiGRU and V1.3 receiver with simulated packet delivery:
 
 ```bash
-python scripts/project.py fetch-public
 smoke_dir=$(mktemp -d "${TMPDIR:-/tmp}/p13-desktop-smoke.XXXXXX")
-python scripts/project.py receive --wav data/raw/dcase2019_public_eval/wav/-0H7vrzA80U_4_14.wav \
+python - "$smoke_dir/silence.wav" <<'PY'
+import sys
+import wave
+
+with wave.open(sys.argv[1], "wb") as wav:
+    wav.setparams((1, 2, 16000, 0, "NONE", "not compressed"))
+    wav.writeframes(bytes(3 * 16000 * 2))
+PY
+python scripts/project.py receive --wav "$smoke_dir/silence.wav" \
   --policy V1.3 --seed 2026 --trace "$smoke_dir/trace.json"
 printf 'Trace: %s\n' "$smoke_dir/trace.json"
 ```
 
-The receiver should print a summary with `"status": "pass"`. The JSON contains
-event boundaries, controller decisions and simulated packet timing. This step
-needs no Nano. Run `python scripts/project.py check` for the host unit tests.
+Expect `"status": "pass"`, 7 batches and 35 frames. The JSON records controller
+decisions and event reports. This checks execution without a dataset or Nano.
+To replay a recording, supply its WAV path and choose a fresh trace filename.
 
 ### 4. Build and flash the Nano
 
-Use an Arduino Nano 33 BLE Sense (nRF52840) and a data-capable USB cable.
-Install the course Zephyr 4.4.2 Docker environment and macOS BOSSA tool first.
-Set `COURSE_ZEPHYR_DIR` to the course `software/zephyr` directory at revision
-`83a3ac6ccf585b2b647d3d6c654b616de8c29cb8`. Start Docker or OrbStack.
+We used the Arduino Nano 33 BLE Sense provided by the course (nRF52840).
+The firmware target is `arduino_nano_33_ble/nrf52840/sense`. Connect the Nano
+directly to the Mac with a data-capable USB cable for power, flashing and
+fixture upload. Start Docker Desktop
+or OrbStack. The [pinned course checkout](https://github.com/UCLA-ECEM202A/software/tree/83a3ac6ccf585b2b647d3d6c654b616de8c29cb8/zephyr)
+provides the base image recipe and macOS BOSSA build script.
 Skip the build and flash if your Nano already has the dual-link batch firmware.
 
-1. Verify the course image is present. If the project image is absent, build it:
+1. In a fresh setup, clone the course software next to this repository. If
+   you have a matching checkout, skip the first two commands and set
+   `COURSE_ZEPHYR_DIR` to its absolute `zephyr` path. Run the image commands
+   after `docker info` succeeds. They reuse existing images and BOSSA.
 
    ```bash
-   export COURSE_ZEPHYR_DIR=/path/to/course/software/zephyr
-   docker image inspect m202a-zephyr:4.4.2
+   git clone https://github.com/UCLA-ECEM202A/software.git ../p13-course-software
+   git -C ../p13-course-software checkout --detach 83a3ac6ccf585b2b647d3d6c654b616de8c29cb8
+   export COURSE_ZEPHYR_DIR="$(cd ../p13-course-software/zephyr && pwd)"
+   git -C "$COURSE_ZEPHYR_DIR" rev-parse HEAD
+   docker info
+   docker image inspect m202a-zephyr:4.4.2 >/dev/null 2>&1 || "$COURSE_ZEPHYR_DIR/zephyr" setup
    docker image inspect p13-firmware >/dev/null 2>&1 || bash firmware/run setup
+   test -x "$COURSE_ZEPHYR_DIR/bin/bossac" || "$COURSE_ZEPHYR_DIR/build-bossac-mac"
    ```
+
+   The recorded fixture builds used Zephyr 4.4.2, west 1.5.0 and
+   arm-zephyr-eabi GCC 14.3.0 (Zephyr SDK 1.0.1). If the course repository
+   requires a login, request access to this revision from the course staff.
 
 2. Generate the frontend table input using a public recording, then build the
    USB/BLE image. The build extracts only the Hamming window and mel filters
@@ -215,7 +246,8 @@ Skip the build and flash if your Nano already has the dual-link batch firmware.
 
 ### 5. Run one recording from Terminal
 
-Fetch the official public recordings once. In the example below, replace
+Skip the fetch command if you already extracted the recordings in Step 4.
+In the example below, replace
 `/dev/cu.usbmodem101` if your application port differs:
 
 ```bash
@@ -235,8 +267,8 @@ Open `output/cli-usb-01/paired.json` for scores, delay, PCM bytes and action
 counts. The per-policy traces include event onset and offset timestamps.
 Both runs must pass the packet audit to enter the paired score.
 
-For BLE, install `bleak==3.1.0` in the project environment, allow macOS Bluetooth
-access, and rerun the same command with `--link ble --out output/cli-ble-01`.
+For BLE, run `python -m pip install bleak==3.1.0` in the project environment,
+allow macOS Bluetooth access, and rerun with `--link ble --out output/cli-ble-01`.
 Keep the USB cable connected for power, fixture upload and reset. The measured
 feature packets, PCM requests and PCM responses then travel over BLE.
 
@@ -268,6 +300,10 @@ to download the recordings and install the pinned annotations. Then verify the i
 ```bash
 python scripts/project.py evaluate --stage verify-public
 ```
+
+On success the evaluator writes `public/dataset_verified.json` under
+`results/runtime/frozen/ECE-M202A-Project/output/final_frozen_v13_evaluation/`.
+It records 692 WAVs and 677 source groups.
 
 To run the four policies shown in the web report, use a new output path:
 
@@ -301,7 +337,8 @@ It uses the 2 s deadline and 9,000-byte PCM budget. Results and traces go under
 public WAV. Start with USB. To compare transports, repeat with BLE using the same
 recording and a separate output directory. Open `paired.json` in each directory
 for the boundary scores, reporting delay, PCM bytes and controller actions.
-For the recordings and trial order used in the transport pilot, see the
+The [transport pilot commands](docs/REPRODUCE.md#repeat-the-paired-physical-transport-pilot)
+give the two original filenames and trial order. Compare with the
 [BLE/USB report](docs/reports/BLE_USB_pilot.md).
 
 #### Pretrained detector comparison on official public recordings

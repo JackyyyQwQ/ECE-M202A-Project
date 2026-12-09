@@ -7,8 +7,8 @@ receiver’s predictions. The final demonstration uses finite prerecorded audio.
 ```text
 Nano 33 BLE Sense / Zephyr                         Mac / Python
 16 kHz mono PCM ─┬─ 2 s PCM ring ←── READ ──────── controller
-                 └─ log-mel → int8 CNN ── USB ──→ frozen BiGRU → event scores
-                    PCM from ring ─────── USB ──→ large CNN → replace feature
+                 └─ log-mel → int8 CNN ── USB or BLE ──→ frozen BiGRU → event scores
+                    PCM from ring ─────── USB or BLE ──→ large CNN → replace feature
 ```
 
 ## Nano
@@ -36,12 +36,12 @@ per session. [Final design](reports/FINAL_DESIGN_FREEZE.md)
 | Environment | What it establishes |
 |---|---|
 | Zephyr native_sim | Ring reads, wraparound and expiry on known input |
-| Desktop replay | Policy accuracy across labeled recordings with calibrated timing |
-| Nano + Mac over USB | Device compute time, actual feature arrival, PCM retrieval and reporting delay |
+| Desktop replay | Policy accuracy across labeled recordings with USB-calibrated timing |
+| Nano + Mac | Device compute time, actual feature arrival, PCM retrieval and reporting delay. The original fixtures used USB. The later paired pilot measured both USB and BLE. |
 
 The frozen internal comparison uses 138 recordings. The later batch firmware
-uploads a recording before the timed session, then runs each policy on the same
-PCM. Each accepted pair requires both board and USB checks to pass. Live microphone
-capture and indefinite streaming remain future work.
+uses USB for power, fixture upload and reset. It runs each policy on the same
+PCM. During a BLE session, the timed feature packets, PCM requests and replies
+travel over BLE. Live microphone capture and indefinite streaming remain future work.
 [Internal evaluation](reports/Controller_V1_3_Final_Internal_Evaluation.md) ·
-[Batch pilot](reports/Batch_replay_pilot.md)
+[Batch pilot](reports/Batch_replay_pilot.md) · [USB/BLE pilot](reports/BLE_USB_pilot.md)

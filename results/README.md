@@ -21,17 +21,35 @@ The original adaptive USB trial used a fixture-specific firmware build.
 
 ## Reproduce the internal test table
 
-1. Set up the [Mac environment and model checkpoints](../README.md#run-and-reproduce).
-2. [Download the development recordings and verify the split](../data/README.md#real-development-recordings).
-   Continue once `python scripts/verify_controller_split.py` prints `PASS`.
-3. Place the original comparator outputs under
-   `results/internal/evidence/legacy/<policy>/<mode>/result.json`. The
-   [evidence manifest](../configs/artifacts/evidence.json) lists their original
-   paths and hashes. For a path under `output/final_evaluation/test/`, keep the
-   path after that prefix. These per-run outputs are required for the historical
-   table and are absent from the public checkout.
+Use a fresh checkout and the [Mac environment and verified models](../README.md#run-and-reproduce).
+The historical table also requires two inputs from outside Git.
 
-With those inputs in place, run from the repository root:
+1. **Exact audio and labels.** Install the two pinned TSVs using the metadata
+   commands in the [data guide](../data/README.md#official-desed-public-evaluation-recordings).
+   The public audio archive is optional for this workflow. Place the 138
+   matching internal WAVs under `data/raw/dcase2019_validation_youtube/wav/`,
+   or try the [development downloader](../data/README.md#real-development-recordings).
+   Run `python scripts/verify_controller_split.py` and continue when it prints
+   `PASS`. The split manifest identifies each required filename and SHA-256.
+2. **Original comparator outcomes.** Obtain
+   `p13-evidence-2026-12-05.tar.gz` from the team. The original 30
+   comparator outputs and their hashes are in the [evidence manifest](../configs/artifacts/evidence.json).
+   Extract just these inputs for a fresh replay. Installing the whole evidence
+   bundle in this checkout would also supply completed V1.3 outputs, which the
+   evaluator reuses on resume.
+
+```bash
+evidence=/path/to/p13-evidence-2026-12-05.tar.gz
+printf '%s  %s\n' 'b67686f4f24d4ea9576d93c70ba8020856937ed81ba0a97a1e34ed73bc55312a' "$evidence" | shasum -a 256 -c - &&
+  mkdir -p results/internal/evidence/legacy &&
+  tar -xzf "$evidence" -C results/internal/evidence/legacy --strip-components 3 'output/final_evaluation/test'
+```
+
+The team has local copies of the evidence and matching WAVs. Grader access
+to these restricted materials is pending. Without them, the committed CSV,
+figures and audit remain available, and the public replay uses separate inputs.
+
+With the split and evidence verified, run from the repository root:
 
 ```bash
 python scripts/project.py evaluate --stage internal
@@ -40,10 +58,12 @@ python scripts/project.py evaluate --stage audit --population internal
 python scripts/project.py evaluate --stage report --population internal
 ```
 
-The evaluator writes to
-`results/runtime/frozen/ECE-M202A-Project/output/final_frozen_v13_evaluation/internal/`.
-The [saved comparison](internal/comparison.csv) and
-[audit](internal/acceptance_audit.json) are available in Git.
+Under `results/runtime/frozen/ECE-M202A-Project/output/final_frozen_v13_evaluation/internal/`,
+compare `analysis/all138/comparison.csv` with the [saved comparison](internal/comparison.csv)
+and `acceptance_audit.json` with the [saved audit](internal/acceptance_audit.json).
+Expect 1,242 new V1.3 recording-policy runs, 4,140 reused comparator runs and
+an audit of 179,055 V1.3 decisions. Measured host CPU timings can vary. The
+generated report is `results/runtime/frozen/Controller_V1_3_Final_Internal_Evaluation.md`.
 
 ## Development experiments
 
@@ -54,6 +74,13 @@ The [saved comparison](internal/comparison.csv) and
 | Early controller policy comparisons | [Policy summaries](controller/), [USB-calibrated replay](distill/ds_w0125_window2_controller_replay.json) | [Controller simulation commands](../docs/controller.md#reproduce), [calibrated replay protocol](../docs/controller_usb_replay.md) |
 | Nano encoder and PCM profiling | [Board timing and memory evidence](../docs/nano_encoder_benchmark.md) | [Firmware probe commands](../firmware/README.md) |
 | Host and model verification | [Testing summary](verification/summary.json), [saved smoke results](verification/fixture-summary.json) | [Verify models](../README.md#2-install-the-frozen-model-and-fixture-assets), [run a desktop replay check](../README.md#3-run-a-desktop-smoke-test) |
+
+The historical encoder-width comparison used 916 recordings. The recovered
+development collection has 915. An exact rerun requires the original
+`Yw4-k89IIsLw_160.000_170.000.wav` as well. The per-frame INT8 scores are
+available in the [width-0.125 result](distill/ds_w0125_window2_tflite_eval.json)
+and [width-0.25 result](distill/ds_w025_window2_tflite_eval.json). The
+138-recording controller comparison above uses its own verified inventory.
 
 The repository contains the saved summaries above. Regenerated evaluation
 files use the output paths documented in the README. Raw recordings,
